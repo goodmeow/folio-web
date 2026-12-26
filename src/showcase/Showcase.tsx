@@ -18,6 +18,7 @@ import { ShowcaseCharts } from './ShowcaseCharts'
 import { ShowcaseGallery } from './ShowcaseGallery'
 
 const SECTIONS: readonly MastheadSection[] = [
+  { id: 'themes', label: 'Themes' },
   { id: 'features', label: 'Features' },
   { id: 'components', label: 'Components' },
   { id: 'charts', label: 'Charts' },
@@ -105,9 +106,6 @@ export function Showcase() {
 
   return (
     <div className="folio-web-showcase">
-      <a className="folio-web-skip" href="#showcase-main">
-        Skip to content
-      </a>
       <MastheadBand
         folio="001"
         title="Folio UI Framework"

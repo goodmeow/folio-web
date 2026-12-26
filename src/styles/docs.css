@@ -1,23 +1,5 @@
 /* Docs-only layout for the Folio docs and site 404 views. Hooks use the .folio-docs- and .folio-web- prefixes. */
 
-.folio-docs-skip {
-  position: fixed;
-  top: var(--s-2);
-  left: var(--s-2);
-  z-index: 200;
-  padding: var(--s-2) var(--s-3);
-  border: 1px solid var(--ink);
-  background: var(--paper-raised);
-  color: var(--ink);
-  font-size: var(--t-label);
-  text-decoration: none;
-  transform: translateY(-200%);
-}
-
-.folio-docs-skip:focus {
-  transform: translateY(0);
-}
-
 .folio-docs-logo {
   color: inherit;
   text-decoration: none;

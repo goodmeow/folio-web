@@ -70,19 +70,6 @@ export function DocsApp({
 
   return (
     <DocsVersionProvider value={versionContext}>
-      <a
-        className="folio-docs-skip"
-        href="#docs-main"
-        onClick={(event) => {
-          event.preventDefault()
-          const main = document.getElementById('docs-main')
-          if (!main) return
-          main.focus({ preventScroll: true })
-          main.scrollIntoView({ block: 'start', behavior: 'auto' })
-        }}
-      >
-        Skip to content
-      </a>
       <MastheadBand
         folio="001"
         title="Folio UI Framework"

@@ -79,7 +79,7 @@ export function App() {
   )
 }`,
     accessibility:
-      'The docs shell uses a fixed MastheadBand with labelled pager controls and a skip link, and every demo keeps visible focus rings from base.css.',
+      'The docs shell uses a fixed MastheadBand with labelled pager controls, and every demo keeps visible focus rings from base.css.',
   },
   'theme': {
     title: 'Themes',

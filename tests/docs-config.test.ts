@@ -286,17 +286,18 @@ describe('docs app configuration', () => {
     expect(css).toContain('.folio-docs-archive-banner')
   })
 
-  it('skip link moves focus and scrolls to the main content', () => {
-    const app = read('src/docs/DocsApp.tsx')
-    const css = read('src/styles/docs.css')
+  it('omits skip links from the showcase and docs shell', () => {
+    const showcaseSource = read('src/showcase/Showcase.tsx')
+    const docsSource = read('src/docs/DocsApp.tsx')
+    const showcaseCss = read('src/styles/showcase.css')
+    const docsCss = read('src/styles/docs.css')
 
-    expect(app).toContain("document.getElementById('docs-main')")
-    expect(app).toContain('main.focus({ preventScroll: true })')
-    expect(app).toContain(
-      "main.scrollIntoView({ block: 'start', behavior: 'auto' })",
-    )
-    expect(css).toMatch(/\.folio-docs-main:focus\s*\{[^}]*outline:/)
-    expect(css).toContain('scroll-margin-top: 40px')
+    expect(showcaseSource).not.toContain('Skip to content')
+    expect(docsSource).not.toContain('Skip to content')
+    expect(showcaseCss).not.toContain('.folio-web-skip')
+    expect(docsCss).not.toContain('.folio-docs-skip')
+    expect(docsCss).toMatch(/\.folio-docs-main:focus\s*\{[^}]*outline:/)
+    expect(docsCss).toContain('scroll-margin-top: 40px')
   })
 
   it('docs app uses the path router and links back to the showcase', () => {
@@ -345,6 +346,19 @@ describe('showcase page', () => {
     expect(showcase()).toContain('GPL-3.0-only')
     expect(showcase()).toContain('<MastheadBand')
     expect(showcase()).toContain('<ThemePanel')
+  })
+  it('pager sections cover all five showcase sections in order', () => {
+    const source = showcase()
+    const start = source.indexOf('const SECTIONS')
+    const block = source.slice(start, source.indexOf('\n]', start))
+    const ids = [...block.matchAll(/id:\s*'([^']+)'/g)].map((match) => match[1])
+    expect(ids).toEqual([
+      'themes',
+      'features',
+      'components',
+      'charts',
+      'start',
+    ])
   })
   it('renders charts with captions, sources, and data tables', () => {
     const charts = read('src/showcase/ShowcaseCharts.tsx')
