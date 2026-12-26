@@ -117,6 +117,59 @@
   background: var(--paper-raised);
 }
 
+.folio-docs-version {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  margin-bottom: var(--s-3);
+}
+
+.folio-docs-version-label {
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.folio-docs-version-select {
+  min-height: 36px;
+  padding: var(--s-1) var(--s-2);
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+}
+
+.folio-docs-version-select:focus-visible {
+  outline: 2px solid var(--violet-ink);
+  outline-offset: 2px;
+}
+
+.folio-docs-archive-banner {
+  padding: var(--s-3);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--vermilion);
+  background: var(--paper-raised);
+}
+
+.folio-docs-archive-copy {
+  margin: 0;
+  max-width: 64ch;
+  color: var(--ink-2);
+  font-size: var(--t-label);
+  line-height: 1.5;
+}
+
+@media (pointer: coarse) {
+  .folio-docs-version-select {
+    min-height: 44px;
+  }
+}
+
 .folio-docs-nav-groups {
   display: flex;
   flex-direction: column;

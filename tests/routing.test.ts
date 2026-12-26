@@ -8,15 +8,67 @@ import { legacyHashTarget, parseRoute } from '../src/router'
 describe('parseRoute', () => {
   it('maps showcase and docs paths', () => {
     expect(parseRoute('/')).toEqual({ kind: 'showcase' })
-    expect(parseRoute('/docs')).toEqual({ kind: 'docs', pageId: null })
-    expect(parseRoute('/docs/')).toEqual({ kind: 'docs', pageId: null })
-    expect(parseRoute('/docs/button')).toEqual({ kind: 'docs', pageId: 'button' })
-    expect(parseRoute('/docs/button/')).toEqual({ kind: 'docs', pageId: 'button' })
-    expect(parseRoute('/docs/data-table')).toEqual({ kind: 'docs', pageId: 'data-table' })
+    expect(parseRoute('/docs')).toEqual({
+      kind: 'docs',
+      versionId: null,
+      pageId: null,
+    })
+    expect(parseRoute('/docs/')).toEqual({
+      kind: 'docs',
+      versionId: null,
+      pageId: null,
+    })
+    expect(parseRoute('/docs/button')).toEqual({
+      kind: 'docs',
+      versionId: null,
+      pageId: 'button',
+    })
+    expect(parseRoute('/docs/button/')).toEqual({
+      kind: 'docs',
+      versionId: null,
+      pageId: 'button',
+    })
+    expect(parseRoute('/docs/data-table')).toEqual({
+      kind: 'docs',
+      versionId: null,
+      pageId: 'data-table',
+    })
+  })
+
+  it('maps versioned docs paths', () => {
+    expect(parseRoute('/docs/0.1')).toEqual({
+      kind: 'docs',
+      versionId: '0.1',
+      pageId: null,
+    })
+    expect(parseRoute('/docs/0.1/')).toEqual({
+      kind: 'docs',
+      versionId: '0.1',
+      pageId: null,
+    })
+    expect(parseRoute('/docs/0.1/button')).toEqual({
+      kind: 'docs',
+      versionId: '0.1',
+      pageId: 'button',
+    })
+    expect(parseRoute('/docs/0.1/overview/')).toEqual({
+      kind: 'docs',
+      versionId: '0.1',
+      pageId: 'overview',
+    })
   })
 
   it('rejects unknown, nested, and malformed paths', () => {
-    for (const path of ['/random', '/docs/a/b', '/docs/%2F', '/docs/%E0%A4%A', '/docs//', '/docsx']) {
+    for (const path of [
+      '/random',
+      '/docs/a/b',
+      '/docs/0.1/a/b',
+      '/docs/%2F',
+      '/docs/0.1/%2F',
+      '/docs/%E0%A4%A',
+      '/docs//',
+      '/docsx',
+    ]) {
       expect(parseRoute(path), path).toEqual({ kind: 'not-found' })
     }
   })

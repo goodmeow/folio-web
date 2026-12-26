@@ -6,8 +6,21 @@ import {
 
 export type Route =
   | { kind: 'showcase' }
-  | { kind: 'docs'; pageId: string | null }
+  | { kind: 'docs'; versionId: string | null; pageId: string | null }
   | { kind: 'not-found' }
+
+const DOCS_VERSION_SEGMENT = /^\d+\.\d+$/
+
+function decodePageId(raw: string): string | null {
+  if (!raw || raw.includes('/')) return null
+  try {
+    const pageId = decodeURIComponent(raw)
+    if (!pageId || pageId.includes('/')) return null
+    return pageId
+  } catch {
+    return null
+  }
+}
 
 export function parseRoute(pathname: string): Route {
   if (pathname === '/') return { kind: 'showcase' }
@@ -17,21 +30,32 @@ export function parseRoute(pathname: string): Route {
       ? pathname.slice(0, -1)
       : pathname
 
-  if (path === '/docs') return { kind: 'docs', pageId: null }
+  if (path === '/docs') {
+    return { kind: 'docs', versionId: null, pageId: null }
+  }
   if (!path.startsWith('/docs/')) return { kind: 'not-found' }
 
-  const raw = path.slice('/docs/'.length)
-  if (!raw || raw.includes('/')) return { kind: 'not-found' }
+  const segments = path.slice('/docs/'.length).split('/')
 
-  let pageId: string
-  try {
-    pageId = decodeURIComponent(raw)
-  } catch {
-    return { kind: 'not-found' }
+  if (segments.length === 1) {
+    const [segment] = segments
+    if (DOCS_VERSION_SEGMENT.test(segment)) {
+      return { kind: 'docs', versionId: segment, pageId: null }
+    }
+    const pageId = decodePageId(segment)
+    return pageId
+      ? { kind: 'docs', versionId: null, pageId }
+      : { kind: 'not-found' }
   }
-  if (!pageId || pageId.includes('/')) return { kind: 'not-found' }
 
-  return { kind: 'docs', pageId }
+  if (segments.length === 2 && DOCS_VERSION_SEGMENT.test(segments[0])) {
+    const pageId = decodePageId(segments[1])
+    return pageId
+      ? { kind: 'docs', versionId: segments[0], pageId }
+      : { kind: 'not-found' }
+  }
+
+  return { kind: 'not-found' }
 }
 
 export function legacyHashTarget(pathname: string, hash: string): string | null {

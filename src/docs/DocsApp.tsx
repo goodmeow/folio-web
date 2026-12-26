@@ -9,22 +9,34 @@ import {
 } from 'folio-ui-prj'
 import { NotFound } from '../NotFound'
 import { Link, navigate } from '../router'
-import { resolveDocsVersion } from './versions'
+import { docsHref } from './DocsLink'
+import { DocsVersionProvider } from './DocsVersionContext'
+import {
+  DOCS_VERSIONS,
+  resolveDocsVersion,
+} from './versions'
 
-export function DocsApp({ pageId }: { pageId: string | null }) {
+export function DocsApp({
+  versionId,
+  pageId,
+}: {
+  versionId: string | null
+  pageId: string | null
+}) {
   const [themePanelOpen, setThemePanelOpen] = useState(false)
   const [navOpen, setNavOpen] = useState(false)
 
-  const version = resolveDocsVersion(null)
+  const version = resolveDocsVersion(versionId)
   const resolvedId = pageId ?? 'overview'
   const page = version?.data.findDocPage(resolvedId)
 
   useEffect(() => {
     setNavOpen(false)
-  }, [page?.id])
+  }, [page?.id, version?.id])
 
   if (!version || !page) return <NotFound />
 
+  const isLatest = version.status === 'latest'
   const docGroups = version.data.docGroups
   const docOrder = version.data.docOrder
   const activeGroupIndex = Math.max(
@@ -40,12 +52,24 @@ export function DocsApp({ pageId }: { pageId: string | null }) {
   const Content = version.data.isComponentPage(page)
     ? null
     : version.data.getGuideContent(page.id)
-  const Demo = version.data.isComponentPage(page)
-    ? version.data.getDemo?.(page.id)
-    : undefined
+  const Demo =
+    version.data.isComponentPage(page) && isLatest
+      ? version.data.getDemo?.(page.id)
+      : undefined
+  const latestVersion = DOCS_VERSIONS[0]
+  const latestPageId = latestVersion.data.findDocPage(page.id)
+    ? page.id
+    : 'overview'
+  const latestHref = docsHref(latestVersion, latestPageId)
+
+  const versionContext = {
+    versionId: version.id,
+    packageVersion: version.data.meta.packageVersion,
+    isLatest,
+  }
 
   return (
-    <>
+    <DocsVersionProvider value={versionContext}>
       <a
         className="folio-docs-skip"
         href="#docs-main"
@@ -72,7 +96,7 @@ export function DocsApp({ pageId }: { pageId: string | null }) {
         onNavigate={(index) => {
           const group = docGroups[index]
           const firstPage = group?.pages[0]
-          if (firstPage) navigate(`/docs/${firstPage.id}`)
+          if (firstPage) navigate(docsHref(version, firstPage.id))
         }}
         actionLabel="Themes"
         onAction={() => setThemePanelOpen(true)}
@@ -92,6 +116,33 @@ export function DocsApp({ pageId }: { pageId: string | null }) {
               {navOpen ? 'Hide sections' : 'Sections'}
             </button>
           </div>
+          <div className="folio-docs-version">
+            <label
+              className="folio-docs-version-label"
+              htmlFor="folio-docs-version"
+            >
+              Version
+            </label>
+            <select
+              id="folio-docs-version"
+              className="folio-docs-version-select"
+              value={version.id}
+              onChange={(event) => {
+                const target = resolveDocsVersion(event.target.value)
+                if (!target) return
+                const targetPageId = target.data.findDocPage(page.id)
+                  ? page.id
+                  : 'overview'
+                navigate(docsHref(target, targetPageId))
+              }}
+            >
+              {DOCS_VERSIONS.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.label} ({item.status === 'latest' ? 'latest' : 'archived'})
+                </option>
+              ))}
+            </select>
+          </div>
           <nav
             id="folio-docs-nav"
             className={`folio-docs-nav${navOpen ? ' folio-docs-nav-open' : ''}`}
@@ -106,7 +157,7 @@ export function DocsApp({ pageId }: { pageId: string | null }) {
                       <li key={item.id}>
                         <Link
                           className="folio-docs-nav-link"
-                          to={`/docs/${item.id}`}
+                          to={docsHref(version, item.id)}
                           aria-current={
                             item.id === page.id ? 'page' : undefined
                           }
@@ -125,19 +176,48 @@ export function DocsApp({ pageId }: { pageId: string | null }) {
         <main className="folio-docs-main" id="docs-main" tabIndex={-1}>
           <Spread>
             <Page side="left" className="folio-docs-page">
-              <p className="folio-docs-kicker">{version.data.pageKicker(page)}</p>
+              <p className="folio-docs-kicker">
+                {version.data.pageKicker(page)}
+              </p>
               <h1 className="folio-docs-title">{page.title}</h1>
               <p className="folio-docs-lede">{page.description}</p>
               <Rule variant="strong" />
 
-              {version.data.isComponentPage(page) && Demo ? (
+              {!isLatest ? (
+                <div className="folio-docs-archive-banner" role="note">
+                  <p className="folio-docs-archive-copy">
+                    You are viewing archived docs for Folio v
+                    {version.data.meta.packageVersion} ({version.label}).{' '}
+                    <Link className="folio-docs-link" to={latestHref}>
+                      Read the latest docs
+                    </Link>
+                    .
+                  </p>
+                </div>
+              ) : null}
+
+              {version.data.isComponentPage(page) ? (
                 <>
-                  <section
-                    className="folio-docs-demo"
-                    aria-label={`${page.title} live demo`}
-                  >
-                    <Demo />
-                  </section>
+                  {Demo ? (
+                    <section
+                      className="folio-docs-demo"
+                      aria-label={`${page.title} live demo`}
+                    >
+                      <Demo />
+                    </section>
+                  ) : (
+                    <section
+                      className="folio-docs-demo"
+                      aria-label={`${page.title} archived demo notice`}
+                    >
+                      <p className="folio-docs-prose">
+                        Interactive demos are available in the latest docs.
+                        This archived page preserves the usage snippet, props,
+                        and accessibility notes for v
+                        {version.data.meta.packageVersion}.
+                      </p>
+                    </section>
+                  )}
                   <BodyColumns>
                     <div>
                       <h2 className="folio-docs-section-title">Usage</h2>
@@ -223,7 +303,7 @@ export function DocsApp({ pageId }: { pageId: string | null }) {
                 {previous ? (
                   <Link
                     className="folio-docs-pager-link"
-                    to={`/docs/${previous.id}`}
+                    to={docsHref(version, previous.id)}
                     rel="prev"
                   >
                     <span className="folio-docs-pager-label">Previous</span>
@@ -235,7 +315,7 @@ export function DocsApp({ pageId }: { pageId: string | null }) {
                 {next ? (
                   <Link
                     className="folio-docs-pager-link folio-docs-pager-link-next"
-                    to={`/docs/${next.id}`}
+                    to={docsHref(version, next.id)}
                     rel="next"
                   >
                     <span className="folio-docs-pager-label">Next</span>
@@ -252,6 +332,6 @@ export function DocsApp({ pageId }: { pageId: string | null }) {
         open={themePanelOpen}
         onClose={() => setThemePanelOpen(false)}
       />
-    </>
+    </DocsVersionProvider>
   )
 }

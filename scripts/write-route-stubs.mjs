@@ -3,7 +3,7 @@ import { writeRouteStubs } from './route-stubs.mjs'
 import {
   COMPONENT_PAGE_IDS,
   GUIDE_PAGE_IDS,
-} from '../src/docs/page-ids.ts'
+} from '../src/docs/versions/0.1/page-ids.ts'
 
 const rootDir = resolve(import.meta.dirname, '..')
 

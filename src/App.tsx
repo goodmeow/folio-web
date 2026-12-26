@@ -16,7 +16,7 @@ function routeTitle(route: ReturnType<typeof useRoute>): string {
     return 'Folio UI Framework — Editorial React components & charts'
   }
   if (route.kind === 'docs') {
-    const page = resolveDocsVersion(null)?.data.findDocPage(
+    const page = resolveDocsVersion(route.versionId)?.data.findDocPage(
       route.pageId ?? 'overview',
     )
     if (page) return `${page.title} — Folio Docs`
@@ -49,7 +49,9 @@ function RouterView() {
   }, [pathname])
 
   if (route.kind === 'showcase') return <Showcase />
-  if (route.kind === 'docs') return <DocsApp pageId={route.pageId} />
+  if (route.kind === 'docs') {
+    return <DocsApp versionId={route.versionId} pageId={route.pageId} />
+  }
   return <NotFound />
 }
 

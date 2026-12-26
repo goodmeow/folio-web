@@ -268,6 +268,20 @@ describe('docs app configuration', () => {
     )
   })
 
+  it('docs shell exposes version selector and archived banner accessibility hooks', () => {
+    const app = read('src/docs/DocsApp.tsx')
+    const css = read('src/styles/docs.css')
+
+    expect(app).toContain('folio-docs-version-select')
+    expect(app).toContain('aria-label="Documentation pages"')
+    expect(app).toContain('folio-docs-archive-banner')
+    expect(app).toContain('resolveDocsVersion(versionId)')
+    expect(app).toContain('Interactive demos are available in the latest docs.')
+    expect(css).toContain('.folio-docs-version')
+    expect(css).toContain('.folio-docs-version-select')
+    expect(css).toContain('.folio-docs-archive-banner')
+  })
+
   it('docs app uses the path router and links back to the showcase', () => {
     const app = read('src/docs/DocsApp.tsx')
     expect(app).toContain("from '../router'")
@@ -334,7 +348,7 @@ describe('showcase page', () => {
     expect(app).toContain("route.kind === 'showcase'")
     expect(app).toContain('<DocsApp')
     expect(app).toContain('<NotFound')
-    expect(read('src/NotFound.tsx')).toContain('/docs/overview')
+    expect(read('src/NotFound.tsx')).toContain("navigate('/docs')")
   })
 })
 

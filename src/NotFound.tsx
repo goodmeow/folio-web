@@ -13,7 +13,7 @@ export function NotFound() {
             documentation or return to the showcase.
           </p>
           <div className="folio-web-notfound-actions">
-            <Button variant="solid" onClick={() => navigate('/docs/overview')}>
+            <Button variant="solid" onClick={() => navigate('/docs')}>
               Read the docs
             </Button>
             <Button variant="outline" onClick={() => navigate('/')}>
