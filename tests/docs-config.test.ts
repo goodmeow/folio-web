@@ -360,6 +360,28 @@ describe('showcase page', () => {
     expect(css).toContain('var(--')
     expect(css).not.toMatch(/#[0-9a-fA-F]{3,8}/)
   })
+  it('sizes KpiStrip to its cells and applies the mobile grid after library styles', () => {
+    const css = read('src/styles/kpi.css')
+    for (const count of [1, 2, 3]) {
+      expect(css).toContain(
+        `.folio-kpi-strip:has(> .folio-kpi-cell:nth-child(${count}):last-child)`,
+      )
+    }
+    expect(css).toMatch(
+      /@media\s*\(max-width:\s*767px\)[\s\S]*\.folio-kpi-strip\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/,
+    )
+    expect(css).toMatch(
+      /\.folio-kpi-cell\s*\+\s*\.folio-kpi-cell\s*\{[^}]*border-left:\s*0/,
+    )
+    expect(css).toMatch(
+      /\.folio-kpi-cell:nth-child\(n \+ 3\)\s*\{[^}]*border-top:\s*1px solid var\(--rule\)/,
+    )
+    expect(css).toContain('.folio-kpi-cell:last-child:nth-child(odd)')
+    const main = read('src/main.tsx')
+    expect(main.indexOf("import './styles/kpi.css'")).toBeGreaterThan(
+      main.indexOf("import '@goodmeow-prj/folio-ui-prj/styles.css'"),
+    )
+  })
   it('maps / to the showcase and uses a NotFound view', () => {
     const app = read('src/App.tsx')
     expect(app).toContain("route.kind === 'showcase'")
