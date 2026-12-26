@@ -1,0 +1,519 @@
+/* Showcase landing page. All hooks use the .folio-web- prefix and tokens only. */
+
+.folio-web-showcase {
+  min-height: 100svh;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.folio-web-main {
+  padding-top: 40px;
+  box-sizing: border-box;
+}
+
+.folio-web-skip {
+  position: fixed;
+  top: calc(40px + var(--s-2));
+  left: var(--s-2);
+  z-index: 200;
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--ink);
+  background: var(--paper-raised);
+  color: var(--ink);
+  font-size: var(--t-label);
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.folio-web-skip:focus {
+  transform: translateY(0);
+}
+
+.folio-web-logo {
+  color: inherit;
+  text-decoration: none;
+}
+
+.folio-web-logo:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.folio-web-kicker {
+  margin: 0;
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.folio-web-display {
+  margin: 0;
+  max-width: 12ch;
+  color: var(--ink);
+  font-size: var(--t-display);
+  font-weight: 430;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.folio-web-lede {
+  margin: 0;
+  max-width: 58ch;
+  color: var(--ink-2);
+  font-size: var(--t-lede);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.folio-web-note {
+  margin: 0;
+  max-width: 72ch;
+  color: var(--ink-2);
+  font-size: var(--t-label);
+  line-height: 1.55;
+}
+
+.folio-web-inline-code {
+  padding: 0 var(--s-1);
+  border: 1px solid var(--rule);
+  background: var(--paper-raised);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+
+.folio-web-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.folio-web-hero-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.folio-web-install {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  max-width: 100%;
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--ink);
+  background: var(--paper-raised);
+  box-sizing: border-box;
+}
+
+.folio-web-install-label {
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.folio-web-install-code {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+  overflow-wrap: anywhere;
+}
+
+.folio-web-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.folio-web-kpi-panel {
+  padding: var(--s-4);
+  border: 1px solid var(--rule);
+  background: var(--paper-raised);
+}
+
+.folio-web-section {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--s-8) var(--outer-margin);
+  border-bottom: 1px solid var(--rule);
+  box-sizing: border-box;
+  scroll-margin-top: 40px;
+}
+
+.folio-web-section-head {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: var(--s-4);
+  align-items: start;
+  margin-bottom: var(--s-5);
+}
+
+.folio-web-section-number {
+  margin: 0;
+  color: var(--vermilion-ink);
+  font-family: var(--font-mono);
+  font-size: var(--t-h3);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.folio-web-h2 {
+  margin: var(--s-2) 0 0;
+  color: var(--ink);
+  font-size: var(--t-h2);
+  font-weight: 430;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.folio-web-section-lede {
+  margin-top: var(--s-3);
+}
+
+.folio-web-theme-band {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin: 0 0 var(--s-4);
+}
+
+.folio-web-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--rule);
+  border-left: 1px solid var(--rule);
+}
+
+.folio-web-feature {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  min-width: 0;
+  padding: var(--s-4);
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+  box-sizing: border-box;
+}
+
+.folio-web-feature-index {
+  margin: 0;
+  color: var(--vermilion-ink);
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.folio-web-feature-title {
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--t-body);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.folio-web-feature-copy {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--t-label);
+  line-height: 1.55;
+}
+
+.folio-web-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--rule);
+  border-left: 1px solid var(--rule);
+}
+
+.folio-web-gallery-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  min-width: 0;
+  padding: var(--s-4);
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper-raised);
+  box-sizing: border-box;
+}
+
+.folio-web-gallery-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+
+.folio-web-gallery-title {
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--t-body);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.folio-web-gallery-link {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+}
+
+.folio-web-gallery-link:hover {
+  border-bottom-color: var(--ink);
+}
+
+.folio-web-gallery-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.folio-web-gallery-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-2);
+  min-width: 0;
+}
+
+.folio-web-gallery-copy {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--t-body);
+  line-height: 1.55;
+}
+
+.folio-web-charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-4);
+  align-items: start;
+}
+
+.folio-web-chart-wide {
+  grid-column: 1 / -1;
+}
+
+.folio-web-start-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--s-4);
+  align-items: start;
+}
+
+.folio-web-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  min-width: 0;
+  padding: var(--s-4);
+  border: 1px solid var(--rule);
+  background: var(--paper-raised);
+  box-sizing: border-box;
+}
+
+.folio-web-panel-title {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.folio-web-code {
+  margin: 0;
+  padding: var(--s-3);
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+  line-height: 1.55;
+  tab-size: 2;
+  white-space: pre;
+}
+
+.folio-web-start-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-4);
+}
+
+.folio-web-start-link {
+  color: var(--ink);
+  font-size: var(--t-label);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+}
+
+.folio-web-start-link:hover {
+  border-bottom-color: var(--ink);
+}
+
+.folio-web-exports {
+  margin-top: var(--s-4);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--rule);
+}
+
+.folio-web-export {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  min-width: 0;
+}
+
+.folio-web-export-file {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+}
+
+.folio-web-footer {
+  border-top: 1px solid var(--rule);
+  background: var(--paper-raised);
+}
+
+.folio-web-footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--s-6) var(--outer-margin);
+  box-sizing: border-box;
+}
+
+.folio-web-footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-4);
+}
+
+.folio-web-footer-brand {
+  margin: 0 0 var(--s-1);
+  color: var(--ink);
+  font-size: var(--t-h3);
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.folio-web-footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-4);
+}
+
+.folio-web-footer-link {
+  color: var(--ink-2);
+  font-size: var(--t-label);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.folio-web-footer-link:hover {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+.folio-web-footer-meta {
+  margin: 0;
+  max-width: 90ch;
+  color: var(--ink-3);
+  font-size: var(--t-micro);
+  line-height: 1.6;
+}
+
+@media (pointer: coarse) {
+  .folio-web-showcase .folio-btn {
+    min-height: 44px;
+    height: auto;
+  }
+
+  .folio-web-gallery-link,
+  .folio-web-start-link,
+  .folio-web-footer-link,
+  .folio-web-logo {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 900px) {
+  .folio-web-section {
+    padding: var(--s-6) var(--outer-margin);
+  }
+
+  .folio-web-section-head {
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: var(--s-3);
+  }
+
+  .folio-web-feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .folio-web-gallery-grid,
+  .folio-web-charts-grid,
+  .folio-web-start-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .folio-web-chart-wide {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .folio-web-display {
+    max-width: none;
+  }
+
+  .folio-web-section {
+    padding: var(--s-5) var(--outer-margin) var(--s-6);
+  }
+
+  .folio-web-section-head {
+    grid-template-columns: 1fr;
+    gap: var(--s-2);
+  }
+
+  .folio-web-feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .folio-web-feature,
+  .folio-web-gallery-card,
+  .folio-web-panel {
+    padding: var(--s-3);
+  }
+
+  .folio-web-footer-inner {
+    padding: var(--s-5) var(--outer-margin);
+  }
+}

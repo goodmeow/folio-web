@@ -1,0 +1,56 @@
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { stubPathsFor, writeRouteStubs } from '../scripts/route-stubs.mjs'
+import { legacyHashTarget, parseRoute } from '../src/router'
+
+describe('parseRoute', () => {
+  it('maps showcase and docs paths', () => {
+    expect(parseRoute('/')).toEqual({ kind: 'showcase' })
+    expect(parseRoute('/docs')).toEqual({ kind: 'docs', pageId: null })
+    expect(parseRoute('/docs/')).toEqual({ kind: 'docs', pageId: null })
+    expect(parseRoute('/docs/button')).toEqual({ kind: 'docs', pageId: 'button' })
+    expect(parseRoute('/docs/button/')).toEqual({ kind: 'docs', pageId: 'button' })
+    expect(parseRoute('/docs/data-table')).toEqual({ kind: 'docs', pageId: 'data-table' })
+  })
+
+  it('rejects unknown, nested, and malformed paths', () => {
+    for (const path of ['/random', '/docs/a/b', '/docs/%2F', '/docs/%E0%A4%A', '/docs//', '/docsx']) {
+      expect(parseRoute(path), path).toEqual({ kind: 'not-found' })
+    }
+  })
+})
+
+describe('legacyHashTarget', () => {
+  it('redirects only root hash links to docs paths', () => {
+    expect(legacyHashTarget('/', '#/button')).toBe('/docs/button')
+    expect(legacyHashTarget('/', '#/data-table')).toBe('/docs/data-table')
+    expect(legacyHashTarget('/', '')).toBeNull()
+    expect(legacyHashTarget('/', '#/Bad Id')).toBeNull()
+    expect(legacyHashTarget('/docs/button', '#/button')).toBeNull()
+  })
+})
+
+describe('route stubs', () => {
+  it('builds docs index and per-page paths and rejects bad ids', () => {
+    expect(stubPathsFor(['button', 'overview'])).toEqual([
+      'docs/index.html',
+      'docs/button/index.html',
+      'docs/overview/index.html',
+    ])
+    expect(() => stubPathsFor(['../evil'])).toThrow()
+  })
+
+  it('copies dist/index.html into stub paths', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'folio-stubs-'))
+    writeFileSync(join(dir, 'index.html'), '<!doctype html><div id="root"></div>')
+    const written = writeRouteStubs(dir, ['button'])
+    expect(written).toEqual(['docs/index.html', 'docs/button/index.html'])
+    expect(readFileSync(join(dir, 'docs/button/index.html'), 'utf-8')).toContain('id="root"')
+    rmSync(dir, { recursive: true, force: true })
+    const missing = mkdtempSync(join(tmpdir(), 'folio-stubs-'))
+    expect(() => writeRouteStubs(missing, ['button'])).toThrow()
+    rmSync(missing, { recursive: true, force: true })
+  })
+})
