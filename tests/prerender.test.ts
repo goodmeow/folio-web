@@ -61,10 +61,27 @@ describe('prerender build contracts', () => {
     expect(pkg.scripts?.build).toContain('node scripts/prerender.mjs')
     expect(pkg.scripts?.build).not.toContain('write-route-stubs')
     expect(existsSync(resolve(repoRoot, 'scripts/prerender.mjs'))).toBe(true)
+    expect(existsSync(resolve(repoRoot, 'scripts/load-ssr.mjs'))).toBe(true)
+    expect(read('scripts/prerender.mjs')).toContain('loadSsrModule')
     expect(existsSync(resolve(repoRoot, 'scripts/write-route-stubs.mjs'))).toBe(
       false,
     )
     expect(existsSync(resolve(repoRoot, 'scripts/route-stubs.mjs'))).toBe(false)
+  })
+
+  it('configures Cloudflare Workers static assets with clean URLs and custom 404', () => {
+    const config = JSON.parse(read('wrangler.jsonc')) as {
+      name?: string
+      assets?: {
+        directory?: string
+        not_found_handling?: string
+        html_handling?: string
+      }
+    }
+    expect(config.name).toBe('folio-web')
+    expect(config.assets?.directory).toBe('./dist')
+    expect(config.assets?.not_found_handling).toBe('404-page')
+    expect(config.assets?.html_handling).toBe('drop-trailing-slash')
   })
 
   it('serves unknown page routes through a real 404 page in nginx', () => {

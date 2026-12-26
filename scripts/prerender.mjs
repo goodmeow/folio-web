@@ -1,16 +1,17 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
-import {
+import { loadSsrModule } from './load-ssr.mjs'
+
+const rootDir = resolve(import.meta.dirname, '..')
+const distDir = join(rootDir, 'dist')
+const {
   SITE_URL,
   getPrerenderPaths,
   getRouteMeta,
   getSitemapPaths,
   renderNotFound,
   renderRoute,
-} from '../.ssr/ssr.js'
-
-const rootDir = resolve(import.meta.dirname, '..')
-const distDir = join(rootDir, 'dist')
+} = await loadSsrModule(rootDir)
 const template = readFileSync(join(distDir, 'index.html'), 'utf8')
 
 if (!template.includes('<div id="root"></div>')) {

@@ -11,3 +11,4 @@ docs/superpowers
 coverage
 *.log
 .ssr
+.wrangler

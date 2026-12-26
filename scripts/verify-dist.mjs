@@ -1,15 +1,16 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { getThemeInitScript } from '@goodmeow-prj/folio-ui-prj'
-import {
+import { loadSsrModule } from './load-ssr.mjs'
+
+const rootDir = resolve(import.meta.dirname, '..')
+const distDir = join(rootDir, 'dist')
+const {
   SITE_URL,
   getPrerenderPaths,
   getRouteMeta,
   getSitemapPaths,
-} from '../.ssr/ssr.js'
-
-const rootDir = resolve(import.meta.dirname, '..')
-const distDir = join(rootDir, 'dist')
+} = await loadSsrModule(rootDir)
 
 if (!existsSync(join(distDir, 'index.html'))) {
   throw new Error('dist/index.html is missing; run npm run build first')
