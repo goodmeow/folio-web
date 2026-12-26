@@ -200,7 +200,7 @@ describe('docs app configuration', () => {
     expect(pkg.scripts?.dev).toBe('vite')
     expect(pkg.scripts?.build).toContain('tsc --noEmit')
     expect(pkg.scripts?.build).toContain('vite build')
-    expect(pkg.scripts?.build).toContain('write-route-stubs.mjs')
+    expect(pkg.scripts?.build).toContain('prerender.mjs')
     expect(pkg.scripts?.preview).toBe('vite preview')
     expect(pkg.scripts?.test).toBe('vitest run')
     expect(pkg.scripts?.typecheck).toBe('tsc --noEmit')

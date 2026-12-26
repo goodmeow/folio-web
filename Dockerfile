@@ -15,6 +15,9 @@ RUN git clone https://github.com/goodmeow/folio-ui.git ../folio \
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
+
+ARG GOOGLE_SITE_VERIFICATION=""
+ENV GOOGLE_SITE_VERIFICATION=$GOOGLE_SITE_VERIFICATION
 RUN npm run build
 
 FROM nginx:alpine AS runtime

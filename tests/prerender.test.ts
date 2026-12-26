@@ -1,0 +1,69 @@
+import { existsSync, readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { URL, fileURLToPath } from 'node:url'
+import { describe, expect, it } from 'vitest'
+import { renderNotFound, renderRoute } from '../src/ssr'
+
+const repoRoot = fileURLToPath(new URL('..', import.meta.url))
+
+function read(relativePath: string): string {
+  return readFileSync(resolve(repoRoot, relativePath), 'utf-8')
+}
+
+describe('server rendering', () => {
+  it('renders showcase, guides, and versioned docs with real content', () => {
+    const home = renderRoute('/')
+    expect(home).toContain('Folio UI Framework')
+    expect(home).toContain('<main')
+    expect(home).toContain('<h1')
+
+    const guide = renderRoute('/docs/getting-started')
+    expect(guide).toContain('Requirements')
+    expect(guide).toContain('Install')
+
+    const versioned = renderRoute('/docs/0.1/button')
+    expect(versioned).toContain('Button')
+    expect(versioned).toContain('Props and exports for')
+    expect(versioned).toContain('folio-docs-version-select')
+
+    expect(renderRoute('/docs/0.1/not-a-page')).toContain('Page not found')
+    expect(renderRoute('/random')).toContain('Page not found')
+    expect(renderNotFound()).toContain('Page not found')
+  })
+
+  it('does not leak a fake window global after rendering', () => {
+    renderRoute('/')
+    expect(typeof (globalThis as { window?: unknown }).window).toBe('undefined')
+  })
+})
+
+describe('prerender build contracts', () => {
+  it('uses the prerender script instead of route stub scripts', () => {
+    const pkg = JSON.parse(read('package.json')) as {
+      scripts?: Record<string, string>
+    }
+    expect(pkg.scripts?.build).toContain('node scripts/prerender.mjs')
+    expect(pkg.scripts?.build).not.toContain('write-route-stubs')
+    expect(existsSync(resolve(repoRoot, 'scripts/prerender.mjs'))).toBe(true)
+    expect(existsSync(resolve(repoRoot, 'scripts/write-route-stubs.mjs'))).toBe(
+      false,
+    )
+    expect(existsSync(resolve(repoRoot, 'scripts/route-stubs.mjs'))).toBe(false)
+  })
+
+  it('serves unknown page routes through a real 404 page in nginx', () => {
+    const nginx = read('nginx.conf')
+    expect(nginx).toContain('try_files $uri $uri/index.html =404;')
+    expect(nginx).toContain('error_page 404 /404.html;')
+    expect(nginx).toContain('location ^~ /assets/')
+    expect(nginx).not.toContain('try_files $uri $uri/index.html /index.html;')
+  })
+
+  it('passes optional Search Console verification into the Docker build', () => {
+    const dockerfile = read('Dockerfile')
+    expect(dockerfile).toContain('ARG GOOGLE_SITE_VERIFICATION=""')
+    expect(dockerfile).toContain(
+      'ENV GOOGLE_SITE_VERIFICATION=$GOOGLE_SITE_VERIFICATION',
+    )
+  })
+})

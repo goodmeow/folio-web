@@ -35,7 +35,8 @@ describe('web deployment config', () => {
     const nginx = read('nginx.conf')
 
     expect(nginx).toContain('root /usr/share/nginx/html;')
-    expect(nginx).toContain('try_files $uri $uri/index.html /index.html;')
+    expect(nginx).toContain('try_files $uri $uri/index.html =404;')
+    expect(nginx).toContain('error_page 404 /404.html;')
     expect(nginx).toContain('autoindex off;')
     expect(nginx).toContain('max-age=31536000, immutable')
     expect(nginx).toContain('Cache-Control "no-cache"')
@@ -68,6 +69,7 @@ describe('web deployment config', () => {
       '.opencode',
       '.superpowers',
       'docs/superpowers',
+      '.ssr',
       '*.tgz',
       'coverage',
       '*.log',
