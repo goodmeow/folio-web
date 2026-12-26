@@ -21,7 +21,7 @@ const THEME_IDS = [
   'riso-pastel',
 ] as const
 
-const PAGE_IDS = [
+const COMPONENT_PAGE_IDS = [
   'overview',
   'theme',
   'button',
@@ -48,6 +48,18 @@ const PAGE_IDS = [
   'scroll-line-chart',
   'scrolly-stacked-columns',
   'scatter-plot',
+] as const
+
+const GUIDE_PAGE_IDS = [
+  'getting-started',
+  'tailwind',
+  'accessibility',
+  'theming',
+  'hooks',
+  'utilities',
+  'theme-api',
+  'changelog',
+  'license',
 ] as const
 
 function read(relativePath: string): string {
@@ -103,12 +115,13 @@ describe('docs app configuration', () => {
     expect(html).toContain('<script type="module" src="/src/main.tsx">')
   })
 
-  it('page registry and demos cover every page id', () => {
+  it('page registry, guide content, and demos cover every page id', () => {
     const source = read('src/docs/pages.tsx')
     const propsSource = read('src/docs/page-props.ts')
     const demosSource = read('src/docs/demos.tsx')
+    const contentSource = read('src/docs/content/index.tsx')
 
-    for (const pageId of PAGE_IDS) {
+    for (const pageId of COMPONENT_PAGE_IDS) {
       expect(source, `missing page id: ${pageId}`).toMatch(
         new RegExp(`['"]${pageId}['"]`),
       )
@@ -117,9 +130,28 @@ describe('docs app configuration', () => {
         new RegExp(`(?:['"]${escaped}['"]|\\b${escaped})\\s*:\\s*\\[`),
       )
     }
+    for (const pageId of GUIDE_PAGE_IDS) {
+      expect(source, `missing guide page id: ${pageId}`).toMatch(
+        new RegExp(`['"]${pageId}['"]`),
+      )
+      expect(contentSource, `missing guide content: ${pageId}`).toContain(
+        pageId,
+      )
+    }
 
     expect(source).toContain('export type PageId = (typeof PAGE_LIST)[number][\'id\']')
+    expect(source).toContain('GUIDE_PAGE_LIST')
+    expect(source).toContain('DOC_GROUPS')
+    expect(source).toContain('findDocPage')
+    expect(source).not.toContain('pageIdFromHash')
     expect(demosSource).toContain('satisfies Record<PageId, ComponentType>')
+
+    const manifest = JSON.parse(read('src/docs/page-ids.json')) as {
+      component: string[]
+      guide: string[]
+    }
+    expect(manifest.component).toEqual([...COMPONENT_PAGE_IDS])
+    expect(manifest.guide).toEqual([...GUIDE_PAGE_IDS])
 
     const entriesMatch =
       /const DEMO_ENTRIES = \{([\s\S]*?)\}\s*satisfies Record<PageId, ComponentType>/.exec(
@@ -131,7 +163,7 @@ describe('docs app configuration', () => {
         /^\s{2}(?:'([^']+)'|"([^"]+)"|([A-Za-z_$][\w$]*)):/gm,
       ),
     ].map((match) => match[1] ?? match[2] ?? match[3])
-    expect(demoKeys.sort()).toEqual([...PAGE_IDS].sort())
+    expect(demoKeys.sort()).toEqual([...COMPONENT_PAGE_IDS].sort())
   })
 
   it('wraps every chart demo in ChartFigure with caption, source, and data table', () => {
@@ -264,7 +296,8 @@ describe('docs app configuration', () => {
       expect(new Set(list).size).toBe(list.length)
       for (const id of list) expect(id).toMatch(/^[a-z0-9-]+$/)
     }
-    expect(manifest.component).toEqual([...PAGE_IDS])
+    expect(manifest.component).toEqual([...COMPONENT_PAGE_IDS])
+    expect(manifest.guide).toEqual([...GUIDE_PAGE_IDS])
   })
 
   it('docs app uses the path router and links back to the showcase', () => {
@@ -272,6 +305,10 @@ describe('docs app configuration', () => {
     expect(app).toContain("from '../router'")
     expect(app).toContain('to="/"')
     expect(app).not.toContain('hashchange')
+    expect(app).toContain('DOC_GROUPS')
+    expect(app).toContain('GUIDE_CONTENT')
+    expect(app).toContain('<Content')
+    expect(app).toContain('folio-docs-pager')
     const router = read('src/router.tsx')
     expect(router).toContain('pushState')
     expect(router).toContain('useSyncExternalStore')
@@ -330,5 +367,185 @@ describe('showcase page', () => {
     expect(app).toContain('<DocsApp')
     expect(app).toContain('<NotFound')
     expect(read('src/NotFound.tsx')).toContain('/docs/overview')
+  })
+})
+
+describe('guide content', () => {
+  it('creates a content module for every guide page', () => {
+    const files = [
+      'blocks.tsx',
+      'index.tsx',
+      'GettingStarted.tsx',
+      'TailwindGuide.tsx',
+      'AccessibilityGuide.tsx',
+      'ThemingGuide.tsx',
+      'HooksReference.tsx',
+      'UtilitiesReference.tsx',
+      'ThemeApiReference.tsx',
+      'ChangelogPage.tsx',
+      'LicensePage.tsx',
+    ]
+    for (const file of files) {
+      expect(existsSync(resolve(docsRoot, 'src/docs/content', file)), file).toBe(
+        true,
+      )
+    }
+    const index = read('src/docs/content/index.tsx')
+    expect(index).toContain(
+      'export const GUIDE_CONTENT: Record<GuidePageId, ComponentType>',
+    )
+    for (const id of GUIDE_PAGE_IDS) expect(index).toContain(`'${id}'`)
+    const blocks = read('src/docs/content/blocks.tsx')
+    expect(blocks).toContain('export function Section')
+    expect(blocks).toContain('export function CodeBlock')
+    expect(blocks).toContain('folio-docs-content-section')
+    expect(blocks).toContain('folio-docs-code')
+  })
+
+  it('guide pages document setup, Tailwind, accessibility, and theming', () => {
+    const gettingStarted = read('src/docs/content/GettingStarted.tsx')
+    for (const text of [
+      'npm install folio-ui-framework',
+      '>=18.3.0 <20',
+      '>=20.19.0',
+      'getThemeInitScript',
+      'ThemeProvider',
+      'styles.css',
+      'tokens.css',
+      'base.css',
+      'GPL-3.0-only',
+      '/docs/theming',
+      '/docs/tailwind',
+      '/docs/accessibility',
+    ]) {
+      expect(gettingStarted, `GettingStarted missing ${text}`).toContain(text)
+    }
+
+    const tailwind = read('src/docs/content/TailwindGuide.tsx')
+    for (const text of [
+      '@layer theme, base, components, folio, utilities;',
+      "@import 'tailwindcss';",
+      "@import 'folio-ui-framework/styles.css' layer(folio);",
+      '--font-sans',
+      '--font-mono',
+      '--ease-out',
+      '--ease-in-out',
+      'base.css',
+      'FOLIO_THEMES',
+      'useTheme',
+    ]) {
+      expect(tailwind, `TailwindGuide missing ${text}`).toContain(text)
+    }
+
+    const a11y = read('src/docs/content/AccessibilityGuide.tsx')
+    for (const text of [
+      'useEditorialShortcuts',
+      '2.1.4',
+      'aria-describedby',
+      'aria-invalid',
+      'htmlFor',
+      'prefers-reduced-motion',
+      'dialog',
+      'contrastRatio',
+      'WCAG 2.2 AA',
+      '/docs/hooks',
+    ]) {
+      expect(a11y, `AccessibilityGuide missing ${text}`).toContain(text)
+    }
+
+    const theming = read('src/docs/content/ThemingGuide.tsx')
+    for (const text of [
+      'FOLIO_THEMES',
+      'data-theme',
+      'folio-theme',
+      'folio:themechange',
+      'prefers-color-scheme',
+      'color-scheme',
+      '[data-theme=',
+      'document.documentElement',
+    ]) {
+      expect(theming, `ThemingGuide missing ${text}`).toContain(text)
+    }
+  })
+
+  it('reference pages document hooks, utilities, theme API, changelog, and license', () => {
+    const hooks = read('src/docs/content/HooksReference.tsx')
+    for (const name of [
+      'useTheme',
+      'useEditorialShortcuts',
+      'useModalDialog',
+      'useReveal',
+      'useCountUp',
+      'useScrollProgress',
+      'useChartWidth',
+    ]) {
+      expect(hooks, `HooksReference missing ${name}`).toContain(name)
+    }
+
+    const utilities = read('src/docs/content/UtilitiesReference.tsx')
+    for (const name of [
+      'cx',
+      'escapeCsvCell',
+      'toCsv',
+      'downloadCsv',
+      'announce',
+      'contrastRatio',
+      'hexToRgb',
+      'relativeLuminance',
+      'clamp',
+      'scaleLinear',
+      'extent',
+      'linePoints',
+      'olsRegression',
+    ]) {
+      expect(utilities, `UtilitiesReference missing ${name}`).toContain(name)
+    }
+
+    const themeApi = read('src/docs/content/ThemeApiReference.tsx')
+    for (const name of [
+      'FOLIO_THEMES',
+      'FOLIO_THEME_IDS',
+      'FOLIO_THEME_STORAGE_KEY',
+      'DEFAULT_FOLIO_THEME',
+      'DARK_FOLIO_THEME',
+      'ThemeContext',
+      'applyTheme',
+      'resolveInitialTheme',
+      'getThemeInitScript',
+      'isFolioThemeId',
+      'ThemeProvider',
+      'useTheme',
+      'FolioTheme',
+      'FolioThemeId',
+    ]) {
+      expect(themeApi, `ThemeApiReference missing ${name}`).toContain(name)
+    }
+
+    const changelog = read('src/docs/content/ChangelogPage.tsx')
+    expect(changelog).toContain('CHANGELOG.md?raw')
+    expect(changelog).toContain('__FOLIO_VERSION__')
+    expect(changelog).toContain(
+      'https://github.com/goodmeow/folio-ui/blob/main/CHANGELOG.md',
+    )
+    expect(existsSync(resolve(docsRoot, 'CHANGELOG.md'))).toBe(true)
+
+    const license = read('src/docs/content/LicensePage.tsx')
+    for (const text of [
+      'GPL-3.0-only',
+      'https://github.com/goodmeow/folio-ui/blob/main/LICENSE',
+      'THIRD_PARTY_NOTICES.md',
+      'Google AI Studio',
+      'Interactive Data Dashboard',
+    ]) {
+      expect(license, `LicensePage missing ${text}`).toContain(text)
+    }
+  })
+
+  it('styles content sections and pager with folio-docs classes', () => {
+    const css = read('src/styles/docs.css')
+    expect(css).toContain('.folio-docs-content-section')
+    expect(css).toContain('.folio-docs-pager')
+    expect(css).toContain('.folio-docs-pager-link')
+    expect(css).toMatch(/\.folio-docs-pager-link\s*\{[^}]*border:\s*1px solid var\(--rule\)/)
   })
 })

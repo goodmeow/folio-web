@@ -1,6 +1,16 @@
 import { PAGE_PROPS } from './page-props'
 
 export type PageGroupId = 'start' | 'primitives' | 'overlays' | 'data' | 'charts'
+export type GuideGroupId = 'start' | 'guides' | 'reference' | 'project'
+export type DocGroupId =
+  | 'start'
+  | 'guides'
+  | 'primitives'
+  | 'overlays'
+  | 'data'
+  | 'charts'
+  | 'reference'
+  | 'project'
 
 export interface PageProp {
   name: string
@@ -19,10 +29,23 @@ export interface PageMeta {
   props: readonly PageProp[]
 }
 
-export interface PageGroup {
-  id: PageGroupId
+export interface ComponentPageMeta extends PageMeta {
+  kind: 'component'
+}
+
+export interface GuidePageMeta {
+  id: GuidePageId
+  title: string
+  group: GuideGroupId
+  description: string
+}
+
+export type DocPage = ComponentPageMeta | GuidePageMeta
+
+export interface DocGroup {
+  id: DocGroupId
   label: string
-  pages: readonly PageMeta[]
+  pages: readonly DocPage[]
 }
 
 const PAGE_LIST = [
@@ -582,16 +605,99 @@ const rows: readonly LikertRow[] = [
 
 export type PageId = (typeof PAGE_LIST)[number]['id']
 
-export const PAGES: readonly PageMeta[] = PAGE_LIST.map((page) => ({
+export const PAGES: readonly ComponentPageMeta[] = PAGE_LIST.map((page) => ({
   ...page,
+  kind: 'component',
   props: PAGE_PROPS[page.id],
 }))
 
-export const PAGE_GROUPS: readonly PageGroup[] = [
+export const GUIDE_PAGE_LIST = [
+  {
+    id: 'getting-started',
+    title: 'Getting Started',
+    group: 'start',
+    description:
+      'Install folio-ui-framework, wire ThemeProvider, import the stylesheets, and add the zero-FOUC theme script to a Vite app.',
+  },
+  {
+    id: 'tailwind',
+    title: 'Tailwind CSS v4',
+    group: 'guides',
+    description:
+      'Place Folio inside a cascade layer so Tailwind CSS v4 utilities can override component styles without fighting unlayered CSS.',
+  },
+  {
+    id: 'accessibility',
+    title: 'Accessibility',
+    group: 'guides',
+    description:
+      'How Folio handles focus rings, reduced motion, native dialogs, keyboard shortcuts, labelled inputs, and chart announcements.',
+  },
+  {
+    id: 'theming',
+    title: 'Theming',
+    group: 'guides',
+    description:
+      'Understand the seven built-in themes, the theme runtime, storage and prefers-color-scheme fallbacks, and token overrides.',
+  },
+  {
+    id: 'hooks',
+    title: 'Hooks',
+    group: 'reference',
+    description:
+      'Reference for the exported React hooks: theme access, editorial shortcuts, modal dialogs, reveal, count-up, scroll progress, and chart width.',
+  },
+  {
+    id: 'utilities',
+    title: 'Utilities',
+    group: 'reference',
+    description:
+      'Reference for class-name, CSV, live-region, contrast, and chart-math helpers exported by folio-ui-framework.',
+  },
+  {
+    id: 'theme-api',
+    title: 'Theme API',
+    group: 'reference',
+    description:
+      'Constants, functions, types, and ThemeProvider props that power the Folio theme runtime.',
+  },
+  {
+    id: 'changelog',
+    title: 'Changelog',
+    group: 'project',
+    description:
+      'Release history for folio-ui-framework, from the first public 0.1.0 edition onward.',
+  },
+  {
+    id: 'license',
+    title: 'License',
+    group: 'project',
+    description:
+      'GPL-3.0-only licensing, third-party attribution, and what consuming applications must comply with.',
+  },
+] as const
+
+export type GuidePageId = (typeof GUIDE_PAGE_LIST)[number]['id']
+
+export const GUIDE_PAGES: readonly GuidePageMeta[] = GUIDE_PAGE_LIST
+
+function guidePages(group: GuideGroupId): readonly GuidePageMeta[] {
+  return GUIDE_PAGES.filter((page) => page.group === group)
+}
+
+export const DOC_GROUPS: readonly DocGroup[] = [
   {
     id: 'start',
     label: 'Start',
-    pages: PAGES.filter((page) => page.group === 'start'),
+    pages: [
+      ...guidePages('start'),
+      ...PAGES.filter((page) => page.group === 'start'),
+    ],
+  },
+  {
+    id: 'guides',
+    label: 'Guides',
+    pages: guidePages('guides'),
   },
   {
     id: 'primitives',
@@ -613,15 +719,33 @@ export const PAGE_GROUPS: readonly PageGroup[] = [
     label: 'Charts',
     pages: PAGES.filter((page) => page.group === 'charts'),
   },
+  {
+    id: 'reference',
+    label: 'Reference',
+    pages: guidePages('reference'),
+  },
+  {
+    id: 'project',
+    label: 'Project',
+    pages: guidePages('project'),
+  },
 ]
 
-export function findPage(id: string): PageMeta | undefined {
-  return PAGES.find((page) => page.id === id)
+export const DOC_ORDER: readonly DocPage[] = DOC_GROUPS.flatMap(
+  (group) => group.pages,
+)
+
+export function isComponentPage(page: DocPage): page is ComponentPageMeta {
+  return 'kind' in page && page.kind === 'component'
 }
 
-export function pageKicker(page: PageMeta): string {
-  const index = PAGE_LIST.findIndex((item) => item.id === page.id)
+export function findDocPage(id: string): DocPage | undefined {
+  return DOC_ORDER.find((page) => page.id === id)
+}
+
+export function pageKicker(page: DocPage): string {
+  const index = DOC_ORDER.findIndex((item) => item.id === page.id)
   const section = String(index + 1).padStart(2, '0')
-  const group = PAGE_GROUPS.find((item) => item.id === page.group)
+  const group = DOC_GROUPS.find((item) => item.id === page.group)
   return `Folio docs / ${group?.label ?? page.group} / ${section}`
 }

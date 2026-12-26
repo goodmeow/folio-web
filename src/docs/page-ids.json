@@ -27,5 +27,15 @@
     "scrolly-stacked-columns",
     "scatter-plot"
   ],
-  "guide": []
+  "guide": [
+    "getting-started",
+    "tailwind",
+    "accessibility",
+    "theming",
+    "hooks",
+    "utilities",
+    "theme-api",
+    "changelog",
+    "license"
+  ]
 }

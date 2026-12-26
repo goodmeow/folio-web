@@ -9,22 +9,36 @@ import {
 } from 'folio-ui-framework'
 import { NotFound } from '../NotFound'
 import { Link, navigate } from '../router'
+import { GUIDE_CONTENT } from './content'
 import { DEMOS } from './demos'
-import { PAGE_GROUPS, findPage, pageKicker } from './pages'
+import {
+  DOC_GROUPS,
+  DOC_ORDER,
+  findDocPage,
+  isComponentPage,
+  pageKicker,
+} from './pages'
 
 export function DocsApp({ pageId }: { pageId: string | null }) {
   const [themePanelOpen, setThemePanelOpen] = useState(false)
 
   const resolvedId = pageId ?? 'overview'
-  const page = findPage(resolvedId)
+  const page = findDocPage(resolvedId)
 
   if (!page) return <NotFound />
 
-  const Demo = DEMOS[page.id]
   const activeGroupIndex = Math.max(
     0,
-    PAGE_GROUPS.findIndex((group) => group.id === page.group),
+    DOC_GROUPS.findIndex((group) => group.id === page.group),
   )
+  const pageIndex = DOC_ORDER.findIndex((item) => item.id === page.id)
+  const previous = pageIndex > 0 ? DOC_ORDER[pageIndex - 1] : undefined
+  const next =
+    pageIndex >= 0 && pageIndex < DOC_ORDER.length - 1
+      ? DOC_ORDER[pageIndex + 1]
+      : undefined
+  const Content = isComponentPage(page) ? null : GUIDE_CONTENT[page.id]
+  const Demo = isComponentPage(page) ? DEMOS[page.id] : null
 
   return (
     <>
@@ -46,13 +60,13 @@ export function DocsApp({ pageId }: { pageId: string | null }) {
             folio | Docs
           </Link>
         }
-        sections={PAGE_GROUPS.map((group) => ({
+        sections={DOC_GROUPS.map((group) => ({
           id: group.id,
           label: group.label,
         }))}
         activeSection={activeGroupIndex}
         onNavigate={(index) => {
-          const group = PAGE_GROUPS[index]
+          const group = DOC_GROUPS[index]
           const firstPage = group?.pages[0]
           if (firstPage) navigate(`/docs/${firstPage.id}`)
         }}
@@ -65,7 +79,7 @@ export function DocsApp({ pageId }: { pageId: string | null }) {
           <p className="folio-docs-sidebar-title">Documentation</p>
           <nav className="folio-docs-nav" aria-label="Documentation pages">
             <div className="folio-docs-nav-groups">
-              {PAGE_GROUPS.map((group) => (
+              {DOC_GROUPS.map((group) => (
                 <div key={group.id} className="folio-docs-nav-group">
                   <h2 className="folio-docs-nav-heading">{group.label}</h2>
                   <ul className="folio-docs-nav-list">
@@ -96,82 +110,120 @@ export function DocsApp({ pageId }: { pageId: string | null }) {
               <h1 className="folio-docs-title">{page.title}</h1>
               <p className="folio-docs-lede">{page.description}</p>
               <Rule variant="strong" />
-              <section
-                className="folio-docs-demo"
-                aria-label={`${page.title} live demo`}
+
+              {isComponentPage(page) && Demo ? (
+                <>
+                  <section
+                    className="folio-docs-demo"
+                    aria-label={`${page.title} live demo`}
+                  >
+                    <Demo />
+                  </section>
+                  <BodyColumns>
+                    <div>
+                      <h2 className="folio-docs-section-title">Usage</h2>
+                      <pre className="folio-docs-code">
+                        <code>{page.snippet}</code>
+                      </pre>
+                    </div>
+                    <div>
+                      <h2 className="folio-docs-section-title">Accessibility</h2>
+                      <p className="folio-docs-prose">{page.accessibility}</p>
+                    </div>
+                  </BodyColumns>
+                  <section className="folio-docs-props">
+                    <h2 className="folio-docs-section-title">Props</h2>
+                    <div className="folio-data-table-wrap">
+                      <table className="folio-data-table">
+                        <caption>Props and exports for {page.title}</caption>
+                        <thead>
+                          <tr>
+                            <th scope="col">Name</th>
+                            <th scope="col">Type</th>
+                            <th scope="col">Default</th>
+                            <th scope="col">Description</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {page.props.map((prop) => (
+                            <tr key={prop.name}>
+                              <td>
+                                <code className="folio-docs-inline-code">
+                                  {prop.name}
+                                </code>
+                              </td>
+                              <td>
+                                <code className="folio-docs-inline-code">
+                                  {prop.type}
+                                </code>
+                              </td>
+                              <td>
+                                {prop.defaultValue ? (
+                                  <code className="folio-docs-inline-code">
+                                    {prop.defaultValue}
+                                  </code>
+                                ) : (
+                                  '—'
+                                )}
+                              </td>
+                              <td>{prop.description}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </section>
+                  <Rule variant="light" />
+                  <p className="folio-docs-prose">
+                    Every example imports from{' '}
+                    <code className="folio-docs-inline-code">
+                      folio-ui-framework
+                    </code>{' '}
+                    and uses only Folio components and tokens. Styles come from{' '}
+                    <code className="folio-docs-inline-code">
+                      folio-ui-framework/styles.css
+                    </code>{' '}
+                    with opt-in page rules from{' '}
+                    <code className="folio-docs-inline-code">
+                      folio-ui-framework/base.css
+                    </code>
+                    .
+                  </p>
+                </>
+              ) : Content ? (
+                <>
+                  <Content />
+                  <Rule variant="light" />
+                </>
+              ) : null}
+
+              <nav
+                className="folio-docs-pager"
+                aria-label="Documentation pagination"
               >
-                <Demo />
-              </section>
-              <BodyColumns>
-                <div>
-                  <h2 className="folio-docs-section-title">Usage</h2>
-                  <pre className="folio-docs-code">
-                    <code>{page.snippet}</code>
-                  </pre>
-                </div>
-                <div>
-                  <h2 className="folio-docs-section-title">Accessibility</h2>
-                  <p className="folio-docs-prose">{page.accessibility}</p>
-                </div>
-              </BodyColumns>
-              <section className="folio-docs-props">
-                <h2 className="folio-docs-section-title">Props</h2>
-                <div className="folio-data-table-wrap">
-                  <table className="folio-data-table">
-                    <caption>Props and exports for {page.title}</caption>
-                    <thead>
-                      <tr>
-                        <th scope="col">Name</th>
-                        <th scope="col">Type</th>
-                        <th scope="col">Default</th>
-                        <th scope="col">Description</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {page.props.map((prop) => (
-                        <tr key={prop.name}>
-                          <td>
-                            <code className="folio-docs-inline-code">
-                              {prop.name}
-                            </code>
-                          </td>
-                          <td>
-                            <code className="folio-docs-inline-code">
-                              {prop.type}
-                            </code>
-                          </td>
-                          <td>
-                            {prop.defaultValue ? (
-                              <code className="folio-docs-inline-code">
-                                {prop.defaultValue}
-                              </code>
-                            ) : (
-                              '—'
-                            )}
-                          </td>
-                          <td>{prop.description}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </section>
-              <Rule variant="light" />
-              <p className="folio-docs-prose">
-                Every example imports from{' '}
-                <code className="folio-docs-inline-code">
-                  folio-ui-framework
-                </code>{' '}
-                and uses only Folio components and tokens. Styles come from{' '}
-                <code className="folio-docs-inline-code">
-                  folio-ui-framework/styles.css
-                </code>{' '}
-                with opt-in page rules from{' '}
-                <code className="folio-docs-inline-code">
-                  folio-ui-framework/base.css
-                </code>
-                .
-              </p>
+                {previous ? (
+                  <Link
+                    className="folio-docs-pager-link"
+                    to={`/docs/${previous.id}`}
+                    rel="prev"
+                  >
+                    <span className="folio-docs-pager-label">Previous</span>
+                    <span className="folio-docs-pager-title">
+                      {previous.title}
+                    </span>
+                  </Link>
+                ) : null}
+                {next ? (
+                  <Link
+                    className="folio-docs-pager-link folio-docs-pager-link-next"
+                    to={`/docs/${next.id}`}
+                    rel="next"
+                  >
+                    <span className="folio-docs-pager-label">Next</span>
+                    <span className="folio-docs-pager-title">{next.title}</span>
+                  </Link>
+                ) : null}
+              </nav>
             </Page>
           </Spread>
         </main>
