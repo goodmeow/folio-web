@@ -165,6 +165,16 @@ assert(
   'robots.txt: missing sitemap reference',
 )
 
+const headers = readFileSync(join(distDir, '_headers'), 'utf8')
+assert(
+  headers.includes('Content-Security-Policy:'),
+  '_headers: missing CSP',
+)
+assert(
+  headers.includes('max-age=31536000, immutable'),
+  '_headers: missing immutable asset cache',
+)
+
 console.log(
   `Verified ${getPrerenderPaths().length} routes, 404.html, sitemap.xml, robots.txt`,
 )

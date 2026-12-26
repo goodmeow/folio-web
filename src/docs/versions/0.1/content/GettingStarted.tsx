@@ -3,7 +3,8 @@ import { CodeBlock, Section } from './blocks'
 
 const INSTALL = `npm install @goodmeow-prj/folio-ui-prj`
 
-const LOCAL_INSTALL = `npm run build
+const LOCAL_INSTALL = `# Optional: when testing local library changes
+npm run build
 npm pack -w @goodmeow-prj/folio-ui-prj
 
 # In the consuming app, using the packed version number:
@@ -77,9 +78,12 @@ export function GettingStarted() {
       <Section title="Install">
         <CodeBlock>{INSTALL}</CodeBlock>
         <p className="folio-docs-prose">
-          The package is not yet published to the public npm registry. To
-          consume an unpublished local build from a sibling app, build and pack
-          it first:
+          The package is published on npm as{' '}
+          <code className="folio-docs-inline-code">
+            @goodmeow-prj/folio-ui-prj
+          </code>{' '}
+          (GPL-3.0-only). Use the npm install command above. While testing local
+          library changes from a sibling checkout, pack or link it instead:
         </p>
         <CodeBlock>{LOCAL_INSTALL}</CodeBlock>
         <p className="folio-docs-prose">

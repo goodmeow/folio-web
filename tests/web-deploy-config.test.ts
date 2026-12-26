@@ -17,18 +17,25 @@ describe('web deployment config', () => {
     const dockerfile = read('Dockerfile')
 
     expect(dockerfile).toContain('FROM node:24-alpine AS build')
-    expect(dockerfile).toContain('https://github.com/goodmeow/folio-ui.git')
-    expect(dockerfile).toMatch(/ARG FOLIO_UI_REF=[0-9a-f]{40}/)
-    expect(dockerfile).toContain('git checkout --detach "$FOLIO_UI_REF"')
     expect(dockerfile).toContain('RUN npm ci')
     expect(dockerfile).toContain('RUN npm run build')
     expect(dockerfile).toContain('FROM nginx:alpine AS runtime')
     expect(dockerfile).toContain(
-      'COPY --from=build /app/folio-web/dist /usr/share/nginx/html',
+      'COPY --from=build /app/dist /usr/share/nginx/html',
     )
     expect(dockerfile).toContain(
       'COPY nginx.conf /etc/nginx/conf.d/default.conf',
     )
+  })
+
+  it('provides Cloudflare Pages security and cache headers', () => {
+    const headers = read('public/_headers')
+
+    expect(headers).toContain('Content-Security-Policy:')
+    expect(headers).toContain("script-src 'self' 'unsafe-inline'")
+    expect(headers).toContain('Strict-Transport-Security:')
+    expect(headers).toContain('/assets/*')
+    expect(headers).toContain('max-age=31536000, immutable')
   })
 
   it('serves route stubs with SPA fallback, caching, and no directory listing', () => {

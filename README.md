@@ -5,9 +5,6 @@ https://folio.goodmeow.my.id
 
 ## Development
 
-Requires a sibling `folio` checkout with a built `@goodmeow-prj/folio-ui-prj`
-package (`../folio/packages/ui`), linked via `file:` in `package.json`.
-
 ```bash
 npm install
 npm run dev
@@ -22,3 +19,8 @@ npm run verify:dist
 ```bash
 docker compose up -d --build
 ```
+
+Cloudflare Pages: build command `npm run build`, output `dist`,
+`NODE_VERSION=24`; direct upload with
+`npx wrangler pages deploy dist --project-name folio-web`. Security headers
+for Pages live in `public/_headers`.

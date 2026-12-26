@@ -210,9 +210,7 @@ describe('docs app configuration', () => {
     expect(pkg.scripts?.preview).toBe('vite preview')
     expect(pkg.scripts?.test).toBe('vitest run')
     expect(pkg.scripts?.typecheck).toBe('tsc --noEmit')
-    expect(pkg.dependencies?.['@goodmeow-prj/folio-ui-prj']).toBe(
-      'file:../folio/packages/ui',
-    )
+    expect(pkg.dependencies?.['@goodmeow-prj/folio-ui-prj']).toBe('0.1.1')
     expect(pkg.dependencies?.react).toBe('^18.3.1')
     expect(pkg.dependencies?.['react-dom']).toBe('^18.3.1')
     for (const devDependency of [
