@@ -88,7 +88,6 @@ describe('web deployment config', () => {
       'npm run verify:dist',
       'docker compose up -d --build',
       'folio.goodmeow.my.id',
-      'folio-web:80',
     ]) {
       expect(readme, `README missing ${text}`).toContain(text)
     }

@@ -22,6 +22,3 @@ npm run verify:dist
 ```bash
 docker compose up -d --build
 ```
-
-Container `folio-web` joins the external Docker network `web`; the host Caddy
-proxy forwards `folio.goodmeow.my.id` to `folio-web:80`.
