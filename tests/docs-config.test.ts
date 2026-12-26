@@ -286,6 +286,19 @@ describe('docs app configuration', () => {
     expect(css).toContain('.folio-docs-archive-banner')
   })
 
+  it('skip link moves focus and scrolls to the main content', () => {
+    const app = read('src/docs/DocsApp.tsx')
+    const css = read('src/styles/docs.css')
+
+    expect(app).toContain("document.getElementById('docs-main')")
+    expect(app).toContain('main.focus({ preventScroll: true })')
+    expect(app).toContain(
+      "main.scrollIntoView({ block: 'start', behavior: 'auto' })",
+    )
+    expect(css).toMatch(/\.folio-docs-main:focus\s*\{[^}]*outline:/)
+    expect(css).toContain('scroll-margin-top: 40px')
+  })
+
   it('docs app uses the path router and links back to the showcase', () => {
     const app = read('src/docs/DocsApp.tsx')
     expect(app).toContain("from '../router'")

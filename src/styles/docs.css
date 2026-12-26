@@ -223,6 +223,12 @@
 
 .folio-docs-main {
   min-width: 0;
+  scroll-margin-top: 40px;
+}
+
+.folio-docs-main:focus {
+  outline: 2px solid var(--violet-ink);
+  outline-offset: -2px;
 }
 
 .folio-docs-main .folio-spread {

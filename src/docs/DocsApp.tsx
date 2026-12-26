@@ -75,7 +75,10 @@ export function DocsApp({
         href="#docs-main"
         onClick={(event) => {
           event.preventDefault()
-          document.getElementById('docs-main')?.focus()
+          const main = document.getElementById('docs-main')
+          if (!main) return
+          main.focus({ preventScroll: true })
+          main.scrollIntoView({ block: 'start', behavior: 'auto' })
         }}
       >
         Skip to content
