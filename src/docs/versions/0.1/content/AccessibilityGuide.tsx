@@ -107,7 +107,7 @@ export function AccessibilityGuide() {
           Every chart demo is wrapped in{' '}
           <code className="folio-docs-inline-code">ChartFigure</code>, which
           pairs the figure with a caption, source credit, and a{' '}
-          <em>Show data table</em> toggle exposing the same values in a
+          <em>Show/Hide data table</em> toggle exposing the same values in a
           captioned semantic table. Chart marks and controls support keyboard
           navigation with roving tabindex or 2D arrow-key grids, where
           appropriate.
