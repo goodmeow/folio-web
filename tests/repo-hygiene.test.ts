@@ -2,7 +2,6 @@ import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { URL, fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { DOCS_VERSIONS } from '../src/docs/versions'
 
 const repoRoot = fileURLToPath(new URL('..', import.meta.url))
 
@@ -74,17 +73,9 @@ describe('repo hygiene', () => {
     }
   })
 
-  it('README lists every documentation route from the page-id registry', () => {
+  it('keeps README short and focused on dev and deploy', () => {
     const readme = read('README.md')
-
-    const latest = DOCS_VERSIONS[0].data
-    for (const id of [
-      ...latest.componentPageIds,
-      ...latest.guidePageIds,
-    ]) {
-      expect(readme, `README missing /docs/${id}`).toMatch(
-        new RegExp(`/docs/${id}(?![a-z0-9-])`),
-      )
-    }
+    expect(readme).toContain('https://folio.goodmeow.my.id')
+    expect(readme.split('\n').length).toBeLessThan(40)
   })
 })

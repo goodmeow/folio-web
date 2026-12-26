@@ -78,27 +78,21 @@ describe('web deployment config', () => {
     }
   })
 
-  it('documents local setup, Docker deploy, and the Caddy site snippet', () => {
+  it('keeps README short with the essential dev and deploy commands', () => {
     const readme = read('README.md')
 
     for (const text of [
       'npm install',
       'npm run dev',
       'npm run build',
+      'npm run verify:dist',
       'docker compose up -d --build',
-      'reverse_proxy folio-web:80',
-      'import cf_origin_tls',
-      'caddy reload',
       'folio.goodmeow.my.id',
-      "script-src 'self' 'unsafe-inline'",
-      'fonts.googleapis.com',
-      'docs/versions',
-      'sitemap.xml',
-      '404.html',
-      'GOOGLE_SITE_VERIFICATION',
+      'folio-web:80',
     ]) {
       expect(readme, `README missing ${text}`).toContain(text)
     }
+    expect(readme.split('\n').length).toBeLessThan(40)
   })
 
   it.skipIf(!existsSync(hostSitePath))(
