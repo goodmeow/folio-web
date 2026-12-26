@@ -1,8 +1,11 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { URL, fileURLToPath } from 'node:url'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { getThemeInitScript } from 'folio-ui-framework'
+import { GUIDE_CONTENT } from '../src/docs/content'
 
 function fromTestDir(relativePath: string): string {
   return fileURLToPath(new URL(relativePath, import.meta.url))
@@ -538,6 +541,14 @@ describe('guide content', () => {
       'Interactive Data Dashboard',
     ]) {
       expect(license, `LicensePage missing ${text}`).toContain(text)
+    }
+  })
+
+  it('renders every guide page to static HTML', () => {
+    for (const id of GUIDE_PAGE_IDS) {
+      const html = renderToStaticMarkup(createElement(GUIDE_CONTENT[id]))
+      expect(html, id).toContain('folio-docs-content-section')
+      expect(html.length, id).toBeGreaterThan(400)
     }
   })
 

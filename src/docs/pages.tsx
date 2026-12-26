@@ -474,7 +474,7 @@ const items: readonly UnitMatrixItem[] = [
     title: 'Heatmap',
     group: 'charts',
     description:
-      'A sortable semantic heatmap table with a six-step violet ramp, crosshair dimming, threshold slider, and 2D arrow-key navigation.',
+      'A sortable semantic heatmap table with a six-step violet ramp, threshold muting, a threshold slider, and 2D arrow-key navigation.',
     snippet: `import { Heatmap } from 'folio-ui-framework'
 
 <Heatmap
@@ -510,7 +510,7 @@ const items: readonly UnitMatrixItem[] = [
   label="Renewed subscriptions"
 />`,
     accessibility:
-      'The SVG exposes role img with a summary title, is keyboard-focusable, and filled, hatched, and empty counts are described in text.',
+      'The SVG exposes role img with a <title> summary of filled and, when present, hatched counts, and is keyboard-focusable.',
   },
   {
     id: 'likert-bars',
@@ -584,7 +584,7 @@ const rows: readonly LikertRow[] = [
     title: 'ScatterPlot',
     group: 'charts',
     description:
-      'A multi-shape scatter plot with category encoding, minimum-value filtering, trend toggle, and live OLS regression stats.',
+      'A multi-shape scatter plot with category encoding, minimum-value filtering, trend toggle, and computed OLS regression stats.',
     snippet: `import { ScatterPlot } from 'folio-ui-framework'
 
 <ScatterPlot
@@ -599,7 +599,7 @@ const rows: readonly LikertRow[] = [
   ]}
 />`,
     accessibility:
-      'Points and category chips are keyboard reachable with 2D navigation, and OLS statistics and point values are announced.',
+      'Points and category chips are keyboard reachable with 2D navigation; point selection, category changes, and trend toggles are announced, while OLS slope, intercept, and R² appear as on-page text stats.',
   },
 ] as const
 

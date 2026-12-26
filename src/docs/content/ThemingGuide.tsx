@@ -2,11 +2,11 @@ import { FOLIO_THEMES } from 'folio-ui-framework'
 import { Link } from '../../router'
 import { CodeBlock, Section } from './blocks'
 
-const TOKEN_OVERRIDE = `:root {
+const TOKEN_OVERRIDE = `:root[data-theme="lavender-press"] {
   --paper: var(--custom-paper);
 }
 
-[data-theme="newsprint"] {
+:root[data-theme="newsprint"] {
   --paper: var(--custom-newsprint-paper);
 }`
 
@@ -130,11 +130,17 @@ export function ThemingGuide() {
 
       <Section title="Token overrides">
         <p className="folio-docs-prose">
-          Override design tokens on{' '}
-          <code className="folio-docs-inline-code">:root</code> for global
-          changes, or scope an override to one theme with a{' '}
-          <code className="folio-docs-inline-code">[data-theme="…"]</code>{' '}
-          selector:
+          Font, spacing, and motion tokens are declared on{' '}
+          <code className="folio-docs-inline-code">:root</code>, so a later{' '}
+          <code className="folio-docs-inline-code">:root</code> rule can
+          override them. Theme color tokens are declared on{' '}
+          <code className="folio-docs-inline-code">
+            {' :root[data-theme="…"]'}
+          </code>
+          , which has higher specificity than plain{' '}
+          <code className="folio-docs-inline-code">:root</code> or{' '}
+          <code className="folio-docs-inline-code">[data-theme="…"]</code>. Load
+          your override after Folio and match the theme selector so it wins:
         </p>
         <CodeBlock>{TOKEN_OVERRIDE}</CodeBlock>
         <p className="folio-docs-prose">

@@ -52,6 +52,19 @@ avoid a duplicate React copy. Rebuild `../folio` after changing library source.
 `dist/docs/<id>/index.html` for every id in `src/docs/page-ids.json`. Assets are
 served from `/` with absolute URLs.
 
+## Documentation pages
+
+Every page is served at `/docs/<id>`:
+
+- **Start:** [Getting Started](/docs/getting-started), [Overview](/docs/overview), [Themes](/docs/theme)
+- **Guides:** [Tailwind CSS v4](/docs/tailwind), [Accessibility](/docs/accessibility), [Theming](/docs/theming)
+- **Primitives:** [Button](/docs/button), [Segmented](/docs/segmented), [TextInput](/docs/text-input), [Badge](/docs/badge), [Tooltip](/docs/tooltip)
+- **Overlays & shell:** [Dialog](/docs/dialog), [Drawer](/docs/drawer), [ThemePanel](/docs/theme-panel), [MastheadBand](/docs/masthead-band), [KpiStrip](/docs/kpi-strip), [GridOverlay](/docs/grid-overlay)
+- **Data display:** [DataTable](/docs/data-table), [DataIndexTable](/docs/data-index-table), [ChartFigure](/docs/chart-figure)
+- **Charts:** [UnitMatrix](/docs/unit-matrix), [StackedBarChart](/docs/stacked-bar-chart), [DumbbellChart](/docs/dumbbell-chart), [RotatedBarsStage](/docs/rotated-bars-stage), [Heatmap](/docs/heatmap), [WaffleLattice](/docs/waffle-lattice), [LikertBars](/docs/likert-bars), [ScrollLineChart](/docs/scroll-line-chart), [ScrollyStackedColumns](/docs/scrolly-stacked-columns), [ScatterPlot](/docs/scatter-plot)
+- **Reference:** [Hooks](/docs/hooks), [Utilities](/docs/utilities), [Theme API](/docs/theme-api)
+- **Project:** [Changelog](/docs/changelog), [License](/docs/license)
+
 ## Docker deployment
 
 The Dockerfile is a multi-stage build: `node:24-alpine` clones and builds

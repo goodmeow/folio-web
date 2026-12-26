@@ -311,9 +311,11 @@ export function HooksReference() {
           non-finite, or non-positive fallback becomes{' '}
           <code className="folio-docs-inline-code">1</code>. Without{' '}
           <code className="folio-docs-inline-code">ResizeObserver</code>, the
-          hook keeps the fallback width; it also measures the container once
-          with <code className="folio-docs-inline-code">getBoundingClientRect</code>{' '}
-          on mount when available and ignores invalid observer values.
+          hook keeps the fallback width. When{' '}
+          <code className="folio-docs-inline-code">ResizeObserver</code> is
+          available, it measures the container once with{' '}
+          <code className="folio-docs-inline-code">getBoundingClientRect</code>{' '}
+          on mount, observes it, and ignores invalid observer values.
         </p>
         <CodeBlock>{CHART_WIDTH_EXAMPLE}</CodeBlock>
       </Section>

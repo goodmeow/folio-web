@@ -72,8 +72,9 @@ export function AccessibilityGuide() {
           Expose an explicit off switch via{' '}
           <code className="folio-docs-inline-code">enabled</code> to satisfy
           WCAG 2.1.4 Character Key Shortcuts: a user must be able to turn off,
-          remap, or restrict character-key shortcuts. The hook skips modifier
-          combinations and already-handled events as well.
+          remap, or restrict character-key shortcuts. The hook skips Meta, Ctrl,
+          and Alt combinations and events already handled with{' '}
+          <code className="folio-docs-inline-code">preventDefault()</code>.
         </p>
       </Section>
 

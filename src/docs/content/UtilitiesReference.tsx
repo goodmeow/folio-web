@@ -11,15 +11,15 @@ const columns = [
 
 const rows: Row[] = [{ name: '=formula', total: 42 }]
 
-escapeCsvCell('=SUM(A1:A2)') // "'=SUM(A1:A2)"
+escapeCsvCell('=SUM(A1:A2)') // '=SUM(A1:A2) — leading apostrophe neutralises the formula
 toCsv(rows, columns) // "Name,Total\\r\\n'=formula,42"
 downloadCsv('readers.csv', rows, columns)`
 
 const CONTRAST_EXAMPLE = `import { contrastRatio, hexToRgb, relativeLuminance } from 'folio-ui-framework'
 
 hexToRgb('#6C50F6') // [108, 80, 246]
-relativeLuminance('#6C50F6') // 0.148...
-contrastRatio('#1A1714', '#F0EADB') // about 14.5 (passes WCAG AA and AAA)`
+relativeLuminance('#6C50F6') // 0.1558...
+contrastRatio('#1A1714', '#F0EADB') // about 14.87 (passes WCAG AA and AAA)`
 
 const CHART_MATH_EXAMPLE = `import {
   clamp,
@@ -33,7 +33,7 @@ clamp(120, 0, 100) // 100
 extent([4, Number.NaN, 12, 7]) // [4, 12]
 const x = scaleLinear(0, 10, 0, 200)
 x(5) // 100
-linePoints([2, 8, 4], 200, 100, 4) // "4.00,96.00 98.00,4.00 192.00,68.00"
+linePoints([2, 8, 4], 200, 100, 4) // "4.00,96.00 100.00,4.00 196.00,65.33"
 olsRegression([
   { x: 1, y: 3 },
   { x: 2, y: 5 },
@@ -154,10 +154,16 @@ function toCsv<T>(rows: readonly T[], columns: readonly CsvColumn<T>[]): string`
       <Section title="Chart math">
         <p className="folio-docs-prose">
           These framework-neutral helpers are exported from the package root
-          and power the built-in charts. They never return{' '}
-          <code className="folio-docs-inline-code">NaN</code> or{' '}
-          <code className="folio-docs-inline-code">Infinity</code> for invalid
-          inputs.
+          and power the built-in charts. They expect finite numeric inputs:{' '}
+          <code className="folio-docs-inline-code">extent()</code> and{' '}
+          <code className="folio-docs-inline-code">linePoints()</code> ignore
+          non-finite entries,{' '}
+          <code className="folio-docs-inline-code">clamp()</code> and{' '}
+          <code className="folio-docs-inline-code">scaleLinear()</code> do not
+          validate inputs, and{' '}
+          <code className="folio-docs-inline-code">olsRegression()</code>{' '}
+          returns <code className="folio-docs-inline-code">null</code> for
+          invalid or degenerate input.
         </p>
 
         <h3 className="folio-docs-subsection-title">clamp(value, min, max)</h3>
@@ -208,7 +214,7 @@ function toCsv<T>(rows: readonly T[], columns: readonly CsvColumn<T>[]): string`
           result returns an empty string. Width, height, and padding are
           clamped to non-negative values, padding is limited to half the
           available dimensions, flat series are centred vertically, and a
-          single point is centred horizontally.
+          single point sits at the left padding.
         </p>
 
         <h3 className="folio-docs-subsection-title">olsRegression(points)</h3>

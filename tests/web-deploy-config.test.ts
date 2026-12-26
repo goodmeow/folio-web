@@ -38,6 +38,7 @@ describe('web deployment config', () => {
     expect(nginx).toContain('max-age=31536000, immutable')
     expect(nginx).toContain('Cache-Control "no-cache"')
     expect(nginx).toContain('gzip on;')
+    expect(nginx).not.toContain('location ~*')
   })
 
   it('attaches the container to the external web network without host ports', () => {
