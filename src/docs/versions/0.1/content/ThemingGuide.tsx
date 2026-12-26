@@ -10,7 +10,7 @@ const TOKEN_OVERRIDE = `:root[data-theme="lavender-press"] {
   --paper: var(--custom-newsprint-paper);
 }`
 
-const APPLY_THEME = `import { applyTheme } from 'folio-ui-prj'
+const APPLY_THEME = `import { applyTheme } from '@goodmeow-prj/folio-ui-prj'
 
 applyTheme('forest-ochre', {
   animate: true,

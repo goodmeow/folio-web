@@ -1,7 +1,7 @@
 # Folio Web
 
 The editorial showcase and complete documentation for
-[`folio-ui-prj`](https://github.com/goodmeow/folio-ui), served at
+[`@goodmeow-prj/folio-ui-prj`](https://github.com/goodmeow/folio-ui), served at
 [folio.goodmeow.my.id](https://folio.goodmeow.my.id).
 
 - `/` — showcase: live themes, component gallery, charts, quickstart.
@@ -13,15 +13,15 @@ The editorial showcase and complete documentation for
   `noindex, nofollow`.
 
 The site is a Vite + React 18 + TypeScript app. It ships zero extra runtime
-dependencies beyond React, ReactDOM, and `folio-ui-prj`. Production builds
+dependencies beyond React, ReactDOM, and `@goodmeow-prj/folio-ui-prj`. Production builds
 prerender every route to static HTML (real content + per-page SEO metadata),
 generate `sitemap.xml`, `robots.txt`, and `404.html`, and boot the interactive
 React app over that markup.
 
 ## Local development
 
-`folio-ui-prj` is consumed from a sibling checkout at `../folio/packages/ui`
-via `"folio-ui-prj": "file:../folio/packages/ui"`. Place the `folio-ui`
+`@goodmeow-prj/folio-ui-prj` is consumed from a sibling checkout at `../folio/packages/ui`
+via `"@goodmeow-prj/folio-ui-prj": "file:../folio/packages/ui"`. Place the `folio-ui`
 repository next to this repo under the directory name `folio`, then build it so
 its `dist/` exists:
 
@@ -48,7 +48,7 @@ npm run verify:dist # verify prerendered SEO, 404, sitemap, zero-FOUC script
 npm run preview    # serve the production build locally
 ```
 
-Because `folio-ui-prj` is linked, Vite dedupes `react` and `react-dom` to
+Because `@goodmeow-prj/folio-ui-prj` is linked, Vite dedupes `react` and `react-dom` to
 avoid a duplicate React copy. Rebuild `../folio` after changing library source.
 
 ## Documentation versioning
@@ -90,7 +90,7 @@ src/docs/versions/
 ### Cutting a new docs minor
 
 Docs are only versioned when documented behavior changes; keep the number of
-versions small (under 10). To start `0.2` after releasing `folio-ui-prj` 0.2.0:
+versions small (under 10). To start `0.2` after releasing `@goodmeow-prj/folio-ui-prj` 0.2.0:
 
 1. Copy `src/docs/versions/0.1/` to `src/docs/versions/0.2/`.
 2. Write `src/docs/versions/0.2/meta.ts` with `{ id: '0.2', packageVersion:
@@ -171,7 +171,7 @@ launch steps:
    months for results.
 
 Target natural phrases (do not keyword-stuff): `Folio UI Framework`,
-`folio-ui-prj`, `accessible React editorial design system`, `WCAG 2.2 AA React
+`@goodmeow-prj/folio-ui-prj`, `accessible React editorial design system`, `WCAG 2.2 AA React
 components`, `React SVG chart components with data tables`, and `zero-FOUC React
 theme runtime`. Build backlinks by sharing the repo, docs, and package listing.
 

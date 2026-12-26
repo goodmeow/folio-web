@@ -1,4 +1,4 @@
-import { Page, Spread } from 'folio-ui-prj'
+import { Page, Spread } from '@goodmeow-prj/folio-ui-prj'
 import { Link } from './router'
 
 export function NotFound() {

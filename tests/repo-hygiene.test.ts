@@ -36,7 +36,7 @@ describe('repo hygiene', () => {
     expect(pkg.license).toBe('GPL-3.0-only')
     expect(pkg.private).toBe(true)
     expect(Object.keys(pkg.dependencies ?? {}).sort()).toEqual([
-      'folio-ui-prj',
+      '@goodmeow-prj/folio-ui-prj',
       'react',
       'react-dom',
     ])

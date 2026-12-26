@@ -1,6 +1,6 @@
 import { CodeBlock, Section } from './blocks'
 
-const CSV_EXAMPLE = `import { downloadCsv, escapeCsvCell, toCsv } from 'folio-ui-prj'
+const CSV_EXAMPLE = `import { downloadCsv, escapeCsvCell, toCsv } from '@goodmeow-prj/folio-ui-prj'
 
 type Row = { name: string; total: number }
 
@@ -12,10 +12,12 @@ const columns = [
 const rows: Row[] = [{ name: '=formula', total: 42 }]
 
 escapeCsvCell('=SUM(A1:A2)') // '=SUM(A1:A2) — leading apostrophe neutralises the formula
+escapeCsvCell('  =1+1') // "'  =1+1" — formula hidden behind whitespace is neutralised too
+escapeCsvCell('\tplain') // "'\tplain" — leading control characters are neutralised
 toCsv(rows, columns) // "Name,Total\\r\\n'=formula,42"
 downloadCsv('readers.csv', rows, columns)`
 
-const CONTRAST_EXAMPLE = `import { contrastRatio, hexToRgb, relativeLuminance } from 'folio-ui-prj'
+const CONTRAST_EXAMPLE = `import { contrastRatio, hexToRgb, relativeLuminance } from '@goodmeow-prj/folio-ui-prj'
 
 hexToRgb('#6C50F6') // [108, 80, 246]
 relativeLuminance('#6C50F6') // 0.1558...
@@ -27,7 +29,7 @@ const CHART_MATH_EXAMPLE = `import {
   linePoints,
   olsRegression,
   scaleLinear,
-} from 'folio-ui-prj'
+} from '@goodmeow-prj/folio-ui-prj'
 
 clamp(120, 0, 100) // 100
 extent([4, Number.NaN, 12, 7]) // [4, 12]
@@ -58,15 +60,15 @@ export function UtilitiesReference() {
         <h3 className="folio-docs-subsection-title">escapeCsvCell(value)</h3>
         <CodeBlock>{`function escapeCsvCell(value: unknown): string`}</CodeBlock>
         <p className="folio-docs-prose">
-          Converts a cell to text and neutralises spreadsheet formulas: a value
-          beginning with <code className="folio-docs-inline-code">=</code>,{' '}
+          Converts a cell to text and neutralises spreadsheet formulas: a cell
+          starting with a control character, or whose first non-whitespace
+          character is <code className="folio-docs-inline-code">=</code>,{' '}
           <code className="folio-docs-inline-code">+</code>,{' '}
-          <code className="folio-docs-inline-code">-</code>,{' '}
-          <code className="folio-docs-inline-code">@</code>, tab, or carriage
-          return is prefixed with a single quote. Values containing a comma,
-          double quote, newline, or carriage return are wrapped in double
-          quotes, with inner quotes doubled. Null and undefined become an empty
-          string.
+          <code className="folio-docs-inline-code">-</code>, or{' '}
+          <code className="folio-docs-inline-code">@</code>, is prefixed with a
+          single quote. Values containing a comma, double quote, newline, or
+          carriage return are wrapped in double quotes, with inner quotes
+          doubled. Null and undefined become an empty string.
         </p>
 
         <h3 className="folio-docs-subsection-title">toCsv(rows, columns)</h3>

@@ -4,7 +4,7 @@ import { URL, fileURLToPath } from 'node:url'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { getThemeInitScript } from 'folio-ui-prj'
+import { getThemeInitScript } from '@goodmeow-prj/folio-ui-prj'
 import { DocsLink, docsHref, resolveDocsTo } from '../src/docs/DocsLink'
 import { DocsVersionProvider } from '../src/docs/DocsVersionContext'
 import {
@@ -210,7 +210,7 @@ describe('docs app configuration', () => {
     expect(pkg.scripts?.preview).toBe('vite preview')
     expect(pkg.scripts?.test).toBe('vitest run')
     expect(pkg.scripts?.typecheck).toBe('tsc --noEmit')
-    expect(pkg.dependencies?.['folio-ui-prj']).toBe(
+    expect(pkg.dependencies?.['@goodmeow-prj/folio-ui-prj']).toBe(
       'file:../folio/packages/ui',
     )
     expect(pkg.dependencies?.react).toBe('^18.3.1')
@@ -329,8 +329,8 @@ describe('showcase page', () => {
   it('shows themes, features, install, tailwind recipe, and docs links', () => {
     expect(showcase()).toContain('FOLIO_THEMES')
     expect(showcase()).toContain("navigate('/docs/overview')")
-    expect(showcase()).toContain('npm install folio-ui-prj')
-    expect(showcase()).toContain("@import 'folio-ui-prj/styles.css' layer(folio);")
+    expect(showcase()).toContain('npm install @goodmeow-prj/folio-ui-prj')
+    expect(showcase()).toContain("@import '@goodmeow-prj/folio-ui-prj/styles.css' layer(folio);")
     expect(showcase()).toContain('GPL-3.0-only')
     expect(showcase()).toContain('<MastheadBand')
     expect(showcase()).toContain('<ThemePanel')
@@ -464,7 +464,7 @@ describe('versioning', () => {
         }
         const source = readFileSync(file, 'utf-8')
         expect(runtimeImportBlock(source), file).not.toContain(
-          'folio-ui-prj',
+          '@goodmeow-prj/folio-ui-prj',
         )
       }
     }
@@ -476,7 +476,7 @@ describe('versioning', () => {
     const themesSource = readFileSync(themesPath, 'utf-8')
     const guide = read(`${LATEST_SNAPSHOT}/content/ThemingGuide.tsx`)
     for (const id of THEME_IDS) expect(themesSource).toContain(`'${id}'`)
-    expect(runtimeImportBlock(guide)).not.toContain('folio-ui-prj')
+    expect(runtimeImportBlock(guide)).not.toContain('@goodmeow-prj/folio-ui-prj')
     expect(guide).toMatch(/from '\.\.\/themes'/)
   })
 })
@@ -516,7 +516,7 @@ describe('guide content', () => {
   it('guide pages document setup, Tailwind, accessibility, and theming', () => {
     const gettingStarted = read(`${LATEST_SNAPSHOT}/content/GettingStarted.tsx`)
     for (const text of [
-      'npm install folio-ui-prj',
+      'npm install @goodmeow-prj/folio-ui-prj',
       '>=18.3.0 <20',
       '>=20.19.0',
       'getThemeInitScript',
@@ -536,7 +536,7 @@ describe('guide content', () => {
     for (const text of [
       '@layer theme, base, components, folio, utilities;',
       "@import 'tailwindcss';",
-      "@import 'folio-ui-prj/styles.css' layer(folio);",
+      "@import '@goodmeow-prj/folio-ui-prj/styles.css' layer(folio);",
       '--font-sans',
       '--font-mono',
       '--ease-out',

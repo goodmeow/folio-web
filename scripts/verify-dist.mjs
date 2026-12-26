@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { getThemeInitScript } from 'folio-ui-prj'
+import { getThemeInitScript } from '@goodmeow-prj/folio-ui-prj'
 import {
   SITE_URL,
   getPrerenderPaths,

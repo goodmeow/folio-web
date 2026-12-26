@@ -10,7 +10,7 @@ import {
   Tooltip,
   type KpiItem,
   type SegmentedOption,
-} from 'folio-ui-prj'
+} from '@goodmeow-prj/folio-ui-prj'
 import { Link } from '../router'
 
 type FormatOption = 'print' | 'web' | 'audio'

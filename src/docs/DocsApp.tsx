@@ -6,7 +6,7 @@ import {
   Rule,
   Spread,
   ThemePanel,
-} from 'folio-ui-prj'
+} from '@goodmeow-prj/folio-ui-prj'
 import { NotFound } from '../NotFound'
 import { Link, navigate } from '../router'
 import { docsHref } from './DocsLink'
@@ -276,15 +276,15 @@ export function DocsApp({
                   <p className="folio-docs-prose">
                     Every example imports from{' '}
                     <code className="folio-docs-inline-code">
-                      folio-ui-prj
+                      @goodmeow-prj/folio-ui-prj
                     </code>{' '}
                     and uses only Folio components and tokens. Styles come from{' '}
                     <code className="folio-docs-inline-code">
-                      folio-ui-prj/styles.css
+                      @goodmeow-prj/folio-ui-prj/styles.css
                     </code>{' '}
                     with opt-in page rules from{' '}
                     <code className="folio-docs-inline-code">
-                      folio-ui-prj/base.css
+                      @goodmeow-prj/folio-ui-prj/base.css
                     </code>
                     .
                   </p>

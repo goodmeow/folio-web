@@ -92,7 +92,7 @@ export function getRouteMeta(pathname: string): RouteMeta {
           '@context': 'https://schema.org',
           '@type': 'SoftwareApplication',
           name: 'Folio UI Framework',
-          alternateName: 'folio-ui-prj',
+          alternateName: '@goodmeow-prj/folio-ui-prj',
           description: HOME_DESCRIPTION,
           url: homeUrl,
           applicationCategory: 'DeveloperApplication',

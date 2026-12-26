@@ -3,7 +3,7 @@ FROM node:24-alpine AS build
 RUN apk add --no-cache git
 WORKDIR /app/folio-web
 
-ARG FOLIO_UI_REF=03e1f43cac837ff621ea836ccc50d48b490842b3f8528b1457cf391e44bbee33
+ARG FOLIO_UI_REF=1b192ab1f60a46a8a96cc1adf1deb918196c8135440639b156396f284c5857d9
 
 # The site consumes the sibling library via file:../folio/packages/ui.
 RUN git clone https://github.com/goodmeow/folio-ui.git ../folio \

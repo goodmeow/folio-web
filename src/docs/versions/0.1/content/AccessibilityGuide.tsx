@@ -18,7 +18,7 @@ export function AccessibilityGuide() {
         <p className="folio-docs-prose">
           Import{' '}
           <code className="folio-docs-inline-code">
-            folio-ui-prj/base.css
+            @goodmeow-prj/folio-ui-prj/base.css
           </code>{' '}
           for visible focus and a motion clamp. Focus rings use a 2px solid{' '}
           <code className="folio-docs-inline-code">var(--violet-ink)</code>{' '}

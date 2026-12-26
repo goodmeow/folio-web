@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { ThemeProvider } from 'folio-ui-prj'
+import { ThemeProvider } from '@goodmeow-prj/folio-ui-prj'
 import { DocsApp } from './docs/DocsApp'
 import { NotFound } from './NotFound'
 import {
