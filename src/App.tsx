@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { ThemeProvider } from 'folio-ui-prj'
 import { DocsApp } from './docs/DocsApp'
-import { findDocPage } from './docs/pages'
+import { resolveDocsVersion } from './docs/versions'
 import { NotFound } from './NotFound'
 import {
   legacyHashTarget,
@@ -16,7 +16,9 @@ function routeTitle(route: ReturnType<typeof useRoute>): string {
     return 'Folio UI Framework — Editorial React components & charts'
   }
   if (route.kind === 'docs') {
-    const page = findDocPage(route.pageId ?? 'overview')
+    const page = resolveDocsVersion(null)?.data.findDocPage(
+      route.pageId ?? 'overview',
+    )
     if (page) return `${page.title} — Folio Docs`
   }
   return 'Page not found — Folio'

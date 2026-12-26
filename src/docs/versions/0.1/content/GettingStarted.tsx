@@ -1,4 +1,4 @@
-import { Link } from '../../router'
+import { DocsLink } from '../../../DocsLink'
 import { CodeBlock, Section } from './blocks'
 
 const INSTALL = `npm install folio-ui-prj`
@@ -126,7 +126,7 @@ export function GettingStarted() {
           <code className="folio-docs-inline-code">ThemeProvider</code> applies
           the active theme to the document, persists explicit theme changes,
           and exposes <code className="folio-docs-inline-code">useTheme()</code>{' '}
-          to components. Read the <Link className="folio-docs-link" to="/docs/theming">Theming guide</Link>{' '}
+          to components. Read the <DocsLink className="folio-docs-link" to="/docs/theming">Theming guide</DocsLink>{' '}
           for the full runtime semantics.
         </p>
       </Section>
@@ -162,27 +162,27 @@ export function GettingStarted() {
       <Section title="Next steps">
         <ul className="folio-docs-list">
           <li>
-            <Link className="folio-docs-link" to="/docs/theming">
+            <DocsLink className="folio-docs-link" to="/docs/theming">
               Theming
-            </Link>{' '}
+            </DocsLink>{' '}
             — themes, localStorage, token overrides, and dark-mode bridging.
           </li>
           <li>
-            <Link className="folio-docs-link" to="/docs/tailwind">
+            <DocsLink className="folio-docs-link" to="/docs/tailwind">
               Tailwind CSS v4
-            </Link>{' '}
+            </DocsLink>{' '}
             — the cascade-layer recipe and shared variable collisions.
           </li>
           <li>
-            <Link className="folio-docs-link" to="/docs/accessibility">
+            <DocsLink className="folio-docs-link" to="/docs/accessibility">
               Accessibility
-            </Link>{' '}
+            </DocsLink>{' '}
             — focus, dialogs, shortcuts, labels, and chart announcements.
           </li>
           <li>
-            <Link className="folio-docs-link" to="/docs/license">
+            <DocsLink className="folio-docs-link" to="/docs/license">
               License
-            </Link>{' '}
+            </DocsLink>{' '}
             — Folio is released under GPL-3.0-only; consuming apps must comply.
           </li>
         </ul>

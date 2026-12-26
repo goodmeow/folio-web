@@ -1,4 +1,4 @@
-import { Link } from '../../router'
+import { DocsLink } from '../../../DocsLink'
 import { CodeBlock, Section } from './blocks'
 
 const LAYER_RECIPE = `@layer theme, base, components, folio, utilities;
@@ -96,13 +96,13 @@ export function TailwindGuide() {
           host manages <code className="folio-docs-inline-code">color-scheme</code>{' '}
           itself, update it from the same bridge so the document and Folio
           controls agree. See{' '}
-          <Link className="folio-docs-link" to="/docs/theming">
+          <DocsLink className="folio-docs-link" to="/docs/theming">
             Theming
-          </Link>{' '}
+          </DocsLink>{' '}
           and the{' '}
-          <Link className="folio-docs-link" to="/docs/theme-api">
+          <DocsLink className="folio-docs-link" to="/docs/theme-api">
             Theme API
-          </Link>{' '}
+          </DocsLink>{' '}
           for the full set of constants and helpers.
         </p>
       </Section>

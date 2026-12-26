@@ -1,4 +1,4 @@
-import { Link } from '../../router'
+import { DocsLink } from '../../../DocsLink'
 import { CodeBlock, Section } from './blocks'
 
 const THEME_EXAMPLE = `import { useTheme } from 'folio-ui-prj'
@@ -138,9 +138,9 @@ export function HooksReference() {
           the hook outside{' '}
           <code className="folio-docs-inline-code">ThemeProvider</code> throws an
           error. See the{' '}
-          <Link className="folio-docs-link" to="/docs/theme-api">
+          <DocsLink className="folio-docs-link" to="/docs/theme-api">
             Theme API
-          </Link>{' '}
+          </DocsLink>{' '}
           for the context shape and provider props.
         </p>
         <CodeBlock>{THEME_EXAMPLE}</CodeBlock>

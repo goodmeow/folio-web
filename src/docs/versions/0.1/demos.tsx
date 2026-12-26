@@ -3,6 +3,7 @@ import {
   type ComponentType,
   type ReactNode,
 } from 'react'
+import { meta } from './meta'
 import {
   Badge,
   Button,
@@ -79,7 +80,7 @@ function OverviewDemo() {
       <div className="folio-docs-row">
         <Badge variant="band">Folio 001</Badge>
         <Badge variant="follow">7 WCAG AA themes</Badge>
-        <Badge variant="sub">v{__FOLIO_VERSION__}</Badge>
+        <Badge variant="sub">v{meta.packageVersion}</Badge>
       </div>
       <Segmented
         options={EDITION_OPTIONS}

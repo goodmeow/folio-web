@@ -1,4 +1,5 @@
-import changelog from '../../../CHANGELOG.md?raw'
+import changelog from '../CHANGELOG.md?raw'
+import { meta } from '../meta'
 import { CodeBlock, Section } from './blocks'
 
 export function ChangelogPage() {
@@ -8,7 +9,7 @@ export function ChangelogPage() {
         <p className="folio-docs-prose">
           This site is built against{' '}
           <code className="folio-docs-inline-code">
-            folio-ui-prj v{__FOLIO_VERSION__}
+            folio-ui-prj v{meta.packageVersion}
           </code>
           . The full source of{' '}
           <code className="folio-docs-inline-code">CHANGELOG.md</code> is

@@ -1,4 +1,4 @@
-import { Link } from '../../router'
+import { DocsLink } from '../../../DocsLink'
 import { CodeBlock, Section } from './blocks'
 
 export function ThemeApiReference() {
@@ -290,9 +290,9 @@ export function ThemeApiReference() {
         </p>
         <p className="folio-docs-prose">
           Full runtime semantics and token-override examples live in the{' '}
-          <Link className="folio-docs-link" to="/docs/theming">
+          <DocsLink className="folio-docs-link" to="/docs/theming">
             Theming guide
-          </Link>
+          </DocsLink>
           .
         </p>
       </Section>

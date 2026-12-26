@@ -1,5 +1,5 @@
 import { FOLIO_THEMES } from 'folio-ui-prj'
-import { Link } from '../../router'
+import { DocsLink } from '../../../DocsLink'
 import { CodeBlock, Section } from './blocks'
 
 const TOKEN_OVERRIDE = `:root[data-theme="lavender-press"] {
@@ -122,9 +122,9 @@ export function ThemingGuide() {
             host needs a class-based dark mode, bridge it from{' '}
             <code className="folio-docs-inline-code">useTheme()</code> as shown
             in the{' '}
-            <Link className="folio-docs-link" to="/docs/tailwind">
+            <DocsLink className="folio-docs-link" to="/docs/tailwind">
               Tailwind guide
-            </Link>
+            </DocsLink>
             .
           </li>
         </ul>
@@ -150,13 +150,13 @@ export function ThemingGuide() {
           Prefer defining your own custom properties and referencing them from
           Folio tokens. Re-check contrast whenever you override surface, ink, or
           accent tokens; see{' '}
-          <Link className="folio-docs-link" to="/docs/accessibility">
+          <DocsLink className="folio-docs-link" to="/docs/accessibility">
             Accessibility
-          </Link>{' '}
+          </DocsLink>{' '}
           and the{' '}
-          <Link className="folio-docs-link" to="/docs/theme-api">
+          <DocsLink className="folio-docs-link" to="/docs/theme-api">
             Theme API
-          </Link>{' '}
+          </DocsLink>{' '}
           reference.
         </p>
       </Section>

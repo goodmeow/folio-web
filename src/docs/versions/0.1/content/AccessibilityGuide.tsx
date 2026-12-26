@@ -1,4 +1,4 @@
-import { Link } from '../../router'
+import { DocsLink } from '../../../DocsLink'
 import { CodeBlock, Section } from './blocks'
 
 const SHORTCUTS = `const [active, setActive] = useState(0)
@@ -133,13 +133,13 @@ export function AccessibilityGuide() {
           <code className="folio-docs-inline-code">relativeLuminance</code> so
           custom tokens and brand palettes can be checked with the same maths.
           See{' '}
-          <Link className="folio-docs-link" to="/docs/utilities">
+          <DocsLink className="folio-docs-link" to="/docs/utilities">
             Utilities
-          </Link>{' '}
+          </DocsLink>{' '}
           for signatures and{' '}
-          <Link className="folio-docs-link" to="/docs/hooks">
+          <DocsLink className="folio-docs-link" to="/docs/hooks">
             Hooks
-          </Link>{' '}
+          </DocsLink>{' '}
           for keyboard and dismissal hooks.
         </p>
       </Section>

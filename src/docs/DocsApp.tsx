@@ -9,41 +9,40 @@ import {
 } from 'folio-ui-prj'
 import { NotFound } from '../NotFound'
 import { Link, navigate } from '../router'
-import { GUIDE_CONTENT } from './content'
-import { DEMOS } from './demos'
-import {
-  DOC_GROUPS,
-  DOC_ORDER,
-  findDocPage,
-  isComponentPage,
-  pageKicker,
-} from './pages'
+import { resolveDocsVersion } from './versions'
 
 export function DocsApp({ pageId }: { pageId: string | null }) {
   const [themePanelOpen, setThemePanelOpen] = useState(false)
   const [navOpen, setNavOpen] = useState(false)
 
+  const version = resolveDocsVersion(null)
   const resolvedId = pageId ?? 'overview'
-  const page = findDocPage(resolvedId)
+  const page = version?.data.findDocPage(resolvedId)
 
   useEffect(() => {
     setNavOpen(false)
   }, [page?.id])
 
-  if (!page) return <NotFound />
+  if (!version || !page) return <NotFound />
 
+  const docGroups = version.data.docGroups
+  const docOrder = version.data.docOrder
   const activeGroupIndex = Math.max(
     0,
-    DOC_GROUPS.findIndex((group) => group.id === page.group),
+    docGroups.findIndex((group) => group.id === page.group),
   )
-  const pageIndex = DOC_ORDER.findIndex((item) => item.id === page.id)
-  const previous = pageIndex > 0 ? DOC_ORDER[pageIndex - 1] : undefined
+  const pageIndex = docOrder.findIndex((item) => item.id === page.id)
+  const previous = pageIndex > 0 ? docOrder[pageIndex - 1] : undefined
   const next =
-    pageIndex >= 0 && pageIndex < DOC_ORDER.length - 1
-      ? DOC_ORDER[pageIndex + 1]
+    pageIndex >= 0 && pageIndex < docOrder.length - 1
+      ? docOrder[pageIndex + 1]
       : undefined
-  const Content = isComponentPage(page) ? null : GUIDE_CONTENT[page.id]
-  const Demo = isComponentPage(page) ? DEMOS[page.id] : null
+  const Content = version.data.isComponentPage(page)
+    ? null
+    : version.data.getGuideContent(page.id)
+  const Demo = version.data.isComponentPage(page)
+    ? version.data.getDemo?.(page.id)
+    : undefined
 
   return (
     <>
@@ -65,13 +64,13 @@ export function DocsApp({ pageId }: { pageId: string | null }) {
             folio | Docs
           </Link>
         }
-        sections={DOC_GROUPS.map((group) => ({
+        sections={docGroups.map((group) => ({
           id: group.id,
           label: group.label,
         }))}
         activeSection={activeGroupIndex}
         onNavigate={(index) => {
-          const group = DOC_GROUPS[index]
+          const group = docGroups[index]
           const firstPage = group?.pages[0]
           if (firstPage) navigate(`/docs/${firstPage.id}`)
         }}
@@ -99,7 +98,7 @@ export function DocsApp({ pageId }: { pageId: string | null }) {
             aria-label="Documentation pages"
           >
             <div className="folio-docs-nav-groups">
-              {DOC_GROUPS.map((group) => (
+              {docGroups.map((group) => (
                 <div key={group.id} className="folio-docs-nav-group">
                   <h2 className="folio-docs-nav-heading">{group.label}</h2>
                   <ul className="folio-docs-nav-list">
@@ -126,12 +125,12 @@ export function DocsApp({ pageId }: { pageId: string | null }) {
         <main className="folio-docs-main" id="docs-main" tabIndex={-1}>
           <Spread>
             <Page side="left" className="folio-docs-page">
-              <p className="folio-docs-kicker">{pageKicker(page)}</p>
+              <p className="folio-docs-kicker">{version.data.pageKicker(page)}</p>
               <h1 className="folio-docs-title">{page.title}</h1>
               <p className="folio-docs-lede">{page.description}</p>
               <Rule variant="strong" />
 
-              {isComponentPage(page) && Demo ? (
+              {version.data.isComponentPage(page) && Demo ? (
                 <>
                   <section
                     className="folio-docs-demo"

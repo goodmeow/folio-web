@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest'
 import {
   COMPONENT_PAGE_IDS,
   GUIDE_PAGE_IDS,
-} from '../src/docs/page-ids'
+} from '../src/docs/versions/0.1/page-ids'
 
 const repoRoot = fileURLToPath(new URL('..', import.meta.url))
 
