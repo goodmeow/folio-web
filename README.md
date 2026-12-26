@@ -44,6 +44,7 @@ npm run dev        # Vite dev server
 npm test           # Vitest versioning, routing, SEO, SSR, deploy tests
 npm run typecheck  # strict TypeScript
 npm run build      # typecheck, client build, SSR/prerender output
+npm run verify:dist # verify prerendered SEO, 404, sitemap, zero-FOUC script
 npm run preview    # serve the production build locally
 ```
 
@@ -95,10 +96,10 @@ versions small (under 10). To start `0.2` after releasing `folio-ui-prj` 0.2.0:
 2. Write `src/docs/versions/0.2/meta.ts` with `{ id: '0.2', packageVersion:
    '0.2.0' }` and copy the current root `CHANGELOG.md` into that folder.
 3. From the now-archived `0.1` folder, remove `demos.tsx` and its import/property
-   from `index.ts`, and update its `registry` status to `archived`; edit only the
-   new latest folder going forward.
-4. Register `0.2` at the top of `src/docs/versions/index.ts` with `status:
-   'latest'` and mark `0.1` as `status: 'archived'`.
+   from `index.ts`; its `archived` status is set in the registry in step 4. Edit
+   only the new latest folder going forward.
+4. In `src/docs/versions/index.ts`, register `0.2` at the top with `status:
+   'latest'` and change `0.1` to `status: 'archived'`.
 
 A test asserts the latest docs version and its `packageVersion` match `VERSION`.
 
@@ -127,6 +128,11 @@ docs), and the byte-identical zero-FOUC theme init script. The build also writes
 Client-side navigation keeps `document.title`, description, canonical, robots,
 Open Graph/Twitter tags, and JSON-LD in sync via the shared `src/seo.ts`
 metadata model.
+
+After building, run `npm run verify:dist` to check every prerendered route for
+matching title/description/canonical/robots tags, valid JSON-LD, exactly one
+zero-FOUC script identical to `getThemeInitScript()`, a real prerendered root,
+and the expected `404.html`, `sitemap.xml`, and `robots.txt` contents.
 
 ## Documentation pages
 

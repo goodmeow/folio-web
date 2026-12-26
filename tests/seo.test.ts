@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  applyDocumentMeta,
   canonicalDocsPath,
   getPrerenderPaths,
   getRouteMeta,
@@ -89,5 +90,135 @@ describe('SEO route metadata', () => {
     expect(breadcrumb).toBeDefined()
     expect(article?.url).toBe(`${SITE_URL}/docs/button`)
     expect(JSON.stringify(breadcrumb)).toContain(`${SITE_URL}/docs/button`)
+  })
+
+  it('updates head tags idempotently, removes canonical/JSON-LD on 404, and preserves verification meta', () => {
+    class FakeElement {
+      tagName: string
+      attrs = new Map<string, string>()
+      textContent = ''
+      removed = false
+
+      constructor(tagName: string) {
+        this.tagName = tagName
+      }
+
+      setAttribute(name: string, value: string) {
+        this.attrs.set(name, String(value))
+      }
+
+      remove() {
+        this.removed = true
+        const index = head.children.indexOf(this)
+        if (index >= 0) head.children.splice(index, 1)
+      }
+    }
+
+    const head = {
+      children: [] as FakeElement[],
+      querySelectorAll(selector: string): FakeElement[] {
+        const metaMatch = /^meta\[(name|property)="([^"]+)"\]$/.exec(selector)
+        if (metaMatch) {
+          return head.children.filter(
+            (element) =>
+              element.tagName === 'meta' &&
+              element.attrs.get(metaMatch[1]) === metaMatch[2],
+          )
+        }
+        if (selector === 'link[rel="canonical"]') {
+          return head.children.filter(
+            (element) =>
+              element.tagName === 'link' &&
+              element.attrs.get('rel') === 'canonical',
+          )
+        }
+        if (selector === 'script[data-folio-seo]') {
+          return head.children.filter(
+            (element) =>
+              element.tagName === 'script' &&
+              element.attrs.has('data-folio-seo'),
+          )
+        }
+        return []
+      },
+      appendChild(element: FakeElement) {
+        head.children.push(element)
+        return element
+      },
+    }
+
+    const documentStub = {
+      title: '',
+      head,
+      createElement: (tagName: string) => new FakeElement(tagName),
+    }
+
+    const globals = globalThis as { document?: unknown }
+    const previousDocument = globals.document
+    globals.document = documentStub
+
+    try {
+      const verification = new FakeElement('meta')
+      verification.setAttribute('name', 'google-site-verification')
+      verification.setAttribute('content', 'token-123')
+      head.appendChild(verification)
+
+      const home = getRouteMeta('/')
+      applyDocumentMeta(home)
+      applyDocumentMeta(home)
+      expect(documentStub.title).toBe(home.title)
+      expect(
+        head.children.filter(
+          (element) =>
+            element.tagName === 'meta' &&
+            element.attrs.get('name') === 'description',
+        ),
+      ).toHaveLength(1)
+      expect(
+        head.children.filter(
+          (element) => element.tagName === 'link' && element.attrs.get('rel') === 'canonical',
+        ),
+      ).toHaveLength(1)
+      expect(
+        head.children.filter(
+          (element) => element.attrs.has('data-folio-seo'),
+        ),
+      ).toHaveLength(1)
+
+      const page = getRouteMeta('/docs/button')
+      applyDocumentMeta(page)
+      expect(documentStub.title).toBe(page.title)
+      const canonical = head.children.find(
+        (element) => element.attrs.get('rel') === 'canonical',
+      )
+      expect(canonical?.attrs.get('href')).toBe(`${SITE_URL}/docs/button`)
+      expect(
+        head.children.find(
+          (element) => element.tagName === 'meta' && element.attrs.get('name') === 'robots',
+        ),
+      ).toBeUndefined()
+      expect(verification.removed).toBe(false)
+
+      const notFound = getRouteMeta('/random')
+      applyDocumentMeta(notFound)
+      expect(documentStub.title).toBe(notFound.title)
+      expect(
+        head.children.filter((element) => element.attrs.get('rel') === 'canonical'),
+      ).toHaveLength(0)
+      expect(
+        head.children.filter((element) => element.attrs.has('data-folio-seo')),
+      ).toHaveLength(0)
+      expect(
+        head.children.find(
+          (element) =>
+            element.tagName === 'meta' &&
+            element.attrs.get('name') === 'robots',
+        )?.attrs.get('content'),
+      ).toBe('noindex, nofollow')
+      expect(verification.removed).toBe(false)
+    } finally {
+      if (previousDocument === undefined) delete globals.document
+      else globals.document = previousDocument
+    }
   })
 })

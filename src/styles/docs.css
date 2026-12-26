@@ -58,6 +58,10 @@
   gap: var(--s-2);
 }
 
+.folio-web-notfound-actions a {
+  text-decoration: none;
+}
+
 .folio-docs-shell {
   display: grid;
   grid-template-columns: 248px minmax(0, 1fr);

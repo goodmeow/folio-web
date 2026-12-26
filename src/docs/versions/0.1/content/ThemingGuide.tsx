@@ -1,5 +1,5 @@
-import { FOLIO_THEMES } from 'folio-ui-prj'
 import { DocsLink } from '../../../DocsLink'
+import { THEMES } from '../themes'
 import { CodeBlock, Section } from './blocks'
 
 const TOKEN_OVERRIDE = `:root[data-theme="lavender-press"] {
@@ -42,7 +42,7 @@ export function ThemingGuide() {
               </tr>
             </thead>
             <tbody>
-              {FOLIO_THEMES.map((theme) => (
+              {THEMES.map((theme) => (
                 <tr key={theme.id}>
                   <td>
                     <code className="folio-docs-inline-code">{theme.id}</code>

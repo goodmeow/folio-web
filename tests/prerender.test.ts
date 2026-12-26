@@ -31,6 +31,14 @@ describe('server rendering', () => {
     expect(renderNotFound()).toContain('Page not found')
   })
 
+  it('renders crawlable recovery links on the static 404 page', () => {
+    const html = renderNotFound()
+    expect(html).toContain('href="/docs"')
+    expect(html).toContain('href="/docs/getting-started"')
+    expect(html).toContain('href="/"')
+    expect(html).toContain('<a ')
+  })
+
   it('does not leak a fake window global after rendering', () => {
     renderRoute('/')
     expect(typeof (globalThis as { window?: unknown }).window).toBe('undefined')
@@ -38,6 +46,14 @@ describe('server rendering', () => {
 })
 
 describe('prerender build contracts', () => {
+  it('provides a post-build dist verification script', () => {
+    const pkg = JSON.parse(read('package.json')) as {
+      scripts?: Record<string, string>
+    }
+    expect(pkg.scripts?.['verify:dist']).toBe('node scripts/verify-dist.mjs')
+    expect(existsSync(resolve(repoRoot, 'scripts/verify-dist.mjs'))).toBe(true)
+  })
+
   it('uses the prerender script instead of route stub scripts', () => {
     const pkg = JSON.parse(read('package.json')) as {
       scripts?: Record<string, string>

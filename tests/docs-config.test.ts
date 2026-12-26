@@ -5,12 +5,8 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { getThemeInitScript } from 'folio-ui-prj'
-import { DocsLink, docsHref } from '../src/docs/DocsLink'
-import { GUIDE_CONTENT } from '../src/docs/versions/0.1/content'
-import {
-  COMPONENT_PAGE_IDS,
-  GUIDE_PAGE_IDS,
-} from '../src/docs/versions/0.1/page-ids'
+import { DocsLink, docsHref, resolveDocsTo } from '../src/docs/DocsLink'
+import { DocsVersionProvider } from '../src/docs/DocsVersionContext'
 import {
   DOCS_VERSIONS,
   LATEST_DOCS_VERSION,
@@ -24,6 +20,11 @@ function fromTestDir(relativePath: string): string {
 const repoRoot = fromTestDir('..')
 const docsRoot = repoRoot
 
+const latestVersion = DOCS_VERSIONS[0]
+const LATEST_SNAPSHOT = `src/docs/versions/${latestVersion.id}`
+const COMPONENT_PAGE_IDS = latestVersion.data.componentPageIds
+const GUIDE_PAGE_IDS = latestVersion.data.guidePageIds
+
 const THEME_IDS = [
   'lavender-press',
   'newsprint',
@@ -36,6 +37,11 @@ const THEME_IDS = [
 
 function read(relativePath: string): string {
   return readFileSync(resolve(repoRoot, relativePath), 'utf-8')
+}
+
+function runtimeImportBlock(source: string): string {
+  const blankLine = source.indexOf('\n\n')
+  return blankLine === -1 ? source : source.slice(0, blankLine)
 }
 
 function sourceFiles(directory: string): string[] {
@@ -88,10 +94,10 @@ describe('docs app configuration', () => {
   })
 
   it('page registry, guide content, and demos cover every page id', () => {
-    const source = read('src/docs/versions/0.1/pages.tsx')
-    const propsSource = read('src/docs/versions/0.1/page-props.ts')
-    const demosSource = read('src/docs/versions/0.1/demos.tsx')
-    const contentSource = read('src/docs/versions/0.1/content/index.tsx')
+    const source = read(`${LATEST_SNAPSHOT}/pages.tsx`)
+    const propsSource = read(`${LATEST_SNAPSHOT}/page-props.ts`)
+    const demosSource = read(`${LATEST_SNAPSHOT}/demos.tsx`)
+    const contentSource = read(`${LATEST_SNAPSHOT}/content/index.tsx`)
 
     for (const pageId of COMPONENT_PAGE_IDS) {
       expect(source, `missing page id: ${pageId}`).toMatch(
@@ -133,7 +139,7 @@ describe('docs app configuration', () => {
   })
 
   it('wraps every chart demo in ChartFigure with caption, source, and data table', () => {
-    const demosSource = read('src/docs/versions/0.1/demos.tsx')
+    const demosSource = read(`${LATEST_SNAPSHOT}/demos.tsx`)
     const chartDemos = [
       'ChartFigureDemo',
       'UnitMatrixDemo',
@@ -165,7 +171,7 @@ describe('docs app configuration', () => {
   })
 
   it('keeps chart and overlay docs claims aligned with the implementation', () => {
-    const pagesSource = read('src/docs/versions/0.1/pages.tsx')
+    const pagesSource = read(`${LATEST_SNAPSHOT}/pages.tsx`)
     expect(pagesSource).not.toContain('10 by 10')
     expect(pagesSource).toMatch(/WaffleLattice[\s\S]*?1000 cells/)
     expect(pagesSource).toContain('backdrop dismissal')
@@ -228,7 +234,7 @@ describe('docs app configuration', () => {
     const viteConfig = read('vite.config.ts')
     const envDeclaration = read('src/vite-env.d.ts')
     const showcase = read('src/showcase/Showcase.tsx')
-    const demosSource = read('src/docs/versions/0.1/demos.tsx')
+    const demosSource = read(`${LATEST_SNAPSHOT}/demos.tsx`)
 
     expect(viteConfig).toContain('VERSION')
     expect(viteConfig).toContain('__FOLIO_VERSION__')
@@ -254,16 +260,16 @@ describe('docs app configuration', () => {
   })
 
   it('page-id registry is the single source with valid unique ids', () => {
-    const registry = read('src/docs/versions/0.1/page-ids.ts')
+    const registry = read(`${LATEST_SNAPSHOT}/page-ids.ts`)
     expect(registry).toContain('export const COMPONENT_PAGE_IDS')
     expect(registry).toContain('export const GUIDE_PAGE_IDS')
-    expect(existsSync(resolve(repoRoot, 'src/docs/versions/0.1/page-ids.json'))).toBe(false)
+    expect(existsSync(resolve(repoRoot, `${LATEST_SNAPSHOT}/page-ids.json`))).toBe(false)
 
     for (const ids of [COMPONENT_PAGE_IDS, GUIDE_PAGE_IDS]) {
       expect(new Set(ids).size).toBe(ids.length)
       for (const id of ids) expect(id).toMatch(/^[a-z0-9-]+$/)
     }
-    expect(read('src/docs/versions/0.1/pages.tsx')).not.toMatch(
+    expect(read(`${LATEST_SNAPSHOT}/pages.tsx`)).not.toMatch(
       /(?:id:\s*['"](?:overview|getting-started)['"])/,
     )
   })
@@ -348,7 +354,8 @@ describe('showcase page', () => {
     expect(app).toContain("route.kind === 'showcase'")
     expect(app).toContain('<DocsApp')
     expect(app).toContain('<NotFound')
-    expect(read('src/NotFound.tsx')).toContain("navigate('/docs')")
+    expect(read('src/NotFound.tsx')).toContain('to="/docs"')
+    expect(read('src/NotFound.tsx')).toContain('to="/docs/getting-started"')
   })
 })
 
@@ -392,13 +399,85 @@ describe('versioning', () => {
     expect(DocsLink).toBeTypeOf('function')
     expect(docsLink).toContain('docsHref')
     expect(docsLink).toContain('useDocsVersion')
-    const contentDir = 'src/docs/versions/0.1/content'
-    for (const file of readdirSync(resolve(repoRoot, contentDir))) {
+    const contentDir = resolve(repoRoot, `${LATEST_SNAPSHOT}/content`)
+    for (const file of readdirSync(contentDir)) {
       if (!file.endsWith('.tsx')) continue
-      const source = read(`${contentDir}/${file}`)
+      const source = readFileSync(resolve(contentDir, file), 'utf-8')
       if (!source.includes('to="/docs/')) continue
       expect(source, file).toContain('DocsLink')
     }
+  })
+
+  it('resolveDocsTo and DocsLink preserve archived versions and keep latest canonical', () => {
+    const latestContext = {
+      versionId: latestVersion.id,
+      packageVersion: latestVersion.data.meta.packageVersion,
+      isLatest: true,
+    }
+    const archivedContext = {
+      versionId: latestVersion.id,
+      packageVersion: latestVersion.data.meta.packageVersion,
+      isLatest: false,
+    }
+
+    expect(resolveDocsTo('/docs/button', null)).toBe('/docs/button')
+    expect(resolveDocsTo('/docs/button', latestContext)).toBe('/docs/button')
+    expect(resolveDocsTo('/docs/button', archivedContext)).toBe(
+      `/docs/${latestVersion.id}/button`,
+    )
+    expect(resolveDocsTo('/docs', archivedContext)).toBe(
+      `/docs/${latestVersion.id}`,
+    )
+    expect(
+      resolveDocsTo(`/docs/${latestVersion.id}/button`, archivedContext),
+    ).toBe(`/docs/${latestVersion.id}/button`)
+    expect(resolveDocsTo('https://example.com', archivedContext)).toBe(
+      'https://example.com',
+    )
+
+    const renderLink = (
+      context: typeof latestContext,
+      to: string,
+    ): string =>
+      renderToStaticMarkup(
+        createElement(DocsVersionProvider, {
+          value: context,
+          children: createElement(DocsLink, { to }, 'Button'),
+        }),
+      )
+
+    expect(renderLink(latestContext, '/docs/button')).toContain(
+      'href="/docs/button"',
+    )
+    expect(renderLink(archivedContext, '/docs/button')).toContain(
+      `href="/docs/${latestVersion.id}/button"`,
+    )
+  })
+
+  it('frozen snapshot content does not import the moving library', () => {
+    for (const version of DOCS_VERSIONS) {
+      const dir = resolve(repoRoot, `src/docs/versions/${version.id}`)
+      for (const file of sourceFiles(dir)) {
+        if (file.endsWith('/demos.tsx')) {
+          expect(version.status).toBe('latest')
+          continue
+        }
+        const source = readFileSync(file, 'utf-8')
+        expect(runtimeImportBlock(source), file).not.toContain(
+          'folio-ui-prj',
+        )
+      }
+    }
+  })
+
+  it('frozen theme guide data lives in the version snapshot', () => {
+    const themesPath = resolve(repoRoot, `${LATEST_SNAPSHOT}/themes.ts`)
+    expect(existsSync(themesPath)).toBe(true)
+    const themesSource = readFileSync(themesPath, 'utf-8')
+    const guide = read(`${LATEST_SNAPSHOT}/content/ThemingGuide.tsx`)
+    for (const id of THEME_IDS) expect(themesSource).toContain(`'${id}'`)
+    expect(runtimeImportBlock(guide)).not.toContain('folio-ui-prj')
+    expect(guide).toMatch(/from '\.\.\/themes'/)
   })
 })
 
@@ -418,16 +497,16 @@ describe('guide content', () => {
       'LicensePage.tsx',
     ]
     for (const file of files) {
-      expect(existsSync(resolve(docsRoot, 'src/docs/versions/0.1/content', file)), file).toBe(
+      expect(existsSync(resolve(docsRoot, `${LATEST_SNAPSHOT}/content`, file)), file).toBe(
         true,
       )
     }
-    const index = read('src/docs/versions/0.1/content/index.tsx')
+    const index = read(`${LATEST_SNAPSHOT}/content/index.tsx`)
     expect(index).toContain(
       'export const GUIDE_CONTENT: Record<GuidePageId, ComponentType>',
     )
     for (const id of GUIDE_PAGE_IDS) expect(index).toContain(`'${id}'`)
-    const blocks = read('src/docs/versions/0.1/content/blocks.tsx')
+    const blocks = read(`${LATEST_SNAPSHOT}/content/blocks.tsx`)
     expect(blocks).toContain('export function Section')
     expect(blocks).toContain('export function CodeBlock')
     expect(blocks).toContain('folio-docs-content-section')
@@ -435,7 +514,7 @@ describe('guide content', () => {
   })
 
   it('guide pages document setup, Tailwind, accessibility, and theming', () => {
-    const gettingStarted = read('src/docs/versions/0.1/content/GettingStarted.tsx')
+    const gettingStarted = read(`${LATEST_SNAPSHOT}/content/GettingStarted.tsx`)
     for (const text of [
       'npm install folio-ui-prj',
       '>=18.3.0 <20',
@@ -453,7 +532,7 @@ describe('guide content', () => {
       expect(gettingStarted, `GettingStarted missing ${text}`).toContain(text)
     }
 
-    const tailwind = read('src/docs/versions/0.1/content/TailwindGuide.tsx')
+    const tailwind = read(`${LATEST_SNAPSHOT}/content/TailwindGuide.tsx`)
     for (const text of [
       '@layer theme, base, components, folio, utilities;',
       "@import 'tailwindcss';",
@@ -469,7 +548,7 @@ describe('guide content', () => {
       expect(tailwind, `TailwindGuide missing ${text}`).toContain(text)
     }
 
-    const a11y = read('src/docs/versions/0.1/content/AccessibilityGuide.tsx')
+    const a11y = read(`${LATEST_SNAPSHOT}/content/AccessibilityGuide.tsx`)
     for (const text of [
       'useEditorialShortcuts',
       '2.1.4',
@@ -485,7 +564,7 @@ describe('guide content', () => {
       expect(a11y, `AccessibilityGuide missing ${text}`).toContain(text)
     }
 
-    const theming = read('src/docs/versions/0.1/content/ThemingGuide.tsx')
+    const theming = read(`${LATEST_SNAPSHOT}/content/ThemingGuide.tsx`)
     for (const text of [
       'FOLIO_THEMES',
       'data-theme',
@@ -501,7 +580,7 @@ describe('guide content', () => {
   })
 
   it('reference pages document hooks, utilities, theme API, changelog, and license', () => {
-    const hooks = read('src/docs/versions/0.1/content/HooksReference.tsx')
+    const hooks = read(`${LATEST_SNAPSHOT}/content/HooksReference.tsx`)
     for (const name of [
       'useTheme',
       'useEditorialShortcuts',
@@ -514,7 +593,7 @@ describe('guide content', () => {
       expect(hooks, `HooksReference missing ${name}`).toContain(name)
     }
 
-    const utilities = read('src/docs/versions/0.1/content/UtilitiesReference.tsx')
+    const utilities = read(`${LATEST_SNAPSHOT}/content/UtilitiesReference.tsx`)
     for (const name of [
       'cx',
       'escapeCsvCell',
@@ -533,7 +612,7 @@ describe('guide content', () => {
       expect(utilities, `UtilitiesReference missing ${name}`).toContain(name)
     }
 
-    const themeApi = read('src/docs/versions/0.1/content/ThemeApiReference.tsx')
+    const themeApi = read(`${LATEST_SNAPSHOT}/content/ThemeApiReference.tsx`)
     for (const name of [
       'FOLIO_THEMES',
       'FOLIO_THEME_IDS',
@@ -553,7 +632,7 @@ describe('guide content', () => {
       expect(themeApi, `ThemeApiReference missing ${name}`).toContain(name)
     }
 
-    const changelog = read('src/docs/versions/0.1/content/ChangelogPage.tsx')
+    const changelog = read(`${LATEST_SNAPSHOT}/content/ChangelogPage.tsx`)
     expect(changelog).toContain('CHANGELOG.md?raw')
     expect(changelog).toContain('meta.packageVersion')
     expect(changelog).toContain(
@@ -561,7 +640,7 @@ describe('guide content', () => {
     )
     expect(existsSync(resolve(docsRoot, 'CHANGELOG.md'))).toBe(true)
 
-    const license = read('src/docs/versions/0.1/content/LicensePage.tsx')
+    const license = read(`${LATEST_SNAPSHOT}/content/LicensePage.tsx`)
     for (const text of [
       'GPL-3.0-only',
       'https://github.com/goodmeow/folio-ui/blob/main/LICENSE',
@@ -586,7 +665,7 @@ describe('guide content', () => {
 
   it('renders every guide page to static HTML', () => {
     for (const id of GUIDE_PAGE_IDS) {
-      const html = renderToStaticMarkup(createElement(GUIDE_CONTENT[id]))
+      const html = renderToStaticMarkup(createElement(latestVersion.data.getGuideContent(id)!))
       expect(html, id).toContain('folio-docs-content-section')
       expect(html.length, id).toBeGreaterThan(400)
     }

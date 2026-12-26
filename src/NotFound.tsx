@@ -1,5 +1,5 @@
-import { Button, Page, Spread } from 'folio-ui-prj'
-import { navigate } from './router'
+import { Page, Spread } from 'folio-ui-prj'
+import { Link } from './router'
 
 export function NotFound() {
   return (
@@ -13,12 +13,24 @@ export function NotFound() {
             documentation or return to the showcase.
           </p>
           <div className="folio-web-notfound-actions">
-            <Button variant="solid" onClick={() => navigate('/docs')}>
+            <Link
+              className="folio-btn folio-btn--solid folio-btn--md"
+              to="/docs"
+            >
               Read the docs
-            </Button>
-            <Button variant="outline" onClick={() => navigate('/')}>
+            </Link>
+            <Link
+              className="folio-btn folio-btn--outline folio-btn--md"
+              to="/docs/getting-started"
+            >
+              Getting Started
+            </Link>
+            <Link
+              className="folio-btn folio-btn--ghost folio-btn--md"
+              to="/"
+            >
               Back to showcase
-            </Button>
+            </Link>
           </div>
         </Page>
       </Spread>

@@ -2,10 +2,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { URL, fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import {
-  COMPONENT_PAGE_IDS,
-  GUIDE_PAGE_IDS,
-} from '../src/docs/versions/0.1/page-ids'
+import { DOCS_VERSIONS } from '../src/docs/versions'
 
 const repoRoot = fileURLToPath(new URL('..', import.meta.url))
 
@@ -80,7 +77,11 @@ describe('repo hygiene', () => {
   it('README lists every documentation route from the page-id registry', () => {
     const readme = read('README.md')
 
-    for (const id of [...COMPONENT_PAGE_IDS, ...GUIDE_PAGE_IDS]) {
+    const latest = DOCS_VERSIONS[0].data
+    for (const id of [
+      ...latest.componentPageIds,
+      ...latest.guidePageIds,
+    ]) {
       expect(readme, `README missing /docs/${id}`).toMatch(
         new RegExp(`/docs/${id}(?![a-z0-9-])`),
       )
