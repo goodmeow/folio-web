@@ -8,7 +8,7 @@ export function ChangelogPage() {
         <p className="folio-docs-prose">
           This site is built against{' '}
           <code className="folio-docs-inline-code">
-            folio-ui-framework v{__FOLIO_VERSION__}
+            folio-ui-prj v{__FOLIO_VERSION__}
           </code>
           . The full source of{' '}
           <code className="folio-docs-inline-code">CHANGELOG.md</code> is

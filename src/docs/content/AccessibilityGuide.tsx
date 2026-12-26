@@ -18,7 +18,7 @@ export function AccessibilityGuide() {
         <p className="folio-docs-prose">
           Import{' '}
           <code className="folio-docs-inline-code">
-            folio-ui-framework/base.css
+            folio-ui-prj/base.css
           </code>{' '}
           for visible focus and a motion clamp. Focus rings use a 2px solid{' '}
           <code className="folio-docs-inline-code">var(--violet-ink)</code>{' '}
@@ -31,8 +31,13 @@ export function AccessibilityGuide() {
         </p>
         <p className="folio-docs-prose">
           Interactive components and hooks also check reduced motion directly.
-          Reveal effects, count-up numbers, chart measurement, and theme
-          transitions fall back to immediate, static states.
+          Reveal effects, count-up numbers, and theme transitions fall back to
+          immediate, static states, and chart styles drop their transitions and
+          animations under{' '}
+          <code className="folio-docs-inline-code">
+            prefers-reduced-motion: reduce
+          </code>
+          .
         </p>
       </Section>
 

@@ -6,7 +6,7 @@ import {
   StackedBarChart,
   type ChartFigureColumn,
   type ScatterPoint,
-} from 'folio-ui-framework'
+} from 'folio-ui-prj'
 
 type FigureTable = {
   columns: readonly ChartFigureColumn[]

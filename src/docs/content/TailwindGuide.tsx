@@ -3,10 +3,10 @@ import { CodeBlock, Section } from './blocks'
 
 const LAYER_RECIPE = `@layer theme, base, components, folio, utilities;
 @import 'tailwindcss';
-@import 'folio-ui-framework/styles.css' layer(folio);`
+@import 'folio-ui-prj/styles.css' layer(folio);`
 
 const DARK_BRIDGE = `import { useEffect } from 'react'
-import { FOLIO_THEMES, useTheme } from 'folio-ui-framework'
+import { FOLIO_THEMES, useTheme } from 'folio-ui-prj'
 
 export function DarkModeBridge() {
   const { theme } = useTheme()
@@ -64,7 +64,7 @@ export function TailwindGuide() {
         <p className="folio-docs-prose">
           Skip{' '}
           <code className="folio-docs-inline-code">
-            folio-ui-framework/base.css
+            folio-ui-prj/base.css
           </code>{' '}
           when the host owns global typography, focus rings, and reduced-motion
           rules. <code className="folio-docs-inline-code">styles.css</code> is

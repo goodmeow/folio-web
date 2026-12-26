@@ -55,9 +55,9 @@ const PAGE_LIST = [
     group: 'start',
     description:
       'Folio is an editorial data and dashboard system: seven WCAG AA themes, sharp hairline structure, and accessible React primitives and charts.',
-    snippet: `import { Badge, Button, KpiStrip, Page, Spread, ThemeProvider } from 'folio-ui-framework'
-import 'folio-ui-framework/styles.css'
-import 'folio-ui-framework/base.css'
+    snippet: `import { Badge, Button, KpiStrip, Page, Spread, ThemeProvider } from 'folio-ui-prj'
+import 'folio-ui-prj/styles.css'
+import 'folio-ui-prj/base.css'
 
 export function App() {
   return (
@@ -80,7 +80,7 @@ export function App() {
     group: 'start',
     description:
       'Seven print-inspired themes switch live through ThemeProvider and persist to localStorage under folio-theme.',
-    snippet: `import { Button, ThemeProvider, useTheme } from 'folio-ui-framework'
+    snippet: `import { Button, ThemeProvider, useTheme } from 'folio-ui-prj'
 
 function ThemeList() {
   const { theme, themes, setTheme } = useTheme()
@@ -103,7 +103,7 @@ function ThemeList() {
     group: 'primitives',
     description:
       'Sharp-cornered action buttons in solid, outline, and ghost variants with three sizes and a loading state.',
-    snippet: `import { Button } from 'folio-ui-framework'
+    snippet: `import { Button } from 'folio-ui-prj'
 
 <Button variant="solid" size="md" onClick={publish}>
   Publish edition
@@ -120,7 +120,7 @@ function ThemeList() {
     group: 'primitives',
     description:
       'A single-choice segmented control with roving focus, controlled or uncontrolled selection, and disabled options.',
-    snippet: `import { Segmented } from 'folio-ui-framework'
+    snippet: `import { Segmented } from 'folio-ui-prj'
 
 const [format, setFormat] = useState('print')
 
@@ -143,7 +143,7 @@ const [format, setFormat] = useState('print')
     group: 'primitives',
     description:
       'A labelled text field with optional hint and error messaging that wires its own accessibility attributes.',
-    snippet: `import { TextInput } from 'folio-ui-framework'
+    snippet: `import { TextInput } from 'folio-ui-prj'
 
 <TextInput
   label="Reader name"
@@ -161,7 +161,7 @@ const [format, setFormat] = useState('print')
     group: 'primitives',
     description:
       'Compact editorial labels for gifts, subscriptions, follows, sharing, joining, and folio metadata.',
-    snippet: `import { Badge } from 'folio-ui-framework'
+    snippet: `import { Badge } from 'folio-ui-prj'
 
 <Badge variant="gift">Gift</Badge>
 <Badge variant="sub">Subscriber</Badge>
@@ -178,7 +178,7 @@ const [format, setFormat] = useState('print')
     group: 'primitives',
     description:
       'A sharp hover and focus tooltip with four placements that follows its trigger and closes on Escape.',
-    snippet: `import { Button, Tooltip } from 'folio-ui-framework'
+    snippet: `import { Button, Tooltip } from 'folio-ui-prj'
 
 <Tooltip
   placement="top"
@@ -195,7 +195,7 @@ const [format, setFormat] = useState('print')
     group: 'overlays',
     description:
       'A native modal dialog with a title, scrollable body, optional footer, focus trap, and Escape or backdrop dismissal.',
-    snippet: `import { Button, Dialog } from 'folio-ui-framework'
+    snippet: `import { Button, Dialog } from 'folio-ui-prj'
 
 <Dialog
   open={open}
@@ -219,7 +219,7 @@ const [format, setFormat] = useState('print')
     group: 'overlays',
     description:
       'A right-anchored modal drawer sharing the dialog focus trap and Escape or backdrop dismissal for notes and side panels.',
-    snippet: `import { Button, Drawer } from 'folio-ui-framework'
+    snippet: `import { Button, Drawer } from 'folio-ui-prj'
 
 <Drawer
   open={open}
@@ -238,7 +238,7 @@ const [format, setFormat] = useState('print')
     group: 'overlays',
     description:
       'A slide-over panel with miniature previews and radio controls for all seven Folio themes.',
-    snippet: `import { Button, ThemePanel } from 'folio-ui-framework'
+    snippet: `import { Button, ThemePanel } from 'folio-ui-prj'
 
 const [open, setOpen] = useState(false)
 
@@ -253,7 +253,7 @@ const [open, setOpen] = useState(false)
     group: 'overlays',
     description:
       'A fixed editorial masthead with folio number, running title, logotype, numbered section pager, action button, and scroll progress.',
-    snippet: `import { MastheadBand } from 'folio-ui-framework'
+    snippet: `import { MastheadBand } from 'folio-ui-prj'
 
 <MastheadBand
   folio="001"
@@ -277,7 +277,7 @@ const [open, setOpen] = useState(false)
     group: 'overlays',
     description:
       'A bordered four-column key figure strip with large tabular numerals, captions, deltas, and notes.',
-    snippet: `import { KpiStrip } from 'folio-ui-framework'
+    snippet: `import { KpiStrip } from 'folio-ui-prj'
 
 <KpiStrip
   items={[
@@ -296,7 +296,7 @@ const [open, setOpen] = useState(false)
     group: 'overlays',
     description:
       'A decorative 12-column editorial grid overlay toggled by the caller for layout debugging.',
-    snippet: `import { GridOverlay } from 'folio-ui-framework'
+    snippet: `import { GridOverlay } from 'folio-ui-prj'
 
 const [visible, setVisible] = useState(false)
 
@@ -310,7 +310,7 @@ const [visible, setVisible] = useState(false)
     group: 'data',
     description:
       'A semantic sortable table with typed columns, custom cell rendering, numeric alignment, caption, and aria-sort headers.',
-    snippet: `import { Badge, DataTable, type DataTableColumn } from 'folio-ui-framework'
+    snippet: `import { Badge, DataTable, type DataTableColumn } from 'folio-ui-prj'
 
 const columns: readonly DataTableColumn<RegionRow>[] = [
   { key: 'region', header: 'Region', sortable: true },
@@ -334,7 +334,7 @@ const columns: readonly DataTableColumn<RegionRow>[] = [
     group: 'data',
     description:
       'An indexed table with debounced search, toggleable filter chips, sortable headers, inline bar meters, sparklines, CSV export, and a bounded scroll area with a sticky header.',
-    snippet: `import { DataIndexTable, type DataIndexColumn, type DataIndexFilter } from 'folio-ui-framework'
+    snippet: `import { DataIndexTable, type DataIndexColumn, type DataIndexFilter } from 'folio-ui-prj'
 
 const columns: readonly DataIndexColumn<IndexRow>[] = [
   { key: 'region', header: 'Region', sortValue: (row) => row.region, searchValue: (row) => row.region },
@@ -363,7 +363,7 @@ const filters: readonly DataIndexFilter<IndexRow>[] = [
     group: 'data',
     description:
       'A figure frame that pairs any Folio chart with an editorial caption, source credit, and an expandable synced data table.',
-    snippet: `import { ChartFigure, StackedBarChart } from 'folio-ui-framework'
+    snippet: `import { ChartFigure, StackedBarChart } from 'folio-ui-prj'
 
 <ChartFigure
   fig="Fig. 01"
@@ -390,7 +390,7 @@ const filters: readonly DataIndexFilter<IndexRow>[] = [
     group: 'charts',
     description:
       'A responsive unit-square matrix with optional group filters, keyboard-selectable cells, and custom value formatting.',
-    snippet: `import { UnitMatrix, type UnitMatrixItem } from 'folio-ui-framework'
+    snippet: `import { UnitMatrix, type UnitMatrixItem } from 'folio-ui-prj'
 
 const items: readonly UnitMatrixItem[] = [
   { id: 'press', label: 'Press', value: 82, group: 'Print' },
@@ -414,7 +414,7 @@ const items: readonly UnitMatrixItem[] = [
     group: 'charts',
     description:
       'A horizontal 100% stacked bar with three series classes, focusable segments, and a legend of series chips.',
-    snippet: `import { StackedBarChart } from 'folio-ui-framework'
+    snippet: `import { StackedBarChart } from 'folio-ui-prj'
 
 <StackedBarChart
   title="Revenue mix"
@@ -434,7 +434,7 @@ const items: readonly UnitMatrixItem[] = [
     group: 'charts',
     description:
       'A baseline-to-latest comparison chart with up and down connectors, sortable rows, and formatted values.',
-    snippet: `import { DumbbellChart } from 'folio-ui-framework'
+    snippet: `import { DumbbellChart } from 'folio-ui-prj'
 
 <DumbbellChart
   title="Renewal rate, 2023 vs 2026"
@@ -454,7 +454,7 @@ const items: readonly UnitMatrixItem[] = [
     group: 'charts',
     description:
       'Oversized vertical bars with rotated clipped numerals and a dual-layer contrast inversion across the bar edge.',
-    snippet: `import { RotatedBarsStage } from 'folio-ui-framework'
+    snippet: `import { RotatedBarsStage } from 'folio-ui-prj'
 
 <RotatedBarsStage
   title="Channel share"
@@ -475,7 +475,7 @@ const items: readonly UnitMatrixItem[] = [
     group: 'charts',
     description:
       'A sortable semantic heatmap table with a six-step violet ramp, threshold muting, a threshold slider, and 2D arrow-key navigation.',
-    snippet: `import { Heatmap } from 'folio-ui-framework'
+    snippet: `import { Heatmap } from 'folio-ui-prj'
 
 <Heatmap
   title="Engagement by slot"
@@ -501,7 +501,7 @@ const items: readonly UnitMatrixItem[] = [
     group: 'charts',
     description:
       'An adaptive column-major waffle lattice that grows from a near-square grid up to 10 columns and 1000 cells, with solid filled, 45-degree hatched, and outlined remaining cells.',
-    snippet: `import { WaffleLattice } from 'folio-ui-framework'
+    snippet: `import { WaffleLattice } from 'folio-ui-prj'
 
 <WaffleLattice
   filled={72}
@@ -518,7 +518,7 @@ const items: readonly UnitMatrixItem[] = [
     group: 'charts',
     description:
       'Diverging five-point Likert rows centred on neutral, with agreement sorting, a compact response-scale legend, and series-tinted segments.',
-    snippet: `import { LikertBars, type LikertRow } from 'folio-ui-framework'
+    snippet: `import { LikertBars, type LikertRow } from 'folio-ui-prj'
 
 const rows: readonly LikertRow[] = [
   { id: 'speed', label: 'Site speed', sd: 2, d: 5, n: 8, a: 24, sa: 18 },
@@ -535,7 +535,7 @@ const rows: readonly LikertRow[] = [
     group: 'charts',
     description:
       'A responsive line chart paired with keyboard-operable milestone buttons that reveal detail for each selected point.',
-    snippet: `import { ScrollLineChart } from 'folio-ui-framework'
+    snippet: `import { ScrollLineChart } from 'folio-ui-prj'
 
 <ScrollLineChart
   title="Digital subscribers, millions"
@@ -561,7 +561,7 @@ const rows: readonly LikertRow[] = [
     group: 'charts',
     description:
       'Stacked columns with narrative steps that highlight one series, plus legend toggles and absolute versus share modes.',
-    snippet: `import { ScrollyStackedColumns } from 'folio-ui-framework'
+    snippet: `import { ScrollyStackedColumns } from 'folio-ui-prj'
 
 <ScrollyStackedColumns
   title="Revenue mix over time"
@@ -585,7 +585,7 @@ const rows: readonly LikertRow[] = [
     group: 'charts',
     description:
       'A multi-shape scatter plot with category encoding, minimum-value filtering, trend toggle, and computed OLS regression stats.',
-    snippet: `import { ScatterPlot } from 'folio-ui-framework'
+    snippet: `import { ScatterPlot } from 'folio-ui-prj'
 
 <ScatterPlot
   title="Retention vs NPS"
@@ -617,7 +617,7 @@ export const GUIDE_PAGE_LIST = [
     title: 'Getting Started',
     group: 'start',
     description:
-      'Install folio-ui-framework, wire ThemeProvider, import the stylesheets, and add the zero-FOUC theme script to a Vite app.',
+      'Install folio-ui-prj, wire ThemeProvider, import the stylesheets, and add the zero-FOUC theme script to a Vite app.',
   },
   {
     id: 'tailwind',
@@ -652,7 +652,7 @@ export const GUIDE_PAGE_LIST = [
     title: 'Utilities',
     group: 'reference',
     description:
-      'Reference for class-name, CSV, live-region, contrast, and chart-math helpers exported by folio-ui-framework.',
+      'Reference for class-name, CSV, live-region, contrast, and chart-math helpers exported by folio-ui-prj.',
   },
   {
     id: 'theme-api',
@@ -666,7 +666,7 @@ export const GUIDE_PAGE_LIST = [
     title: 'Changelog',
     group: 'project',
     description:
-      'Release history for folio-ui-framework, from the first public 0.1.0 edition onward.',
+      'Release history for folio-ui-prj, from the first public 0.1.0 edition onward.',
   },
   {
     id: 'license',

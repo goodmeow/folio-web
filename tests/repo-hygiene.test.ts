@@ -30,12 +30,12 @@ describe('repo hygiene', () => {
       dependencies?: Record<string, string>
     }
 
-    expect(pkg.name).toBe('folio-ui-framework-web')
+    expect(pkg.name).toBe('folio-ui-prj-web')
     expect(pkg.version).toBe(read('VERSION').trim())
     expect(pkg.license).toBe('GPL-3.0-only')
     expect(pkg.private).toBe(true)
     expect(Object.keys(pkg.dependencies ?? {}).sort()).toEqual([
-      'folio-ui-framework',
+      'folio-ui-prj',
       'react',
       'react-dom',
     ])
@@ -48,6 +48,7 @@ describe('repo hygiene', () => {
   })
 
   it('contains no machine-specific paths or old GitHub repository links', () => {
+    const oldPackageName = ['folio', 'ui', 'framework'].join('-')
     const files = [
       ...filesUnder('src', /\.(ts|tsx|css)$/),
       ...filesUnder('scripts', /\.(mjs|mts)$/),
@@ -59,8 +60,13 @@ describe('repo hygiene', () => {
       '.dockerignore',
       '.gitignore',
       'package.json',
+      'package-lock.json',
+      'CHANGELOG.md',
+      'THIRD_PARTY_NOTICES.md',
     ]
-    const forbidden = /\/mnt\/data\/|\/home\/[a-z]|github\.com\/goodmeow\/folio-ui-framework\b/
+    const forbidden = new RegExp(
+      `/mnt/data/|/home/[a-z]|github\\.com/goodmeow/${oldPackageName}\\b|${oldPackageName}`,
+    )
 
     for (const file of files) {
       expect(read(file), file).not.toMatch(forbidden)

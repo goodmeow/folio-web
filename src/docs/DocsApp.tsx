@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   BodyColumns,
   MastheadBand,
@@ -6,7 +6,7 @@ import {
   Rule,
   Spread,
   ThemePanel,
-} from 'folio-ui-framework'
+} from 'folio-ui-prj'
 import { NotFound } from '../NotFound'
 import { Link, navigate } from '../router'
 import { GUIDE_CONTENT } from './content'
@@ -21,9 +21,14 @@ import {
 
 export function DocsApp({ pageId }: { pageId: string | null }) {
   const [themePanelOpen, setThemePanelOpen] = useState(false)
+  const [navOpen, setNavOpen] = useState(false)
 
   const resolvedId = pageId ?? 'overview'
   const page = findDocPage(resolvedId)
+
+  useEffect(() => {
+    setNavOpen(false)
+  }, [page?.id])
 
   if (!page) return <NotFound />
 
@@ -76,8 +81,23 @@ export function DocsApp({ pageId }: { pageId: string | null }) {
 
       <div className="folio-docs-shell">
         <aside className="folio-docs-sidebar">
-          <p className="folio-docs-sidebar-title">Documentation</p>
-          <nav className="folio-docs-nav" aria-label="Documentation pages">
+          <div className="folio-docs-sidebar-head">
+            <p className="folio-docs-sidebar-title">Documentation</p>
+            <button
+              type="button"
+              className="folio-docs-nav-toggle"
+              aria-expanded={navOpen}
+              aria-controls="folio-docs-nav"
+              onClick={() => setNavOpen((open) => !open)}
+            >
+              {navOpen ? 'Hide sections' : 'Sections'}
+            </button>
+          </div>
+          <nav
+            id="folio-docs-nav"
+            className={`folio-docs-nav${navOpen ? ' folio-docs-nav-open' : ''}`}
+            aria-label="Documentation pages"
+          >
             <div className="folio-docs-nav-groups">
               {DOC_GROUPS.map((group) => (
                 <div key={group.id} className="folio-docs-nav-group">
@@ -177,15 +197,15 @@ export function DocsApp({ pageId }: { pageId: string | null }) {
                   <p className="folio-docs-prose">
                     Every example imports from{' '}
                     <code className="folio-docs-inline-code">
-                      folio-ui-framework
+                      folio-ui-prj
                     </code>{' '}
                     and uses only Folio components and tokens. Styles come from{' '}
                     <code className="folio-docs-inline-code">
-                      folio-ui-framework/styles.css
+                      folio-ui-prj/styles.css
                     </code>{' '}
                     with opt-in page rules from{' '}
                     <code className="folio-docs-inline-code">
-                      folio-ui-framework/base.css
+                      folio-ui-prj/base.css
                     </code>
                     .
                   </p>

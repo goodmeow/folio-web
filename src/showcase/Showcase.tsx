@@ -12,7 +12,7 @@ import {
   useTheme,
   type KpiItem,
   type MastheadSection,
-} from 'folio-ui-framework'
+} from 'folio-ui-prj'
 import { Link, navigate } from '../router'
 import { ShowcaseCharts } from './ShowcaseCharts'
 import { ShowcaseGallery } from './ShowcaseGallery'
@@ -74,9 +74,9 @@ const CSS_EXPORTS = [
   },
 ] as const
 
-const QUICKSTART_SNIPPET = `import { Button, Page, Spread, ThemeProvider } from 'folio-ui-framework'
-import 'folio-ui-framework/styles.css'
-import 'folio-ui-framework/base.css'
+const QUICKSTART_SNIPPET = `import { Button, Page, Spread, ThemeProvider } from 'folio-ui-prj'
+import 'folio-ui-prj/styles.css'
+import 'folio-ui-prj/base.css'
 
 export function App() {
   return (
@@ -92,7 +92,7 @@ export function App() {
 
 const TAILWIND_SNIPPET = `@layer theme, base, components, folio, utilities;
 @import 'tailwindcss';
-@import 'folio-ui-framework/styles.css' layer(folio);`
+@import 'folio-ui-prj/styles.css' layer(folio);`
 
 function scrollToSection(id: string) {
   document.getElementById(id)?.scrollIntoView()
@@ -152,7 +152,7 @@ export function Showcase() {
             >
               <span className="folio-web-install-label">Install</span>
               <code className="folio-web-install-code">
-                npm install folio-ui-framework
+                npm install folio-ui-prj
               </code>
             </div>
             <div className="folio-web-hero-actions">

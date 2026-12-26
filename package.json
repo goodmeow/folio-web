@@ -1,5 +1,5 @@
 {
-  "name": "folio-ui-framework-web",
+  "name": "folio-ui-prj-web",
   "version": "0.1.0",
   "license": "GPL-3.0-only",
   "private": true,
@@ -12,7 +12,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "folio-ui-framework": "file:../folio/packages/ui",
+    "folio-ui-prj": "file:../folio/packages/ui",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },

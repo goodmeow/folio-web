@@ -58,12 +58,20 @@ export function useRoute(): Route {
 }
 
 export function navigate(to: string, options: { replace?: boolean } = {}): void {
+  const samePath =
+    !to.includes('?') &&
+    !to.includes('#') &&
+    (to === window.location.pathname ||
+      `${to}/` === window.location.pathname)
   if (options.replace) {
     window.history.replaceState(null, '', to)
-  } else {
+  } else if (!samePath) {
     window.history.pushState(null, '', to)
   }
   window.dispatchEvent(new PopStateEvent('popstate'))
+  if (samePath) {
+    window.scrollTo({ top: 0, behavior: 'auto' })
+  }
 }
 
 export interface LinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {

@@ -1,7 +1,7 @@
 import { Link } from '../../router'
 import { CodeBlock, Section } from './blocks'
 
-const THEME_EXAMPLE = `import { useTheme } from 'folio-ui-framework'
+const THEME_EXAMPLE = `import { useTheme } from 'folio-ui-prj'
 
 function ThemeControls() {
   const { theme, setTheme, themes } = useTheme()
@@ -17,7 +17,7 @@ function ThemeControls() {
 }`
 
 const SHORTCUTS_EXAMPLE = `import { useState } from 'react'
-import { useEditorialShortcuts } from 'folio-ui-framework'
+import { useEditorialShortcuts } from 'folio-ui-prj'
 
 export function StoryReader({ sections }: { sections: string[] }) {
   const [active, setActive] = useState(0)
@@ -35,7 +35,7 @@ export function StoryReader({ sections }: { sections: string[] }) {
   return <article data-grid={grid}>{sections[active]}</article>
 }`
 
-const DIALOG_EXAMPLE = `import { useModalDialog } from 'folio-ui-framework'
+const DIALOG_EXAMPLE = `import { useModalDialog } from 'folio-ui-prj'
 
 function ConfirmDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
   const {
@@ -60,7 +60,7 @@ function ConfirmDialog({ open, onClose }: { open: boolean; onClose: () => void }
   )
 }`
 
-const REVEAL_EXAMPLE = `import { useReveal } from 'folio-ui-framework'
+const REVEAL_EXAMPLE = `import { useReveal } from 'folio-ui-prj'
 
 export function PullQuote({ children }: { children: string }) {
   const { ref, revealed } = useReveal<HTMLQuoteElement>({
@@ -75,14 +75,14 @@ export function PullQuote({ children }: { children: string }) {
   )
 }`
 
-const COUNT_UP_EXAMPLE = `import { useCountUp } from 'folio-ui-framework'
+const COUNT_UP_EXAMPLE = `import { useCountUp } from 'folio-ui-prj'
 
 export function ReadersCount({ total }: { total: number }) {
   const shown = useCountUp(total, { duration: 900, enabled: true })
   return <span>{Math.round(shown).toLocaleString()}</span>
 }`
 
-const SCROLL_EXAMPLE = `import { useScrollProgress } from 'folio-ui-framework'
+const SCROLL_EXAMPLE = `import { useScrollProgress } from 'folio-ui-prj'
 
 export function ReadingProgress() {
   const progress = useScrollProgress()
@@ -97,7 +97,7 @@ export function ReadingProgress() {
   )
 }`
 
-const CHART_WIDTH_EXAMPLE = `import { useChartWidth } from 'folio-ui-framework'
+const CHART_WIDTH_EXAMPLE = `import { useChartWidth } from 'folio-ui-prj'
 
 export function Sparkline({ values }: { values: number[] }) {
   const { containerRef, width } = useChartWidth<HTMLDivElement>(320)
@@ -117,7 +117,7 @@ export function HooksReference() {
       <Section title="Importing hooks">
         <p className="folio-docs-prose">
           Every hook below is exported from the package root of{' '}
-          <code className="folio-docs-inline-code">folio-ui-framework</code>.
+          <code className="folio-docs-inline-code">folio-ui-prj</code>.
           The types for options and return values are exported alongside them.
           Hooks follow React rules: call them at the top level of a component or
           another hook, never inside loops, conditions, or event handlers.

@@ -1,9 +1,9 @@
-import { Button, Page, Spread } from 'folio-ui-framework'
+import { Button, Page, Spread } from 'folio-ui-prj'
 import { navigate } from './router'
 
 export function NotFound() {
   return (
-    <main className="folio-web-notfound">
+    <main className="folio-web-notfound" tabIndex={-1}>
       <Spread>
         <Page side="left" className="folio-web-notfound-page">
           <p className="folio-docs-kicker">Folio / 404</p>

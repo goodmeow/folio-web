@@ -1,7 +1,7 @@
 # Folio Web
 
 The editorial showcase and complete documentation for
-[`folio-ui-framework`](https://github.com/goodmeow/folio-ui), served at
+[`folio-ui-prj`](https://github.com/goodmeow/folio-ui), served at
 [folio.goodmeow.my.id](https://folio.goodmeow.my.id).
 
 - `/` — showcase: live themes, component gallery, charts, quickstart.
@@ -10,13 +10,13 @@ The editorial showcase and complete documentation for
 - Unknown paths render the in-app 404 page.
 
 The site is a Vite + React 18 + TypeScript app. It ships zero extra runtime
-dependencies beyond React, ReactDOM, and `folio-ui-framework`, and every route
+dependencies beyond React, ReactDOM, and `folio-ui-prj`, and every route
 has a static `index.html` stub in `dist/` for host-agnostic deep links.
 
 ## Local development
 
-`folio-ui-framework` is consumed from a sibling checkout at `../folio/packages/ui`
-via `"folio-ui-framework": "file:../folio/packages/ui"`. Place the `folio-ui`
+`folio-ui-prj` is consumed from a sibling checkout at `../folio/packages/ui`
+via `"folio-ui-prj": "file:../folio/packages/ui"`. Place the `folio-ui`
 repository next to this repo under the directory name `folio`, then build it so
 its `dist/` exists:
 
@@ -42,7 +42,7 @@ npm run build      # typecheck, Vite build, and route stubs
 npm run preview    # serve the production build locally
 ```
 
-Because `folio-ui-framework` is linked, Vite dedupes `react` and `react-dom` to
+Because `folio-ui-prj` is linked, Vite dedupes `react` and `react-dom` to
 avoid a duplicate React copy. Rebuild `../folio` after changing library source.
 
 ## Routes and build output
@@ -56,20 +56,22 @@ served from `/` with absolute URLs.
 
 Every page is served at `/docs/<id>`:
 
-- **Start:** [Getting Started](/docs/getting-started), [Overview](/docs/overview), [Themes](/docs/theme)
-- **Guides:** [Tailwind CSS v4](/docs/tailwind), [Accessibility](/docs/accessibility), [Theming](/docs/theming)
-- **Primitives:** [Button](/docs/button), [Segmented](/docs/segmented), [TextInput](/docs/text-input), [Badge](/docs/badge), [Tooltip](/docs/tooltip)
-- **Overlays & shell:** [Dialog](/docs/dialog), [Drawer](/docs/drawer), [ThemePanel](/docs/theme-panel), [MastheadBand](/docs/masthead-band), [KpiStrip](/docs/kpi-strip), [GridOverlay](/docs/grid-overlay)
-- **Data display:** [DataTable](/docs/data-table), [DataIndexTable](/docs/data-index-table), [ChartFigure](/docs/chart-figure)
-- **Charts:** [UnitMatrix](/docs/unit-matrix), [StackedBarChart](/docs/stacked-bar-chart), [DumbbellChart](/docs/dumbbell-chart), [RotatedBarsStage](/docs/rotated-bars-stage), [Heatmap](/docs/heatmap), [WaffleLattice](/docs/waffle-lattice), [LikertBars](/docs/likert-bars), [ScrollLineChart](/docs/scroll-line-chart), [ScrollyStackedColumns](/docs/scrolly-stacked-columns), [ScatterPlot](/docs/scatter-plot)
-- **Reference:** [Hooks](/docs/hooks), [Utilities](/docs/utilities), [Theme API](/docs/theme-api)
-- **Project:** [Changelog](/docs/changelog), [License](/docs/license)
+- **Start:** [Getting Started](https://folio.goodmeow.my.id/docs/getting-started), [Overview](https://folio.goodmeow.my.id/docs/overview), [Themes](https://folio.goodmeow.my.id/docs/theme)
+- **Guides:** [Tailwind CSS v4](https://folio.goodmeow.my.id/docs/tailwind), [Accessibility](https://folio.goodmeow.my.id/docs/accessibility), [Theming](https://folio.goodmeow.my.id/docs/theming)
+- **Primitives:** [Button](https://folio.goodmeow.my.id/docs/button), [Segmented](https://folio.goodmeow.my.id/docs/segmented), [TextInput](https://folio.goodmeow.my.id/docs/text-input), [Badge](https://folio.goodmeow.my.id/docs/badge), [Tooltip](https://folio.goodmeow.my.id/docs/tooltip)
+- **Overlays & shell:** [Dialog](https://folio.goodmeow.my.id/docs/dialog), [Drawer](https://folio.goodmeow.my.id/docs/drawer), [ThemePanel](https://folio.goodmeow.my.id/docs/theme-panel), [MastheadBand](https://folio.goodmeow.my.id/docs/masthead-band), [KpiStrip](https://folio.goodmeow.my.id/docs/kpi-strip), [GridOverlay](https://folio.goodmeow.my.id/docs/grid-overlay)
+- **Data display:** [DataTable](https://folio.goodmeow.my.id/docs/data-table), [DataIndexTable](https://folio.goodmeow.my.id/docs/data-index-table), [ChartFigure](https://folio.goodmeow.my.id/docs/chart-figure)
+- **Charts:** [UnitMatrix](https://folio.goodmeow.my.id/docs/unit-matrix), [StackedBarChart](https://folio.goodmeow.my.id/docs/stacked-bar-chart), [DumbbellChart](https://folio.goodmeow.my.id/docs/dumbbell-chart), [RotatedBarsStage](https://folio.goodmeow.my.id/docs/rotated-bars-stage), [Heatmap](https://folio.goodmeow.my.id/docs/heatmap), [WaffleLattice](https://folio.goodmeow.my.id/docs/waffle-lattice), [LikertBars](https://folio.goodmeow.my.id/docs/likert-bars), [ScrollLineChart](https://folio.goodmeow.my.id/docs/scroll-line-chart), [ScrollyStackedColumns](https://folio.goodmeow.my.id/docs/scrolly-stacked-columns), [ScatterPlot](https://folio.goodmeow.my.id/docs/scatter-plot)
+- **Reference:** [Hooks](https://folio.goodmeow.my.id/docs/hooks), [Utilities](https://folio.goodmeow.my.id/docs/utilities), [Theme API](https://folio.goodmeow.my.id/docs/theme-api)
+- **Project:** [Changelog](https://folio.goodmeow.my.id/docs/changelog), [License](https://folio.goodmeow.my.id/docs/license)
 
 ## Docker deployment
 
-The Dockerfile is a multi-stage build: `node:24-alpine` clones and builds
-`folio-ui` from GitHub, installs this repo and builds the site;
-`nginx:alpine` serves `dist/` with the configuration in `nginx.conf`.
+The Dockerfile is a multi-stage build: `node:24-alpine` checks out the pinned
+`folio-ui` commit (`ARG FOLIO_UI_REF` in the Dockerfile) and builds it, installs
+this repo and builds the site; `nginx:alpine` serves `dist/` with the
+configuration in `nginx.conf`. Update `FOLIO_UI_REF` when upgrading the library
+and rebuild.
 
 ```bash
 docker compose up -d --build

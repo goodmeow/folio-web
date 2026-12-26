@@ -4,7 +4,7 @@ import { URL, fileURLToPath } from 'node:url'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { getThemeInitScript } from 'folio-ui-framework'
+import { getThemeInitScript } from 'folio-ui-prj'
 import { GUIDE_CONTENT } from '../src/docs/content'
 
 function fromTestDir(relativePath: string): string {
@@ -229,7 +229,7 @@ describe('docs app configuration', () => {
       devDependencies?: Record<string, string>
     }
 
-    expect(pkg.name).toBe('folio-ui-framework-web')
+    expect(pkg.name).toBe('folio-ui-prj-web')
     expect(pkg.version).toBe(read('VERSION').trim())
     expect(pkg.license).toBe('GPL-3.0-only')
     expect(pkg.private).toBe(true)
@@ -241,7 +241,7 @@ describe('docs app configuration', () => {
     expect(pkg.scripts?.preview).toBe('vite preview')
     expect(pkg.scripts?.test).toBe('vitest run')
     expect(pkg.scripts?.typecheck).toBe('tsc --noEmit')
-    expect(pkg.dependencies?.['folio-ui-framework']).toBe(
+    expect(pkg.dependencies?.['folio-ui-prj']).toBe(
       'file:../folio/packages/ui',
     )
     expect(pkg.dependencies?.react).toBe('^18.3.1')
@@ -344,8 +344,8 @@ describe('showcase page', () => {
   it('shows themes, features, install, tailwind recipe, and docs links', () => {
     expect(showcase()).toContain('FOLIO_THEMES')
     expect(showcase()).toContain("navigate('/docs/overview')")
-    expect(showcase()).toContain('npm install folio-ui-framework')
-    expect(showcase()).toContain("@import 'folio-ui-framework/styles.css' layer(folio);")
+    expect(showcase()).toContain('npm install folio-ui-prj')
+    expect(showcase()).toContain("@import 'folio-ui-prj/styles.css' layer(folio);")
     expect(showcase()).toContain('GPL-3.0-only')
     expect(showcase()).toContain('<MastheadBand')
     expect(showcase()).toContain('<ThemePanel')
@@ -408,7 +408,7 @@ describe('guide content', () => {
   it('guide pages document setup, Tailwind, accessibility, and theming', () => {
     const gettingStarted = read('src/docs/content/GettingStarted.tsx')
     for (const text of [
-      'npm install folio-ui-framework',
+      'npm install folio-ui-prj',
       '>=18.3.0 <20',
       '>=20.19.0',
       'getThemeInitScript',
@@ -428,7 +428,7 @@ describe('guide content', () => {
     for (const text of [
       '@layer theme, base, components, folio, utilities;',
       "@import 'tailwindcss';",
-      "@import 'folio-ui-framework/styles.css' layer(folio);",
+      "@import 'folio-ui-prj/styles.css' layer(folio);",
       '--font-sans',
       '--font-mono',
       '--ease-out',
@@ -542,6 +542,17 @@ describe('guide content', () => {
     ]) {
       expect(license, `LicensePage missing ${text}`).toContain(text)
     }
+  })
+
+  it('collapses the docs sidebar behind a labelled disclosure on mobile', () => {
+    const app = read('src/docs/DocsApp.tsx')
+    const css = read('src/styles/docs.css')
+
+    expect(app).toContain('aria-expanded={navOpen}')
+    expect(app).toContain('aria-controls="folio-docs-nav"')
+    expect(app).toContain('folio-docs-nav-open')
+    expect(css).toContain('.folio-docs-nav-toggle')
+    expect(css).toContain('.folio-docs-nav-open')
   })
 
   it('renders every guide page to static HTML', () => {

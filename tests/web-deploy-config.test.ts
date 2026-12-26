@@ -18,6 +18,8 @@ describe('web deployment config', () => {
 
     expect(dockerfile).toContain('FROM node:24-alpine AS build')
     expect(dockerfile).toContain('https://github.com/goodmeow/folio-ui.git')
+    expect(dockerfile).toMatch(/ARG FOLIO_UI_REF=[0-9a-f]{40}/)
+    expect(dockerfile).toContain('git checkout --detach "$FOLIO_UI_REF"')
     expect(dockerfile).toContain('RUN npm ci')
     expect(dockerfile).toContain('RUN npm run build')
     expect(dockerfile).toContain('FROM nginx:alpine AS runtime')
@@ -38,7 +40,9 @@ describe('web deployment config', () => {
     expect(nginx).toContain('max-age=31536000, immutable')
     expect(nginx).toContain('Cache-Control "no-cache"')
     expect(nginx).toContain('gzip on;')
-    expect(nginx).not.toContain('location ~*')
+    expect(nginx).toContain('location ^~ /assets/')
+    expect(nginx).not.toContain('~* \\.html')
+    expect(nginx).toMatch(/location ~\* \\\.\(\?:js/)
   })
 
   it('attaches the container to the external web network without host ports', () => {

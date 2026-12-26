@@ -1,19 +1,19 @@
 import { Link } from '../../router'
 import { CodeBlock, Section } from './blocks'
 
-const INSTALL = `npm install folio-ui-framework`
+const INSTALL = `npm install folio-ui-prj`
 
 const LOCAL_INSTALL = `npm run build
-npm pack -w folio-ui-framework
+npm pack -w folio-ui-prj
 
-# In the consuming app:
-npm install ../folio/folio-ui-framework-0.1.0.tgz
+# In the consuming app, using the packed version number:
+npm install ../folio/folio-ui-prj-<version>.tgz
 # Or link the built package directory:
 npm install file:../folio/packages/ui`
 
-const MINIMAL_APP = `import { Button, Page, Spread, ThemeProvider } from 'folio-ui-framework'
-import 'folio-ui-framework/styles.css'
-import 'folio-ui-framework/base.css'
+const MINIMAL_APP = `import { Button, Page, Spread, ThemeProvider } from 'folio-ui-prj'
+import 'folio-ui-prj/styles.css'
+import 'folio-ui-prj/base.css'
 
 export function App() {
   return (
@@ -28,7 +28,7 @@ export function App() {
 }`
 
 const VITE_PLUGIN = `import react from '@vitejs/plugin-react'
-import { getThemeInitScript } from 'folio-ui-framework'
+import { getThemeInitScript } from 'folio-ui-prj'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
@@ -92,7 +92,7 @@ export function GettingStarted() {
         <ul className="folio-docs-list">
           <li>
             <code className="folio-docs-inline-code">
-              folio-ui-framework/styles.css
+              folio-ui-prj/styles.css
             </code>{' '}
             — tokens, component styles, and chart styles. Everything is
             prefixed with <code className="folio-docs-inline-code">.folio-</code>{' '}
@@ -101,13 +101,13 @@ export function GettingStarted() {
           </li>
           <li>
             <code className="folio-docs-inline-code">
-              folio-ui-framework/tokens.css
+              folio-ui-prj/tokens.css
             </code>{' '}
             — design tokens and theme variables only, for custom shells.
           </li>
           <li>
             <code className="folio-docs-inline-code">
-              folio-ui-framework/base.css
+              folio-ui-prj/base.css
             </code>{' '}
             — opt-in global page typography, focus ring, and reduced-motion
             rules.

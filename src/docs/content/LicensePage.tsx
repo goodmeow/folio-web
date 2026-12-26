@@ -1,11 +1,10 @@
 import { CodeBlock, Section } from './blocks'
 
-const LICENSE_HEADER = `Folio UI Framework
-Copyright (C) the Folio contributors
+const LICENSE_NOTICE = `GNU GENERAL PUBLIC LICENSE
+Version 3, 29 June 2007
 
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, version 3 only.`
+Folio UI Framework is licensed under GPL-3.0-only.
+See the LICENSE file for the complete terms.`
 
 export function LicensePage() {
   return (
@@ -20,7 +19,7 @@ export function LicensePage() {
           <code className="folio-docs-inline-code">"license": "GPL-3.0-only"</code>
           .
         </p>
-        <CodeBlock>{LICENSE_HEADER}</CodeBlock>
+        <CodeBlock>{LICENSE_NOTICE}</CodeBlock>
         <p className="folio-docs-prose">
           Read the complete license text in the{' '}
           <a

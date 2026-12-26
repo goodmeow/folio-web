@@ -1,6 +1,6 @@
 import { CodeBlock, Section } from './blocks'
 
-const CSV_EXAMPLE = `import { downloadCsv, escapeCsvCell, toCsv } from 'folio-ui-framework'
+const CSV_EXAMPLE = `import { downloadCsv, escapeCsvCell, toCsv } from 'folio-ui-prj'
 
 type Row = { name: string; total: number }
 
@@ -15,7 +15,7 @@ escapeCsvCell('=SUM(A1:A2)') // '=SUM(A1:A2) — leading apostrophe neutralises 
 toCsv(rows, columns) // "Name,Total\\r\\n'=formula,42"
 downloadCsv('readers.csv', rows, columns)`
 
-const CONTRAST_EXAMPLE = `import { contrastRatio, hexToRgb, relativeLuminance } from 'folio-ui-framework'
+const CONTRAST_EXAMPLE = `import { contrastRatio, hexToRgb, relativeLuminance } from 'folio-ui-prj'
 
 hexToRgb('#6C50F6') // [108, 80, 246]
 relativeLuminance('#6C50F6') // 0.1558...
@@ -27,7 +27,7 @@ const CHART_MATH_EXAMPLE = `import {
   linePoints,
   olsRegression,
   scaleLinear,
-} from 'folio-ui-framework'
+} from 'folio-ui-prj'
 
 clamp(120, 0, 100) // 100
 extent([4, Number.NaN, 12, 7]) // [4, 12]

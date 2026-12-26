@@ -1,4 +1,4 @@
-import { FOLIO_THEMES } from 'folio-ui-framework'
+import { FOLIO_THEMES } from 'folio-ui-prj'
 import { Link } from '../../router'
 import { CodeBlock, Section } from './blocks'
 
@@ -10,7 +10,7 @@ const TOKEN_OVERRIDE = `:root[data-theme="lavender-press"] {
   --paper: var(--custom-newsprint-paper);
 }`
 
-const APPLY_THEME = `import { applyTheme } from 'folio-ui-framework'
+const APPLY_THEME = `import { applyTheme } from 'folio-ui-prj'
 
 applyTheme('forest-ochre', {
   animate: true,
@@ -23,7 +23,10 @@ export function ThemingGuide() {
     <>
       <Section title="Built-in themes">
         <p className="folio-docs-prose">
-          Folio ships seven print-inspired themes. Every theme is exported in{' '}
+          Folio ships seven print-inspired themes. Theme ids are a fixed
+          allowlist; creating or registering a custom theme id is not
+          supported. Override tokens to customize an existing theme. Every
+          theme is exported in{' '}
           <code className="folio-docs-inline-code">FOLIO_THEMES</code> with its
           id, label, note, dark-mode flag, and preview swatches:
         </p>

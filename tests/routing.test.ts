@@ -22,6 +22,45 @@ describe('parseRoute', () => {
   })
 })
 
+describe('navigation contract', () => {
+  const router = readFileSync(
+    new URL('../src/router.tsx', import.meta.url),
+    'utf-8',
+  )
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf-8')
+
+  it('preserves modifier clicks, middle clicks, and blank targets in Link', () => {
+    for (const token of [
+      'event.defaultPrevented',
+      'event.button !== 0',
+      'event.metaKey',
+      'event.ctrlKey',
+      'event.shiftKey',
+      'event.altKey',
+      "target === '_blank'",
+      'onClick?.(event)',
+      'event.preventDefault()',
+    ]) {
+      expect(router).toContain(token)
+    }
+  })
+
+  it('avoids duplicate history entries for same-path navigation', () => {
+    expect(router).toContain('samePath')
+    expect(router).toContain('else if (!samePath)')
+    expect(router).toContain('if (samePath)')
+  })
+
+  it('updates titles and moves focus to main content on route changes', () => {
+    expect(app).toContain('document.title = routeTitle(route)')
+    expect(app).toContain("document.querySelector<HTMLElement>('main')")
+    expect(app).toContain('focus({')
+    expect(app).toContain('preventScroll: true')
+    expect(app).toContain('previousPathname.current !== pathname')
+    expect(app).toContain('window.scrollTo({ top: 0, behavior: \'auto\' })')
+  })
+})
+
 describe('legacyHashTarget', () => {
   it('redirects only root hash links to docs paths', () => {
     expect(legacyHashTarget('/', '#/button')).toBe('/docs/button')
