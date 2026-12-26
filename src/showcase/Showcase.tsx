@@ -381,7 +381,7 @@ export function Showcase() {
               </Link>
               <a
                 className="folio-web-footer-link"
-                href="https://github.com/goodmeow/folio-ui-framework"
+                href="https://github.com/goodmeow/folio-ui"
                 target="_blank"
                 rel="noreferrer"
               >
@@ -395,7 +395,7 @@ export function Showcase() {
             Google AI Studio “Interactive Data Dashboard” template. See the{' '}
             <a
               className="folio-web-footer-link"
-              href="https://github.com/goodmeow/folio-ui-framework/blob/main/THIRD_PARTY_NOTICES.md"
+              href="https://github.com/goodmeow/folio-ui/blob/main/THIRD_PARTY_NOTICES.md"
               target="_blank"
               rel="noreferrer"
             >
