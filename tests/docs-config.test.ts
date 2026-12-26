@@ -6,6 +6,10 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { getThemeInitScript } from 'folio-ui-prj'
 import { GUIDE_CONTENT } from '../src/docs/content'
+import {
+  COMPONENT_PAGE_IDS,
+  GUIDE_PAGE_IDS,
+} from '../src/docs/page-ids'
 
 function fromTestDir(relativePath: string): string {
   return fileURLToPath(new URL(relativePath, import.meta.url))
@@ -22,47 +26,6 @@ const THEME_IDS = [
   'swiss-poster',
   'forest-ochre',
   'riso-pastel',
-] as const
-
-const COMPONENT_PAGE_IDS = [
-  'overview',
-  'theme',
-  'button',
-  'segmented',
-  'text-input',
-  'badge',
-  'tooltip',
-  'dialog',
-  'drawer',
-  'theme-panel',
-  'masthead-band',
-  'kpi-strip',
-  'grid-overlay',
-  'data-table',
-  'data-index-table',
-  'chart-figure',
-  'unit-matrix',
-  'stacked-bar-chart',
-  'dumbbell-chart',
-  'rotated-bars-stage',
-  'heatmap',
-  'waffle-lattice',
-  'likert-bars',
-  'scroll-line-chart',
-  'scrolly-stacked-columns',
-  'scatter-plot',
-] as const
-
-const GUIDE_PAGE_IDS = [
-  'getting-started',
-  'tailwind',
-  'accessibility',
-  'theming',
-  'hooks',
-  'utilities',
-  'theme-api',
-  'changelog',
-  'license',
 ] as const
 
 function read(relativePath: string): string {
@@ -142,19 +105,13 @@ describe('docs app configuration', () => {
       )
     }
 
-    expect(source).toContain('export type PageId = (typeof PAGE_LIST)[number][\'id\']')
-    expect(source).toContain('GUIDE_PAGE_LIST')
+    expect(source).toContain("from './page-ids'")
+    expect(source).toContain('COMPONENT_PAGE_META')
+    expect(source).toContain('GUIDE_PAGE_META')
     expect(source).toContain('DOC_GROUPS')
     expect(source).toContain('findDocPage')
     expect(source).not.toContain('pageIdFromHash')
     expect(demosSource).toContain('satisfies Record<PageId, ComponentType>')
-
-    const manifest = JSON.parse(read('src/docs/page-ids.json')) as {
-      component: string[]
-      guide: string[]
-    }
-    expect(manifest.component).toEqual([...COMPONENT_PAGE_IDS])
-    expect(manifest.guide).toEqual([...GUIDE_PAGE_IDS])
 
     const entriesMatch =
       /const DEMO_ENTRIES = \{([\s\S]*?)\}\s*satisfies Record<PageId, ComponentType>/.exec(
@@ -287,20 +244,19 @@ describe('docs app configuration', () => {
     )
   })
 
-  it('page-ids manifest lists valid component and guide ids', () => {
-    const manifest = JSON.parse(read('src/docs/page-ids.json')) as {
-      component?: unknown
-      guide?: unknown
+  it('page-id registry is the single source with valid unique ids', () => {
+    const registry = read('src/docs/page-ids.ts')
+    expect(registry).toContain('export const COMPONENT_PAGE_IDS')
+    expect(registry).toContain('export const GUIDE_PAGE_IDS')
+    expect(existsSync(resolve(repoRoot, 'src/docs/page-ids.json'))).toBe(false)
+
+    for (const ids of [COMPONENT_PAGE_IDS, GUIDE_PAGE_IDS]) {
+      expect(new Set(ids).size).toBe(ids.length)
+      for (const id of ids) expect(id).toMatch(/^[a-z0-9-]+$/)
     }
-    for (const key of ['component', 'guide'] as const) {
-      const ids = manifest[key]
-      expect(Array.isArray(ids), key).toBe(true)
-      const list = ids as string[]
-      expect(new Set(list).size).toBe(list.length)
-      for (const id of list) expect(id).toMatch(/^[a-z0-9-]+$/)
-    }
-    expect(manifest.component).toEqual([...COMPONENT_PAGE_IDS])
-    expect(manifest.guide).toEqual([...GUIDE_PAGE_IDS])
+    expect(read('src/docs/pages.tsx')).not.toMatch(
+      /(?:id:\s*['"](?:overview|getting-started)['"])/,
+    )
   })
 
   it('docs app uses the path router and links back to the showcase', () => {

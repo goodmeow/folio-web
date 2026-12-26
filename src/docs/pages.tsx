@@ -1,4 +1,12 @@
+import {
+  COMPONENT_PAGE_IDS,
+  GUIDE_PAGE_IDS,
+  type GuidePageId,
+  type PageId,
+} from './page-ids'
 import { PAGE_PROPS } from './page-props'
+
+export type { GuidePageId, PageId } from './page-ids'
 
 export type PageGroupId = 'start' | 'primitives' | 'overlays' | 'data' | 'charts'
 export type GuideGroupId = 'start' | 'guides' | 'reference' | 'project'
@@ -48,9 +56,8 @@ export interface DocGroup {
   pages: readonly DocPage[]
 }
 
-const PAGE_LIST = [
-  {
-    id: 'overview',
+const COMPONENT_PAGE_META: Record<PageId, Omit<PageMeta, 'id' | 'props'>> = {
+  'overview': {
     title: 'Overview',
     group: 'start',
     description:
@@ -74,8 +81,7 @@ export function App() {
     accessibility:
       'The docs shell uses a fixed MastheadBand with labelled pager controls and a skip link, and every demo keeps visible focus rings from base.css.',
   },
-  {
-    id: 'theme',
+  'theme': {
     title: 'Themes',
     group: 'start',
     description:
@@ -97,8 +103,7 @@ function ThemeList() {
     accessibility:
       'Theme changes update data-theme, persist to localStorage, and fall back to prefers-color-scheme when no saved choice exists.',
   },
-  {
-    id: 'button',
+  'button': {
     title: 'Button',
     group: 'primitives',
     description:
@@ -114,8 +119,7 @@ function ThemeList() {
     accessibility:
       'Loading sets aria-busy and disables the button; keep a visible text label rather than relying on color or icons alone.',
   },
-  {
-    id: 'segmented',
+  'segmented': {
     title: 'Segmented',
     group: 'primitives',
     description:
@@ -137,8 +141,7 @@ const [format, setFormat] = useState('print')
     accessibility:
       'Buttons use aria-pressed for state and roving tabindex; Arrow keys, Home, and End move between enabled options.',
   },
-  {
-    id: 'text-input',
+  'text-input': {
     title: 'TextInput',
     group: 'primitives',
     description:
@@ -155,8 +158,7 @@ const [format, setFormat] = useState('print')
     accessibility:
       'Labels are linked with htmlFor, hint and error text through aria-describedby, and invalid fields set aria-invalid.',
   },
-  {
-    id: 'badge',
+  'badge': {
     title: 'Badge',
     group: 'primitives',
     description:
@@ -172,8 +174,7 @@ const [format, setFormat] = useState('print')
     accessibility:
       'Badges are inline text rather than controls, and each variant keeps a readable label so color is never the only meaning.',
   },
-  {
-    id: 'tooltip',
+  'tooltip': {
     title: 'Tooltip',
     group: 'primitives',
     description:
@@ -189,8 +190,7 @@ const [format, setFormat] = useState('print')
     accessibility:
       'Shows on hover and focus, dismisses on blur and Escape, and links the tooltip through aria-describedby.',
   },
-  {
-    id: 'dialog',
+  'dialog': {
     title: 'Dialog',
     group: 'overlays',
     description:
@@ -213,8 +213,7 @@ const [format, setFormat] = useState('print')
     accessibility:
       'Uses a native modal dialog with a focus trap, labels itself with the title, and closes on Escape or the backdrop.',
   },
-  {
-    id: 'drawer',
+  'drawer': {
     title: 'Drawer',
     group: 'overlays',
     description:
@@ -232,8 +231,7 @@ const [format, setFormat] = useState('print')
     accessibility:
       'Uses a native modal dialog anchored right with a focus trap, labelled title, and Escape or backdrop dismissal.',
   },
-  {
-    id: 'theme-panel',
+  'theme-panel': {
     title: 'ThemePanel',
     group: 'overlays',
     description:
@@ -247,8 +245,7 @@ const [open, setOpen] = useState(false)
     accessibility:
       'Radio buttons in a labelled radiogroup switch themes inside a native dialog that traps focus and closes on Escape.',
   },
-  {
-    id: 'masthead-band',
+  'masthead-band': {
     title: 'MastheadBand',
     group: 'overlays',
     description:
@@ -271,8 +268,7 @@ const [open, setOpen] = useState(false)
     accessibility:
       'Banner landmark with numbered pager buttons, aria-current on the active section, and a compact dropdown under 768px.',
   },
-  {
-    id: 'kpi-strip',
+  'kpi-strip': {
     title: 'KpiStrip',
     group: 'overlays',
     description:
@@ -290,8 +286,7 @@ const [open, setOpen] = useState(false)
     accessibility:
       'Cells remain readable in DOM order without relying on layout, and figures use tabular lining numerals.',
   },
-  {
-    id: 'grid-overlay',
+  'grid-overlay': {
     title: 'GridOverlay',
     group: 'overlays',
     description:
@@ -304,8 +299,7 @@ const [visible, setVisible] = useState(false)
     accessibility:
       'Purely decorative: aria-hidden, pointer-events none, and never the only way to perceive or understand layout.',
   },
-  {
-    id: 'data-table',
+  'data-table': {
     title: 'DataTable',
     group: 'data',
     description:
@@ -328,8 +322,7 @@ const columns: readonly DataTableColumn<RegionRow>[] = [
     accessibility:
       'The caption names the table, sortable headers set aria-sort, and sort buttons include hidden Sort by text.',
   },
-  {
-    id: 'data-index-table',
+  'data-index-table': {
     title: 'DataIndexTable',
     group: 'data',
     description:
@@ -357,8 +350,7 @@ const filters: readonly DataIndexFilter<IndexRow>[] = [
     accessibility:
       'The search field has an accessible name, filter buttons expose aria-pressed, the header stays sticky inside the bounded scroll area, and CSV export follows the active filters.',
   },
-  {
-    id: 'chart-figure',
+  'chart-figure': {
     title: 'ChartFigure',
     group: 'data',
     description:
@@ -384,8 +376,7 @@ const filters: readonly DataIndexFilter<IndexRow>[] = [
     accessibility:
       'The last-child caption, source credit, and Show data table toggle expose the same values in an expandable, captioned semantic table.',
   },
-  {
-    id: 'unit-matrix',
+  'unit-matrix': {
     title: 'UnitMatrix',
     group: 'charts',
     description:
@@ -408,8 +399,7 @@ const items: readonly UnitMatrixItem[] = [
     accessibility:
       'Each rect is a focusable button with a label and value; Enter and Space select it, and group filters use aria-pressed.',
   },
-  {
-    id: 'stacked-bar-chart',
+  'stacked-bar-chart': {
     title: 'StackedBarChart',
     group: 'charts',
     description:
@@ -428,8 +418,7 @@ const items: readonly UnitMatrixItem[] = [
     accessibility:
       'Segments are focusable with labels such as Print: 54, the legend repeats every label, and focus announces values politely.',
   },
-  {
-    id: 'dumbbell-chart',
+  'dumbbell-chart': {
     title: 'DumbbellChart',
     group: 'charts',
     description:
@@ -448,8 +437,7 @@ const items: readonly UnitMatrixItem[] = [
     accessibility:
       'Sort controls are buttons with aria-pressed, and each row exposes its baseline and latest values in text and title.',
   },
-  {
-    id: 'rotated-bars-stage',
+  'rotated-bars-stage': {
     title: 'RotatedBarsStage',
     group: 'charts',
     description:
@@ -469,8 +457,7 @@ const items: readonly UnitMatrixItem[] = [
     accessibility:
       'Each bar is a real button with its label and value, operable by click and keyboard, and numerals stay high-contrast while clipped.',
   },
-  {
-    id: 'heatmap',
+  'heatmap': {
     title: 'Heatmap',
     group: 'charts',
     description:
@@ -495,8 +482,7 @@ const items: readonly UnitMatrixItem[] = [
     accessibility:
       'A semantic table grid with 2D arrow-key navigation, Home and End, sortable headers, a threshold slider, and live announcements.',
   },
-  {
-    id: 'waffle-lattice',
+  'waffle-lattice': {
     title: 'WaffleLattice',
     group: 'charts',
     description:
@@ -512,8 +498,7 @@ const items: readonly UnitMatrixItem[] = [
     accessibility:
       'The SVG exposes role img with a <title> summary of filled and, when present, hatched counts, and is keyboard-focusable.',
   },
-  {
-    id: 'likert-bars',
+  'likert-bars': {
     title: 'LikertBars',
     group: 'charts',
     description:
@@ -529,8 +514,7 @@ const rows: readonly LikertRow[] = [
     accessibility:
       'Sort buttons use aria-pressed, a labelled response-scale legend decodes SD–SA, and every row lists its five counts as text and in its accessible name.',
   },
-  {
-    id: 'scroll-line-chart',
+  'scroll-line-chart': {
     title: 'ScrollLineChart',
     group: 'charts',
     description:
@@ -555,8 +539,7 @@ const rows: readonly LikertRow[] = [
     accessibility:
       'Milestones form a roving-tabindex button group with Arrow, Home, and End keys; selections are announced and repeated in a detail panel.',
   },
-  {
-    id: 'scrolly-stacked-columns',
+  'scrolly-stacked-columns': {
     title: 'ScrollyStackedColumns',
     group: 'charts',
     description:
@@ -579,8 +562,7 @@ const rows: readonly LikertRow[] = [
     accessibility:
       'Steps are buttons with aria-pressed, legend chips toggle series while keeping at least one visible, and the scale mode uses Segmented.',
   },
-  {
-    id: 'scatter-plot',
+  'scatter-plot': {
     title: 'ScatterPlot',
     group: 'charts',
     description:
@@ -601,9 +583,12 @@ const rows: readonly LikertRow[] = [
     accessibility:
       'Points and category chips are keyboard reachable with 2D navigation; point selection, category changes, and trend toggles are announced, while OLS slope, intercept, and R² appear as on-page text stats.',
   },
-] as const
+}
 
-export type PageId = (typeof PAGE_LIST)[number]['id']
+const PAGE_LIST = COMPONENT_PAGE_IDS.map((id) => ({
+  id,
+  ...COMPONENT_PAGE_META[id],
+}))
 
 export const PAGES: readonly ComponentPageMeta[] = PAGE_LIST.map((page) => ({
   ...page,
@@ -611,73 +596,67 @@ export const PAGES: readonly ComponentPageMeta[] = PAGE_LIST.map((page) => ({
   props: PAGE_PROPS[page.id],
 }))
 
-export const GUIDE_PAGE_LIST = [
-  {
-    id: 'getting-started',
+const GUIDE_PAGE_META: Record<GuidePageId, Omit<GuidePageMeta, 'id'>> = {
+  'getting-started': {
     title: 'Getting Started',
     group: 'start',
     description:
       'Install folio-ui-prj, wire ThemeProvider, import the stylesheets, and add the zero-FOUC theme script to a Vite app.',
   },
-  {
-    id: 'tailwind',
+  'tailwind': {
     title: 'Tailwind CSS v4',
     group: 'guides',
     description:
       'Place Folio inside a cascade layer so Tailwind CSS v4 utilities can override component styles without fighting unlayered CSS.',
   },
-  {
-    id: 'accessibility',
+  'accessibility': {
     title: 'Accessibility',
     group: 'guides',
     description:
       'How Folio handles focus rings, reduced motion, native dialogs, keyboard shortcuts, labelled inputs, and chart announcements.',
   },
-  {
-    id: 'theming',
+  'theming': {
     title: 'Theming',
     group: 'guides',
     description:
       'Understand the seven built-in themes, the theme runtime, storage and prefers-color-scheme fallbacks, and token overrides.',
   },
-  {
-    id: 'hooks',
+  'hooks': {
     title: 'Hooks',
     group: 'reference',
     description:
       'Reference for the exported React hooks: theme access, editorial shortcuts, modal dialogs, reveal, count-up, scroll progress, and chart width.',
   },
-  {
-    id: 'utilities',
+  'utilities': {
     title: 'Utilities',
     group: 'reference',
     description:
       'Reference for class-name, CSV, live-region, contrast, and chart-math helpers exported by folio-ui-prj.',
   },
-  {
-    id: 'theme-api',
+  'theme-api': {
     title: 'Theme API',
     group: 'reference',
     description:
       'Constants, functions, types, and ThemeProvider props that power the Folio theme runtime.',
   },
-  {
-    id: 'changelog',
+  'changelog': {
     title: 'Changelog',
     group: 'project',
     description:
       'Release history for folio-ui-prj, from the first public 0.1.0 edition onward.',
   },
-  {
-    id: 'license',
+  'license': {
     title: 'License',
     group: 'project',
     description:
       'GPL-3.0-only licensing, third-party attribution, and what consuming applications must comply with.',
   },
-] as const
+}
 
-export type GuidePageId = (typeof GUIDE_PAGE_LIST)[number]['id']
+const GUIDE_PAGE_LIST = GUIDE_PAGE_IDS.map((id) => ({
+  id,
+  ...GUIDE_PAGE_META[id],
+}))
 
 export const GUIDE_PAGES: readonly GuidePageMeta[] = GUIDE_PAGE_LIST
 

@@ -1,14 +1,14 @@
-import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { writeRouteStubs } from './route-stubs.mjs'
+import {
+  COMPONENT_PAGE_IDS,
+  GUIDE_PAGE_IDS,
+} from '../src/docs/page-ids.ts'
 
 const rootDir = resolve(import.meta.dirname, '..')
 
 try {
-  const manifest = JSON.parse(
-    readFileSync(resolve(rootDir, 'src/docs/page-ids.json'), 'utf8'),
-  )
-  const ids = [...manifest.component, ...manifest.guide]
+  const ids = [...COMPONENT_PAGE_IDS, ...GUIDE_PAGE_IDS]
   const written = writeRouteStubs(resolve(rootDir, 'dist'), ids)
   console.log(`Wrote ${written.length} route stubs`)
 } catch (error) {

@@ -49,7 +49,7 @@ avoid a duplicate React copy. Rebuild `../folio` after changing library source.
 
 `npm run build` writes the Vite bundle to `dist/` and then copies
 `dist/index.html` into `dist/docs/index.html` and
-`dist/docs/<id>/index.html` for every id in `src/docs/page-ids.json`. Assets are
+`dist/docs/<id>/index.html` for every id in `src/docs/page-ids.ts`. Assets are
 served from `/` with absolute URLs.
 
 ## Documentation pages
