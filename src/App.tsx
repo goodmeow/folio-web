@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { ThemeProvider } from 'folio-ui-prj'
 import { DocsApp } from './docs/DocsApp'
-import { resolveDocsVersion } from './docs/versions'
 import { NotFound } from './NotFound'
 import {
   legacyHashTarget,
@@ -9,20 +8,8 @@ import {
   usePathname,
   useRoute,
 } from './router'
+import { applyDocumentMeta, getRouteMeta } from './seo'
 import { Showcase } from './showcase/Showcase'
-
-function routeTitle(route: ReturnType<typeof useRoute>): string {
-  if (route.kind === 'showcase') {
-    return 'Folio UI Framework — Editorial React components & charts'
-  }
-  if (route.kind === 'docs') {
-    const page = resolveDocsVersion(route.versionId)?.data.findDocPage(
-      route.pageId ?? 'overview',
-    )
-    if (page) return `${page.title} — Folio Docs`
-  }
-  return 'Page not found — Folio'
-}
 
 function RouterView() {
   const route = useRoute()
@@ -30,8 +17,8 @@ function RouterView() {
   const previousPathname = useRef(pathname)
 
   useEffect(() => {
-    document.title = routeTitle(route)
-  }, [route])
+    applyDocumentMeta(getRouteMeta(pathname))
+  }, [pathname])
 
   useEffect(() => {
     const target = legacyHashTarget(pathname, window.location.hash)

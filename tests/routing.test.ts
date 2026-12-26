@@ -104,7 +104,7 @@ describe('navigation contract', () => {
   })
 
   it('updates titles and moves focus to main content on route changes', () => {
-    expect(app).toContain('document.title = routeTitle(route)')
+    expect(app).toContain('applyDocumentMeta(getRouteMeta(pathname))')
     expect(app).toContain("document.querySelector<HTMLElement>('main')")
     expect(app).toContain('focus({')
     expect(app).toContain('preventScroll: true')

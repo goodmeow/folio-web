@@ -1,7 +1,10 @@
 import {
+  createContext,
+  useContext,
   useSyncExternalStore,
   type AnchorHTMLAttributes,
   type MouseEvent,
+  type ReactNode,
 } from 'react'
 
 export type Route =
@@ -73,8 +76,30 @@ function getPathname(): string {
   return window.location.pathname
 }
 
+const PathnameContext = createContext<string | null>(null)
+
+export function PathnameProvider({
+  value,
+  children,
+}: {
+  value: string
+  children: ReactNode
+}): JSX.Element {
+  return (
+    <PathnameContext.Provider value={value}>
+      {children}
+    </PathnameContext.Provider>
+  )
+}
+
 export function usePathname(): string {
-  return useSyncExternalStore(subscribe, getPathname, () => '/')
+  const contextPathname = useContext(PathnameContext)
+  const browserPathname = useSyncExternalStore(
+    subscribe,
+    getPathname,
+    () => '/',
+  )
+  return contextPathname ?? browserPathname
 }
 
 export function useRoute(): Route {
