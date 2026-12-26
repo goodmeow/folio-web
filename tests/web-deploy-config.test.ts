@@ -92,6 +92,10 @@ describe('web deployment config', () => {
       'folio.goodmeow.my.id',
       "script-src 'self' 'unsafe-inline'",
       'fonts.googleapis.com',
+      'docs/versions',
+      'sitemap.xml',
+      '404.html',
+      'GOOGLE_SITE_VERIFICATION',
     ]) {
       expect(readme, `README missing ${text}`).toContain(text)
     }
