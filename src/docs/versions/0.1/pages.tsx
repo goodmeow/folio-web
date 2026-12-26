@@ -649,7 +649,7 @@ const GUIDE_PAGE_META: Record<GuidePageId, Omit<GuidePageMeta, 'id'>> = {
     title: 'License',
     group: 'project',
     description:
-      'GPL-3.0-only licensing, third-party attribution, and what consuming applications must comply with.',
+      'MIT licensing, third-party attribution, and reuse terms for consuming applications.',
   },
 }
 

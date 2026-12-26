@@ -1,23 +1,23 @@
 import { CodeBlock, Section } from './blocks'
 
-const LICENSE_NOTICE = `GNU GENERAL PUBLIC LICENSE
-Version 3, 29 June 2007
+const LICENSE_NOTICE = `MIT License
 
-Folio UI Framework is licensed under GPL-3.0-only.
+Copyright (c) 2026 Harun Al Rasyid
+
+Folio UI Framework is licensed under the MIT License.
 See the LICENSE file for the complete terms.`
 
 export function LicensePage() {
   return (
     <>
-      <Section title="GPL-3.0-only">
+      <Section title="MIT">
         <p className="folio-docs-prose">
           Folio UI Framework and this showcase/docs site are released under the{' '}
-          <strong>GPL-3.0-only</strong> license. You may use, study, share, and
-          modify the software under the terms of version 3 of the GNU General
-          Public License, and not under any later version. The package manifest
-          declares{' '}
-          <code className="folio-docs-inline-code">"license": "GPL-3.0-only"</code>
-          .
+          <strong>MIT License</strong>. You may use, copy, modify, merge,
+          publish, distribute, sublicense, and sell copies of the software,
+          provided the copyright and permission notice are included in all
+          copies or substantial portions. The package manifest declares{' '}
+          <code className="folio-docs-inline-code">"license": "MIT"</code>.
         </p>
         <CodeBlock>{LICENSE_NOTICE}</CodeBlock>
         <p className="folio-docs-prose">
@@ -36,12 +36,11 @@ export function LicensePage() {
 
       <Section title="Consuming applications">
         <p className="folio-docs-prose">
-          Consuming applications distributed with Folio must comply with
-          GPL-3.0-only. If you distribute a combined work that includes the
-          library, you need to provide the corresponding source and license
-          notices for the covered work as required by the license. Internal or
-          private evaluation use is governed by the same terms; consult your
-          legal team before shipping a proprietary product that links Folio.
+          Consuming applications may use Folio in commercial or proprietary
+          projects. Keep the copyright and permission notice with any
+          substantial copy of the library. The software is provided without
+          warranty, and the license does not grant rights to the Folio name or
+          logo beyond reasonable attribution.
         </p>
         <p className="folio-docs-prose">
           The library has zero runtime npm dependencies. React, ReactDOM, and

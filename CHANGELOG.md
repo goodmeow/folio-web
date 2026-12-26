@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Relicensed the project from `GPL-3.0-only` to the MIT License for future
+  releases. Previously published versions (`0.1.2` and earlier) remain under
+  `GPL-3.0-only`.
+
 ## [0.1.2] - 2026-12-26
 
 ### Fixed

@@ -1,7 +1,7 @@
 {
   "name": "folio-ui-prj-web",
   "version": "0.1.2",
-  "license": "GPL-3.0-only",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "scripts": {

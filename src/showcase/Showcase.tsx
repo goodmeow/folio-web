@@ -389,7 +389,7 @@ export function Showcase() {
           </div>
           <Rule variant="light" />
           <p className="folio-web-footer-meta">
-            Released under GPL-3.0-only. Editorial layout inspiration from the
+            Released under MIT. Editorial layout inspiration from the
             Google AI Studio “Interactive Data Dashboard” template. See the{' '}
             <a
               className="folio-web-footer-link"

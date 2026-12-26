@@ -82,7 +82,7 @@ export function GettingStarted() {
           <code className="folio-docs-inline-code">
             @goodmeow-prj/folio-ui-prj
           </code>{' '}
-          (GPL-3.0-only). Use the npm install command above. While testing local
+          (MIT license). Use the npm install command above. While testing local
           library changes from a sibling checkout, pack or link it instead:
         </p>
         <CodeBlock>{LOCAL_INSTALL}</CodeBlock>
@@ -187,7 +187,7 @@ export function GettingStarted() {
             <DocsLink className="folio-docs-link" to="/docs/license">
               License
             </DocsLink>{' '}
-            — Folio is released under GPL-3.0-only; consuming apps must comply.
+            — Folio is released under the MIT License.
           </li>
         </ul>
       </Section>

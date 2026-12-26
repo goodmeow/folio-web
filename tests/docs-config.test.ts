@@ -200,7 +200,7 @@ describe('docs app configuration', () => {
 
     expect(pkg.name).toBe('folio-ui-prj-web')
     expect(pkg.version).toBe(read('VERSION').trim())
-    expect(pkg.license).toBe('GPL-3.0-only')
+    expect(pkg.license).toBe('MIT')
     expect(pkg.private).toBe(true)
     expect(pkg.type).toBe('module')
     expect(pkg.scripts?.dev).toBe('vite')
@@ -348,7 +348,7 @@ describe('showcase page', () => {
     expect(showcase()).toContain("navigate('/docs/overview')")
     expect(showcase()).toContain('npm install @goodmeow-prj/folio-ui-prj')
     expect(showcase()).toContain("@import '@goodmeow-prj/folio-ui-prj/styles.css' layer(folio);")
-    expect(showcase()).toContain('GPL-3.0-only')
+    expect(showcase()).toContain('Released under MIT')
     expect(showcase()).toContain('<MastheadBand')
     expect(showcase()).toContain('<ThemePanel')
   })
@@ -555,7 +555,7 @@ describe('guide content', () => {
       'styles.css',
       'tokens.css',
       'base.css',
-      'GPL-3.0-only',
+      'MIT',
       '/docs/theming',
       '/docs/tailwind',
       '/docs/accessibility',
@@ -673,7 +673,7 @@ describe('guide content', () => {
 
     const license = read(`${LATEST_SNAPSHOT}/content/LicensePage.tsx`)
     for (const text of [
-      'GPL-3.0-only',
+      'MIT',
       'https://github.com/goodmeow/folio-ui/blob/main/LICENSE',
       'THIRD_PARTY_NOTICES.md',
       'Google AI Studio',

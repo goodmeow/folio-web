@@ -21,7 +21,7 @@ function filesUnder(relativeDirectory: string, extensions: RegExp): string[] {
 }
 
 describe('repo hygiene', () => {
-  it('keeps package metadata synced with VERSION and GPL-3.0-only', () => {
+  it('keeps package metadata synced with VERSION and MIT', () => {
     const pkg = JSON.parse(read('package.json')) as {
       name?: string
       version?: string
@@ -32,7 +32,11 @@ describe('repo hygiene', () => {
 
     expect(pkg.name).toBe('folio-ui-prj-web')
     expect(pkg.version).toBe(read('VERSION').trim())
-    expect(pkg.license).toBe('GPL-3.0-only')
+    expect(pkg.license).toBe('MIT')
+    const license = read('LICENSE')
+    expect(license).toContain('MIT License')
+    expect(license).toContain('Copyright (c) 2026 Harun Al Rasyid')
+    expect(license).toContain('Permission is hereby granted')
     expect(pkg.private).toBe(true)
     expect(Object.keys(pkg.dependencies ?? {}).sort()).toEqual([
       '@goodmeow-prj/folio-ui-prj',
