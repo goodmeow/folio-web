@@ -1,0 +1,13 @@
+services:
+  folio-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: folio-web
+    restart: unless-stopped
+    networks:
+      - web
+
+networks:
+  web:
+    external: true
