@@ -5,6 +5,40 @@
   text-decoration: none;
 }
 
+.folio-docs-back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  min-height: 32px;
+  margin-bottom: var(--s-3);
+  padding: 0 var(--s-2);
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.folio-docs-back:hover {
+  border-color: var(--ink);
+  background: var(--paper-raised);
+}
+
+.folio-docs-back:focus-visible {
+  outline: 2px solid var(--violet-ink);
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  .folio-docs-back {
+    min-height: 44px;
+  }
+}
+
 .folio-web-notfound {
   min-height: 100svh;
   padding-top: calc(40px + var(--s-6));

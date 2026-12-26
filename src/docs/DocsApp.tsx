@@ -106,6 +106,9 @@ export function DocsApp({
               {navOpen ? 'Hide sections' : 'Sections'}
             </button>
           </div>
+          <Link to="/" className="folio-docs-back">
+            <span aria-hidden="true">←</span> Back to showcase
+          </Link>
           <div className="folio-docs-version">
             <label
               className="folio-docs-version-label"
