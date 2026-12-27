@@ -9,7 +9,7 @@ React UI framework: https://folio.goodmeow.my.id
 
 - React 18 + Vite + strict TypeScript.
 - Library dependency is the published npm package
-  `@goodmeow-prj/folio-ui-prj` (currently `0.1.3`), not a local workspace.
+  `@goodmeow-prj/folio-ui-prj` (pinned in `package.json`), not a local workspace.
 - Vite prerenders every route through `scripts/prerender.mjs` and the SSR entry
   `src/ssr.tsx`, producing static HTML, `404.html`, `sitemap.xml`, and
   `robots.txt` in `dist/`.
@@ -95,7 +95,10 @@ Cloudflare builds work. Never commit a `file:` dependency or local absolute path
   frozen minor paths (`/docs/0.1/<page>`) remain supported. Adding a component
   page requires updating all of: `page-ids.ts`, `pages.tsx` metadata,
   `page-props.ts`, `demos.tsx` plus `DEMO_ENTRIES`; guides require content in
-  `content/index.tsx`. Tests verify full coverage.
+  `content/index.tsx`. Adding or renaming exported components, charts, hooks,
+  utilities, or guides also requires updating `public/llms.txt` and
+  `src/docs/versions/<minor>/content/AgentsGuide.tsx`. Tests verify full
+  coverage.
 - **Demos and accuracy:** every chart demo uses `ChartFigure` with caption,
   source, and data table; data must reconcile and match the displayed table.
   Keep sample data internally consistent (e.g. Waterfall revenue bridges start
@@ -112,8 +115,8 @@ Cloudflare builds work. Never commit a `file:` dependency or local absolute path
 
 ## Versioning and deployment
 
-- `VERSION`, `package.json`, `package-lock.json`, and the latest docs snapshot
-  `meta.packageVersion` stay in sync. `CHANGELOG.md` and
+- `VERSION`, `package.json`, `package-lock.json`, `public/llms.txt`, and the
+  latest docs snapshot `meta.packageVersion` stay in sync. `CHANGELOG.md` and
   `src/docs/versions/<minor>/CHANGELOG.md` mirror the library changelog.
 - Cloudflare Workers static assets build settings: `npm run build`, output
   `dist`, `NODE_VERSION=24` (also `.nvmrc`), deploy command `npx wrangler deploy`.

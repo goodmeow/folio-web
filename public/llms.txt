@@ -2,13 +2,13 @@
 
 > Editorial React 18 component and chart library with seven WCAG 2.2 AA themes, sharp hairline structure, zero runtime dependencies, and an MIT license. Current docs version: 0.1 (package 0.1.3).
 
-Site: https://folio.goodmeow.my.id
-Docs: https://folio.goodmeow.my.id/docs
-Agent guide: https://folio.goodmeow.my.id/docs/agents
-Getting started: https://folio.goodmeow.my.id/docs/getting-started
-Library repository: https://github.com/goodmeow/folio-ui
-License: https://github.com/goodmeow/folio-ui/blob/main/LICENSE
-Attribution: https://github.com/goodmeow/folio-ui/blob/main/THIRD_PARTY_NOTICES.md
+- [Site](https://folio.goodmeow.my.id)
+- [Docs](https://folio.goodmeow.my.id/docs)
+- [Agent guide](https://folio.goodmeow.my.id/docs/agents)
+- [Getting started](https://folio.goodmeow.my.id/docs/getting-started)
+- [Library repository](https://github.com/goodmeow/folio-ui)
+- [License](https://github.com/goodmeow/folio-ui/blob/main/LICENSE)
+- [Attribution](https://github.com/goodmeow/folio-ui/blob/main/THIRD_PARTY_NOTICES.md)
 
 ## Install
 
@@ -39,6 +39,7 @@ export function App() {
 ```
 
 - Import `styles.css` before app CSS. It contains tokens, components, and chart CSS with a `folio-` prefix and no global page rules.
+- Import `tokens.css` instead when you only need design tokens and theme variables for a custom shell.
 - `base.css` is opt-in for global page typography, focus ring, and reduced-motion rules.
 - Inject `getThemeInitScript()` inline in the document head before first paint to avoid FOUC; see https://folio.goodmeow.my.id/docs/getting-started.
 - Tailwind CSS v4: use `@layer theme, base, components, folio, utilities;` then `@import 'tailwindcss';` and `@import '@goodmeow-prj/folio-ui-prj/styles.css' layer(folio);` before utilities. See https://folio.goodmeow.my.id/docs/tailwind.
@@ -53,7 +54,7 @@ export function App() {
 6. **Accessibility:** keep accessible names, visible labels, focus-visible rings, keyboard operation, reduced-motion handling, and text/shape cues in addition to color. Keep demos reconciling data and labels free of overlap.
 7. **Data accuracy:** make sample data reconcile (for example Waterfall revenue bridges start from revenue and end at a reconciled profit; variance totals match their rows; units are explicit; negative currency is `-$42M`, not `$-42M`).
 8. **Dependencies:** add no runtime dependencies for UI, icons, or charts. React and ReactDOM remain peers.
-9. **License:** MIT; keep copyright and permission notices with substantial copies and preserve the Google AI Studio “Interactive Data Dashboard” attribution in `THIRD_PARTY_NOTICES.md`.
+9. **License:** MIT; keep copyright and permission notices with substantial copies and preserve the Google AI Studio "Interactive Data Dashboard" attribution in `THIRD_PARTY_NOTICES.md`.
 
 ## Copy-ready brief
 
@@ -75,23 +76,34 @@ Requirements:
 
 ## Catalog
 
-- **Layout:** `Spread`, `Page`, `BodyColumns`, `Rule`
+- **Layout:** `Spread` (`spined?: boolean`), `Page` (`side: 'left' | 'right'`, `headlineFirst?: boolean`), `BodyColumns`, `Rule` (`variant?: 'strong' | 'light'`) - accept native HTML attributes and forward refs (shown on `/docs`; no separate component doc route)
 - **Primitives:** `Button`, `Segmented`, `TextInput`, `Badge`, `Tooltip`
 - **Overlays & shell:** `Dialog`, `Drawer`, `ThemePanel`, `MastheadBand`, `GridOverlay`
-- **Data display:** `DataTable`, `DataIndexTable`, `KpiStrip`, `RatingScale`, `StatusCell`, `TrendCell`, `VarianceTable`, `BulletChart`
+- **Data display:** `DataTable`, `DataIndexTable`, `KpiStrip`, `RatingScale`, `StatusCell`, `TrendCell` (documented on `/docs/status-cell`), `VarianceTable`, `BulletChart`
 - **Charts:** `ChartFigure`, `UnitMatrix`, `StackedBarChart`, `DumbbellChart`, `RotatedBarsStage`, `Heatmap`, `WaffleLattice`, `LikertBars`, `ScrollLineChart`, `ScrollyStackedColumns`, `ScatterPlot`, `WaterfallChart`, `LineChart`, `GroupedBarChart`, `RiskMatrix`
-- **Hooks & utilities:** `FOLIO_THEMES`, `FOLIO_THEME_IDS`, `FOLIO_THEME_STORAGE_KEY`, `DEFAULT_FOLIO_THEME`, `DARK_FOLIO_THEME`, `isFolioThemeId`, `applyTheme`, `resolveInitialTheme`, `getThemeInitScript`, `ThemeProvider`, `useTheme`, `useEditorialShortcuts`, `useModalDialog`, `useReveal`, `useCountUp`, `useScrollProgress`, `useChartWidth`, `announce`, `toCsv`, `escapeCsvCell`, `downloadCsv`, `cx`, `contrastRatio`, `hexToRgb`, `relativeLuminance`, `clamp`, `scaleLinear`, `extent`, `linePoints`, `olsRegression`
+- **Hooks & utilities:** `FOLIO_THEMES`, `FOLIO_THEME_IDS`, `FOLIO_THEME_STORAGE_KEY`, `DEFAULT_FOLIO_THEME`, `DARK_FOLIO_THEME`, `isFolioThemeId`, `applyTheme`, `resolveInitialTheme`, `getThemeInitScript`, `ThemeContext`, `ThemeProvider`, `useTheme`, `useEditorialShortcuts`, `useModalDialog`, `useReveal`, `useCountUp`, `useScrollProgress`, `useChartWidth`, `announce`, `toCsv`, `escapeCsvCell`, `downloadCsv`, `cx`, `contrastRatio`, `hexToRgb`, `relativeLuminance`, `clamp`, `scaleLinear`, `extent`, `linePoints`, `olsRegression`
 
 ## Docs map
 
-- https://folio.goodmeow.my.id/docs/getting-started
-- https://folio.goodmeow.my.id/docs/tailwind
-- https://folio.goodmeow.my.id/docs/accessibility
-- https://folio.goodmeow.my.id/docs/theming
-- https://folio.goodmeow.my.id/docs/agents
-- https://folio.goodmeow.my.id/docs/hooks
-- https://folio.goodmeow.my.id/docs/utilities
-- https://folio.goodmeow.my.id/docs/theme-api
-- https://folio.goodmeow.my.id/docs/changelog
-- https://folio.goodmeow.my.id/docs/license
-- Component and chart pages: https://folio.goodmeow.my.id/docs (use `/docs/<id>`, e.g. `/docs/kpi-strip`, `/docs/waterfall-chart`, `/docs/risk-matrix`)
+### Guides and reference
+
+- [Overview](https://folio.goodmeow.my.id/docs)
+- [Getting Started](https://folio.goodmeow.my.id/docs/getting-started)
+- [Tailwind CSS v4](https://folio.goodmeow.my.id/docs/tailwind)
+- [Accessibility](https://folio.goodmeow.my.id/docs/accessibility)
+- [Theming](https://folio.goodmeow.my.id/docs/theming)
+- [AI Agents](https://folio.goodmeow.my.id/docs/agents)
+- [Hooks](https://folio.goodmeow.my.id/docs/hooks)
+- [Utilities](https://folio.goodmeow.my.id/docs/utilities)
+- [Theme API](https://folio.goodmeow.my.id/docs/theme-api)
+- [Changelog](https://folio.goodmeow.my.id/docs/changelog)
+- [License](https://folio.goodmeow.my.id/docs/license)
+
+### Components and charts
+
+- [Themes](https://folio.goodmeow.my.id/docs/theme)
+- Primitives: `/docs/button`, `/docs/segmented`, `/docs/text-input`, `/docs/badge`, `/docs/tooltip`
+- Overlays & shell: `/docs/dialog`, `/docs/drawer`, `/docs/theme-panel`, `/docs/masthead-band`, `/docs/grid-overlay`
+- Data display: `/docs/kpi-strip`, `/docs/data-table`, `/docs/data-index-table`, `/docs/rating-scale`, `/docs/status-cell` (includes `TrendCell`), `/docs/variance-table`, `/docs/bullet-chart`
+- Charts: `/docs/chart-figure`, `/docs/unit-matrix`, `/docs/stacked-bar-chart`, `/docs/dumbbell-chart`, `/docs/rotated-bars-stage`, `/docs/heatmap`, `/docs/waffle-lattice`, `/docs/likert-bars`, `/docs/scroll-line-chart`, `/docs/scrolly-stacked-columns`, `/docs/scatter-plot`, `/docs/waterfall-chart`, `/docs/line-chart`, `/docs/grouped-bar-chart`, `/docs/risk-matrix`
+- Layout primitives (`Spread`, `Page`, `BodyColumns`, `Rule`) have no separate component doc routes; see [Overview](https://folio.goodmeow.my.id/docs) and the `Catalog` props summary above.

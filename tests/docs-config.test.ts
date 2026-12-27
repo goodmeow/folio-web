@@ -4,6 +4,7 @@ import { URL, fileURLToPath } from 'node:url'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
+import * as FolioUi from '@goodmeow-prj/folio-ui-prj'
 import { getThemeInitScript } from '@goodmeow-prj/folio-ui-prj'
 import { DocsLink, docsHref, resolveDocsTo } from '../src/docs/DocsLink'
 import { DocsVersionProvider } from '../src/docs/DocsVersionContext'
@@ -12,6 +13,7 @@ import {
   LATEST_DOCS_VERSION,
   resolveDocsVersion,
 } from '../src/docs/versions'
+import { getRouteMeta } from '../src/seo'
 
 function fromTestDir(relativePath: string): string {
   return fileURLToPath(new URL(relativePath, import.meta.url))
@@ -310,19 +312,47 @@ describe('docs app configuration', () => {
     const llms = read('public/llms.txt')
     const version = read('VERSION').trim()
 
+    expect(llms).toMatch(/^[\x09\x0A\x0D\x20-\x7E]*$/)
     for (const text of [
       '# Folio UI Framework',
       '@goodmeow-prj/folio-ui-prj',
+      `Current docs version: ${LATEST_DOCS_VERSION} (package ${version}).`,
+      `Integrate @goodmeow-prj/folio-ui-prj v${version}`,
+      'tokens.css',
       'ThemeProvider',
       'ChartFigure',
       '/docs/agents',
       'THIRD_PARTY_NOTICES.md',
       'MIT',
-      version,
     ]) {
       expect(llms, `llms.txt missing ${text}`).toContain(text)
     }
+    for (const name of Object.keys(FolioUi)) {
+      expect(llms, `llms.txt missing export ${name}`).toMatch(
+        new RegExp(`\\b${name}\\b`),
+      )
+    }
+    for (const id of GUIDE_PAGE_IDS) {
+      expect(llms, `llms.txt missing guide /docs/${id}`).toContain(
+        `/docs/${id}`,
+      )
+    }
+    for (const id of COMPONENT_PAGE_IDS) {
+      if (id === 'overview') continue
+      expect(llms, `llms.txt missing component /docs/${id}`).toContain(
+        `/docs/${id}`,
+      )
+    }
+    const referencedDocsPaths = new Set(
+      llms.match(/\/docs(?:\/[a-z0-9-]+(?:\.[a-z0-9-]+)*)*/g) ?? [],
+    )
+    expect(referencedDocsPaths.size).toBeGreaterThan(0)
+    for (const path of referencedDocsPaths) {
+      expect(getRouteMeta(path).status, `llms.txt 404 route: ${path}`).toBe(200)
+    }
+
     expect(guide).toContain('/llms.txt')
+    expect(guide).toContain('tokens.css')
     expect(guide).toContain('ThemeProvider')
     expect(guide).toContain('FOLIO_THEME_IDS')
     expect(guide).toContain('ChartFigure')
@@ -569,6 +599,7 @@ describe('guide content', () => {
       'TailwindGuide.tsx',
       'AccessibilityGuide.tsx',
       'ThemingGuide.tsx',
+      'AgentsGuide.tsx',
       'HooksReference.tsx',
       'UtilitiesReference.tsx',
       'ThemeApiReference.tsx',

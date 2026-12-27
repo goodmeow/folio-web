@@ -79,6 +79,8 @@ export function AgentsGuide() {
             your app styles. It contains tokens, components, and chart CSS with
             a <code className="folio-docs-inline-code">folio-</code> prefix and
             no global page rules;{' '}
+            <code className="folio-docs-inline-code">tokens.css</code> exports
+            design tokens and theme variables only for custom shells; and{' '}
             <code className="folio-docs-inline-code">base.css</code> is opt-in
             for global typography, focus ring, and reduced-motion rules.
           </li>

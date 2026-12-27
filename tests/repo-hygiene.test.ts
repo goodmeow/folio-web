@@ -56,8 +56,11 @@ describe('repo hygiene', () => {
     const files = [
       ...filesUnder('src', /\.(ts|tsx|css)$/),
       ...filesUnder('scripts', /\.(mjs|mts)$/),
+      ...filesUnder('public', /.*/),
+      'AGENTS.md',
       'index.html',
       'README.md',
+      'wrangler.jsonc',
       'Dockerfile',
       'nginx.conf',
       'docker-compose.yml',
