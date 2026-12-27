@@ -1,6 +1,6 @@
 # Folio UI
 
-> Editorial React 18 component and chart library with seven WCAG 2.2 AA themes, sharp hairline structure, zero runtime dependencies, and an MIT license. Current docs version: 0.1 (package 0.1.3).
+> Editorial React 18 component and chart library with seven WCAG 2.2 AA themes, sharp hairline structure, zero runtime dependencies, and an MIT license. Current docs version: 0.1 (package 0.1.4).
 
 - [Site](https://folio.goodmeow.my.id)
 - [Docs](https://folio.goodmeow.my.id/docs)
@@ -59,7 +59,7 @@ export function App() {
 ## Copy-ready brief
 
 ```text
-Integrate @goodmeow-prj/folio-ui-prj v0.1.3 into my React 18 + TypeScript + Vite app.
+Integrate @goodmeow-prj/folio-ui-prj v0.1.4 into my React 18 + TypeScript + Vite app.
 
 Read https://folio.goodmeow.my.id/llms.txt and https://folio.goodmeow.my.id/docs first.
 

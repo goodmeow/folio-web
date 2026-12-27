@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-27
+
+### Fixed
+
+- Charts and `VarianceTable` keep extreme, non-finite, and overflowing values
+  finite; `LineChart` pads flat series; dense `GroupedBarChart` labels and
+  shared-cell `RiskMatrix` marks no longer overlap.
+- `WaterfallChart` and `BulletChart` skip non-finite values, `VarianceTable`
+  validates `percentDigits`, and `RatingScale` displays rounded quarter values.
+
 ## [0.1.3] - 2026-12-27
 
 ### Changed
