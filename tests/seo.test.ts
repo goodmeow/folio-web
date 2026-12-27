@@ -13,7 +13,7 @@ describe('SEO route metadata', () => {
     const meta = getRouteMeta('/')
     expect(meta.status).toBe(200)
     expect(meta.title).toBe(
-      'Folio UI Framework — Accessible React Editorial Components & Charts',
+      'Folio UI — Accessible React Editorial Components & Charts',
     )
     expect(meta.description.length).toBeLessThanOrEqual(160)
     expect(meta.canonicalPath).toBe('/')

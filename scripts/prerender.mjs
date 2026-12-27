@@ -62,7 +62,7 @@ function headTags(meta, verification) {
     `<meta property="og:title" content="${escapeHtml(meta.title)}" />`,
     `<meta property="og:description" content="${escapeHtml(meta.description)}" />`,
     `<meta property="og:type" content="${escapeHtml(meta.ogType)}" />`,
-    '<meta property="og:site_name" content="Folio UI Framework" />',
+    '<meta property="og:site_name" content="Folio UI" />',
     '<meta name="twitter:card" content="summary" />',
     `<meta name="twitter:title" content="${escapeHtml(meta.title)}" />`,
     `<meta name="twitter:description" content="${escapeHtml(meta.description)}" />`,

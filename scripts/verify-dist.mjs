@@ -119,7 +119,7 @@ for (const route of getPrerenderPaths()) {
 
 const notFound = readFileSync(join(distDir, '404.html'), 'utf8')
 assert(
-  notFound.includes('<title>Page not found — Folio UI Framework</title>'),
+  notFound.includes('<title>Page not found — Folio UI</title>'),
   '404.html: missing title',
 )
 assert(
@@ -181,7 +181,7 @@ assert(
   llms === readFileSync(join(rootDir, 'public', 'llms.txt'), 'utf8'),
   'llms.txt: dist copy differs from public/llms.txt',
 )
-assert(llms.includes('# Folio UI Framework'), 'llms.txt: missing title')
+assert(llms.includes('# Folio UI'), 'llms.txt: missing title')
 assert(
   llms.includes('@goodmeow-prj/folio-ui-prj'),
   'llms.txt: missing package name',

@@ -4,7 +4,7 @@ const LICENSE_NOTICE = `MIT License
 
 Copyright (c) 2026 Harun Al Rasyid
 
-Folio UI Framework is licensed under the MIT License.
+Folio UI is licensed under the MIT License.
 See the LICENSE file for the complete terms.`
 
 export function LicensePage() {
@@ -12,7 +12,7 @@ export function LicensePage() {
     <>
       <Section title="MIT">
         <p className="folio-docs-prose">
-          Folio UI Framework and this showcase/docs site are released under the{' '}
+          Folio UI and this showcase/docs site are released under the{' '}
           <strong>MIT License</strong>. You may use, copy, modify, merge,
           publish, distribute, sublicense, and sell copies of the software,
           provided the copyright and permission notice are included in all

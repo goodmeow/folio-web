@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-Folio UI Framework's design system and implementation are adapted from the
+Folio UI's design system and implementation are adapted from the
 following source.
 
 ## Google AI Studio — "Interactive Data Dashboard" template

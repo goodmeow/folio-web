@@ -1,4 +1,4 @@
-# Folio UI Framework
+# Folio UI
 
 > Editorial React 18 component and chart library with seven WCAG 2.2 AA themes, sharp hairline structure, zero runtime dependencies, and an MIT license. Current docs version: 0.1 (package 0.1.3).
 

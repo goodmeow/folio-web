@@ -1,6 +1,6 @@
 # Folio Web
 
-Showcase and documentation site for Folio UI Framework:
+Showcase and documentation site for Folio UI:
 https://folio.goodmeow.my.id
 
 ## Development

@@ -8,10 +8,10 @@ import { parseRoute } from './router'
 export const SITE_URL = 'https://folio.goodmeow.my.id'
 
 const HOME_TITLE =
-  'Folio UI Framework — Accessible React Editorial Components & Charts'
+  'Folio UI — Accessible React Editorial Components & Charts'
 const HOME_DESCRIPTION =
-  'Folio UI Framework: open-source React 18 editorial design system with 7 WCAG 2.2 AA themes, accessible charts, tables, and zero-FOUC theming.'
-const NOT_FOUND_TITLE = 'Page not found — Folio UI Framework'
+  'Folio UI: open-source React 18 editorial design system with 7 WCAG 2.2 AA themes, accessible charts, tables, and zero-FOUC theming.'
+const NOT_FOUND_TITLE = 'Page not found — Folio UI'
 const NOT_FOUND_DESCRIPTION =
   'The page you requested does not exist or has moved.'
 
@@ -83,7 +83,7 @@ export function getRouteMeta(pathname: string): RouteMeta {
         {
           '@context': 'https://schema.org',
           '@type': 'WebSite',
-          name: 'Folio UI Framework',
+          name: 'Folio UI',
           url: homeUrl,
           description: HOME_DESCRIPTION,
           inLanguage: 'en',
@@ -91,7 +91,7 @@ export function getRouteMeta(pathname: string): RouteMeta {
         {
           '@context': 'https://schema.org',
           '@type': 'SoftwareApplication',
-          name: 'Folio UI Framework',
+          name: 'Folio UI',
           alternateName: '@goodmeow-prj/folio-ui-prj',
           description: HOME_DESCRIPTION,
           url: homeUrl,
@@ -149,8 +149,8 @@ export function getRouteMeta(pathname: string): RouteMeta {
   return {
     path: pathname,
     title: isLatest
-      ? `${page.title} — Folio UI Framework Docs`
-      : `${page.title} — Folio UI Framework Docs (${version.id})`,
+      ? `${page.title} — Folio UI Docs`
+      : `${page.title} — Folio UI Docs (${version.id})`,
     description,
     canonicalPath,
     status: 200,
@@ -166,12 +166,12 @@ export function getRouteMeta(pathname: string): RouteMeta {
         mainEntityOfPage: pageUrl,
         isPartOf: {
           '@type': 'WebSite',
-          name: 'Folio UI Framework',
+          name: 'Folio UI',
           url: canonicalUrl('/'),
         },
         about: {
           '@type': 'SoftwareApplication',
-          name: 'Folio UI Framework',
+          name: 'Folio UI',
           softwareVersion: version.data.meta.packageVersion,
         },
         author: {
@@ -279,7 +279,7 @@ export function applyDocumentMeta(meta: RouteMeta): void {
   upsertMeta('property', 'og:description', meta.description)
   upsertMeta('property', 'og:url', url)
   upsertMeta('property', 'og:type', meta.ogType)
-  upsertMeta('property', 'og:site_name', 'Folio UI Framework')
+  upsertMeta('property', 'og:site_name', 'Folio UI')
   upsertMeta('name', 'twitter:card', 'summary')
   upsertMeta('name', 'twitter:title', meta.title)
   upsertMeta('name', 'twitter:description', meta.description)

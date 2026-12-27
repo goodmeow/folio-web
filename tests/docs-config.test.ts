@@ -314,7 +314,7 @@ describe('docs app configuration', () => {
 
     expect(llms).toMatch(/^[\x09\x0A\x0D\x20-\x7E]*$/)
     for (const text of [
-      '# Folio UI Framework',
+      '# Folio UI',
       '@goodmeow-prj/folio-ui-prj',
       `Current docs version: ${LATEST_DOCS_VERSION} (package ${version}).`,
       `Integrate @goodmeow-prj/folio-ui-prj v${version}`,

@@ -13,7 +13,7 @@ function read(relativePath: string): string {
 describe('server rendering', () => {
   it('renders showcase, guides, and versioned docs with real content', () => {
     const home = renderRoute('/')
-    expect(home).toContain('Folio UI Framework')
+    expect(home).toContain('Folio UI')
     expect(home).toContain('<main')
     expect(home).toContain('<h1')
 

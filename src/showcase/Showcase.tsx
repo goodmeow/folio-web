@@ -108,7 +108,7 @@ export function Showcase() {
     <div className="folio-web-showcase">
       <MastheadBand
         folio="001"
-        title="Folio UI Framework"
+        title="Folio UI"
         logo={
           <Link to="/" className="folio-web-logo">
             folio
@@ -133,7 +133,7 @@ export function Showcase() {
         >
           <Page side="left" className="folio-web-hero-copy">
             <p className="folio-web-kicker">
-              Folio UI Framework / Edition {__FOLIO_VERSION__}
+              Folio UI / Edition {__FOLIO_VERSION__}
             </p>
             <h1 className="folio-web-display" id="showcase-hero-title">
               Data, set like a newspaper.

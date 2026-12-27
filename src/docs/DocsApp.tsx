@@ -72,7 +72,7 @@ export function DocsApp({
     <DocsVersionProvider value={versionContext}>
       <MastheadBand
         folio="001"
-        title="Folio UI Framework"
+        title="Folio UI"
         logo={
           <Link to="/" className="folio-docs-logo">
             folio | Docs
