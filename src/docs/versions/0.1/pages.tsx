@@ -771,6 +771,12 @@ const GUIDE_PAGE_META: Record<GuidePageId, Omit<GuidePageMeta, 'id'>> = {
     description:
       'Understand the seven built-in themes, the theme runtime, storage and prefers-color-scheme fallbacks, and token overrides.',
   },
+  'agents': {
+    title: 'AI Agents',
+    group: 'guides',
+    description:
+      'Integration rules and a copy-ready brief for AI coding agents using @goodmeow-prj/folio-ui-prj.',
+  },
   'hooks': {
     title: 'Hooks',
     group: 'reference',

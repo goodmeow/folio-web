@@ -184,6 +184,12 @@ export function GettingStarted() {
             — focus, dialogs, shortcuts, labels, and chart announcements.
           </li>
           <li>
+            <DocsLink className="folio-docs-link" to="/docs/agents">
+              AI Agents
+            </DocsLink>{' '}
+            — integration rules and a copy-ready brief for coding agents.
+          </li>
+          <li>
             <DocsLink className="folio-docs-link" to="/docs/license">
               License
             </DocsLink>{' '}

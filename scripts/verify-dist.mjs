@@ -176,6 +176,21 @@ assert(
   '_headers: missing immutable asset cache',
 )
 
+const llms = readFileSync(join(distDir, 'llms.txt'), 'utf8')
+assert(
+  llms === readFileSync(join(rootDir, 'public', 'llms.txt'), 'utf8'),
+  'llms.txt: dist copy differs from public/llms.txt',
+)
+assert(llms.includes('# Folio UI Framework'), 'llms.txt: missing title')
+assert(
+  llms.includes('@goodmeow-prj/folio-ui-prj'),
+  'llms.txt: missing package name',
+)
+assert(
+  llms.includes('/docs/agents'),
+  'llms.txt: missing agent guide link',
+)
+
 console.log(
-  `Verified ${getPrerenderPaths().length} routes, 404.html, sitemap.xml, robots.txt`,
+  `Verified ${getPrerenderPaths().length} routes, 404.html, sitemap.xml, robots.txt, llms.txt`,
 )

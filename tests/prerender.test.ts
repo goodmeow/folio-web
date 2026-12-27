@@ -21,6 +21,11 @@ describe('server rendering', () => {
     expect(guide).toContain('Requirements')
     expect(guide).toContain('Install')
 
+    const agents = renderRoute('/docs/agents')
+    expect(agents).toContain('AI Agents')
+    expect(agents).toContain('/llms.txt')
+    expect(agents).toContain('Machine-readable brief')
+
     const versioned = renderRoute('/docs/0.1/button')
     expect(versioned).toContain('Button')
     expect(versioned).toContain('Props and exports for')

@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react'
 import type { GuidePageId } from '../pages'
 import { AccessibilityGuide } from './AccessibilityGuide'
+import { AgentsGuide } from './AgentsGuide'
 import { ChangelogPage } from './ChangelogPage'
 import { GettingStarted } from './GettingStarted'
 import { HooksReference } from './HooksReference'
@@ -15,6 +16,7 @@ export const GUIDE_CONTENT: Record<GuidePageId, ComponentType> = {
   'tailwind': TailwindGuide,
   'accessibility': AccessibilityGuide,
   'theming': ThemingGuide,
+  'agents': AgentsGuide,
   'hooks': HooksReference,
   'utilities': UtilitiesReference,
   'theme-api': ThemeApiReference,

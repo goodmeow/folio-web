@@ -40,6 +40,7 @@ export const GUIDE_PAGE_IDS = [
   'tailwind',
   'accessibility',
   'theming',
+  'agents',
   'hooks',
   'utilities',
   'theme-api',

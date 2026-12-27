@@ -305,6 +305,31 @@ describe('docs app configuration', () => {
     expect(docsCss).toContain('scroll-margin-top: 40px')
   })
 
+  it('publishes agent instructions in the docs and /llms.txt', () => {
+    const guide = read(`${LATEST_SNAPSHOT}/content/AgentsGuide.tsx`)
+    const llms = read('public/llms.txt')
+    const version = read('VERSION').trim()
+
+    for (const text of [
+      '# Folio UI Framework',
+      '@goodmeow-prj/folio-ui-prj',
+      'ThemeProvider',
+      'ChartFigure',
+      '/docs/agents',
+      'THIRD_PARTY_NOTICES.md',
+      'MIT',
+      version,
+    ]) {
+      expect(llms, `llms.txt missing ${text}`).toContain(text)
+    }
+    expect(guide).toContain('/llms.txt')
+    expect(guide).toContain('ThemeProvider')
+    expect(guide).toContain('FOLIO_THEME_IDS')
+    expect(guide).toContain('ChartFigure')
+    expect(guide).toContain('THIRD_PARTY_NOTICES.md')
+    expect(read('src/showcase/Showcase.tsx')).toContain('to="/docs/agents"')
+  })
+
   it('docs app uses the path router and links back to the showcase', () => {
     const app = read('src/docs/DocsApp.tsx')
     expect(app).toContain("from '../router'")

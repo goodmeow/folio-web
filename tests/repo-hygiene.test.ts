@@ -82,4 +82,19 @@ describe('repo hygiene', () => {
     expect(readme).toContain('https://folio.goodmeow.my.id')
     expect(readme.split('\n').length).toBeLessThan(40)
   })
+
+  it('ships agent guidance for conventions, tests, and deployment', () => {
+    const agents = read('AGENTS.md')
+    for (const text of [
+      'npm test',
+      'npm run build',
+      'npm run verify:dist',
+      'src/docs/versions',
+      'wrangler.jsonc',
+      'Cloudflare',
+      'MIT',
+    ]) {
+      expect(agents).toContain(text)
+    }
+  })
 })

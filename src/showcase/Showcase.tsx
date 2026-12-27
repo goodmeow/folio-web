@@ -375,6 +375,9 @@ export function Showcase() {
               <Link className="folio-web-footer-link" to="/docs/tailwind">
                 Tailwind
               </Link>
+              <Link className="folio-web-footer-link" to="/docs/agents">
+                AI Agents
+              </Link>
               <Link className="folio-web-footer-link" to="/docs/license">
                 License
               </Link>

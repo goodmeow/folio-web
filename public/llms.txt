@@ -1,0 +1,97 @@
+# Folio UI Framework
+
+> Editorial React 18 component and chart library with seven WCAG 2.2 AA themes, sharp hairline structure, zero runtime dependencies, and an MIT license. Current docs version: 0.1 (package 0.1.3).
+
+Site: https://folio.goodmeow.my.id
+Docs: https://folio.goodmeow.my.id/docs
+Agent guide: https://folio.goodmeow.my.id/docs/agents
+Getting started: https://folio.goodmeow.my.id/docs/getting-started
+Library repository: https://github.com/goodmeow/folio-ui
+License: https://github.com/goodmeow/folio-ui/blob/main/LICENSE
+Attribution: https://github.com/goodmeow/folio-ui/blob/main/THIRD_PARTY_NOTICES.md
+
+## Install
+
+```bash
+npm install @goodmeow-prj/folio-ui-prj
+```
+
+React and ReactDOM `>=18.3.0 <20` are peers. The package is ESM-only and has no runtime dependencies.
+
+## Setup
+
+```tsx
+import { ThemeProvider, Button, Page, Spread } from '@goodmeow-prj/folio-ui-prj'
+import '@goodmeow-prj/folio-ui-prj/styles.css'
+import '@goodmeow-prj/folio-ui-prj/base.css' // optional global typography/focus/reduced-motion
+
+export function App() {
+  return (
+    <ThemeProvider>
+      <Spread spined>
+        <Page side="left">
+          <Button variant="solid">Publish edition</Button>
+        </Page>
+      </Spread>
+    </ThemeProvider>
+  )
+}
+```
+
+- Import `styles.css` before app CSS. It contains tokens, components, and chart CSS with a `folio-` prefix and no global page rules.
+- `base.css` is opt-in for global page typography, focus ring, and reduced-motion rules.
+- Inject `getThemeInitScript()` inline in the document head before first paint to avoid FOUC; see https://folio.goodmeow.my.id/docs/getting-started.
+- Tailwind CSS v4: use `@layer theme, base, components, folio, utilities;` then `@import 'tailwindcss';` and `@import '@goodmeow-prj/folio-ui-prj/styles.css' layer(folio);` before utilities. See https://folio.goodmeow.my.id/docs/tailwind.
+
+## Rules for agents
+
+1. **Theme runtime:** wrap the app in `ThemeProvider`. Theme ids are allowlisted (`FOLIO_THEME_IDS` / `isFolioThemeId`) and set only at document level on `document.documentElement.dataset.theme`. Do not create a subtree theming API or a second theme store. `localStorage` access is try/catch guarded.
+2. **Visual language:** use tokens via CSS variables (`var(--...)`). Never hardcode hex colors in components/JS. Keep `0px` corners, `1px` hairlines, and no shadows/glass.
+3. **Use the library:** prefer exported components over hand-built lookalikes. Components accept `className`, forward refs where a native element exists, and spread native attributes. Overlays use native `<dialog>`; never use `dangerouslySetInnerHTML`.
+4. **Charts:** use the bundled SVG/HTML charts (no charting libraries). Wrap every chart in `ChartFigure` with `fig`, caption, source, and a data table that matches the plotted values. Charts support keyboard navigation, live announcements, and a Show/Hide data table toggle.
+5. **Data tables and CSV:** use `DataTable`, `DataIndexTable`, `VarianceTable`; use `toCsv`, `escapeCsvCell`, and `downloadCsv` for exports. CSV exports are formula-safe and contain exactly the visible filtered/sorted rows.
+6. **Accessibility:** keep accessible names, visible labels, focus-visible rings, keyboard operation, reduced-motion handling, and text/shape cues in addition to color. Keep demos reconciling data and labels free of overlap.
+7. **Data accuracy:** make sample data reconcile (for example Waterfall revenue bridges start from revenue and end at a reconciled profit; variance totals match their rows; units are explicit; negative currency is `-$42M`, not `$-42M`).
+8. **Dependencies:** add no runtime dependencies for UI, icons, or charts. React and ReactDOM remain peers.
+9. **License:** MIT; keep copyright and permission notices with substantial copies and preserve the Google AI Studio “Interactive Data Dashboard” attribution in `THIRD_PARTY_NOTICES.md`.
+
+## Copy-ready brief
+
+```text
+Integrate @goodmeow-prj/folio-ui-prj v0.1.3 into my React 18 + TypeScript + Vite app.
+
+Read https://folio.goodmeow.my.id/llms.txt and https://folio.goodmeow.my.id/docs first.
+
+Requirements:
+- Import components, types, and theme runtime from '@goodmeow-prj/folio-ui-prj'.
+- Import '@goodmeow-prj/folio-ui-prj/styles.css' before app CSS; use base.css only if the app does not own global typography/focus.
+- Wrap the app in ThemeProvider and inject getThemeInitScript() in the document head before first paint.
+- Use Folio tokens via CSS variables; never hardcode colors, add border-radius, or add shadows.
+- Use the library components and charts instead of building lookalikes. Wrap charts in ChartFigure with caption, source, and a matching data table.
+- Keep theme ids allowlisted and document-level only: document.documentElement.dataset.theme.
+- Preserve accessible names, keyboard behavior, focus rings, and reduced-motion handling.
+- Keep React and ReactDOM as peer dependencies (>=18.3.0 <20); add no runtime dependencies for UI, icons, or charts.
+```
+
+## Catalog
+
+- **Layout:** `Spread`, `Page`, `BodyColumns`, `Rule`
+- **Primitives:** `Button`, `Segmented`, `TextInput`, `Badge`, `Tooltip`
+- **Overlays & shell:** `Dialog`, `Drawer`, `ThemePanel`, `MastheadBand`, `GridOverlay`
+- **Data display:** `DataTable`, `DataIndexTable`, `KpiStrip`, `RatingScale`, `StatusCell`, `TrendCell`, `VarianceTable`, `BulletChart`
+- **Charts:** `ChartFigure`, `UnitMatrix`, `StackedBarChart`, `DumbbellChart`, `RotatedBarsStage`, `Heatmap`, `WaffleLattice`, `LikertBars`, `ScrollLineChart`, `ScrollyStackedColumns`, `ScatterPlot`, `WaterfallChart`, `LineChart`, `GroupedBarChart`, `RiskMatrix`
+- **Hooks & utilities:** `FOLIO_THEMES`, `FOLIO_THEME_IDS`, `FOLIO_THEME_STORAGE_KEY`, `DEFAULT_FOLIO_THEME`, `DARK_FOLIO_THEME`, `isFolioThemeId`, `applyTheme`, `resolveInitialTheme`, `getThemeInitScript`, `ThemeProvider`, `useTheme`, `useEditorialShortcuts`, `useModalDialog`, `useReveal`, `useCountUp`, `useScrollProgress`, `useChartWidth`, `announce`, `toCsv`, `escapeCsvCell`, `downloadCsv`, `cx`, `contrastRatio`, `hexToRgb`, `relativeLuminance`, `clamp`, `scaleLinear`, `extent`, `linePoints`, `olsRegression`
+
+## Docs map
+
+- https://folio.goodmeow.my.id/docs/getting-started
+- https://folio.goodmeow.my.id/docs/tailwind
+- https://folio.goodmeow.my.id/docs/accessibility
+- https://folio.goodmeow.my.id/docs/theming
+- https://folio.goodmeow.my.id/docs/agents
+- https://folio.goodmeow.my.id/docs/hooks
+- https://folio.goodmeow.my.id/docs/utilities
+- https://folio.goodmeow.my.id/docs/theme-api
+- https://folio.goodmeow.my.id/docs/changelog
+- https://folio.goodmeow.my.id/docs/license
+- Component and chart pages: https://folio.goodmeow.my.id/docs (use `/docs/<id>`, e.g. `/docs/kpi-strip`, `/docs/waterfall-chart`, `/docs/risk-matrix`)
