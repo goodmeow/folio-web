@@ -236,6 +236,14 @@
   box-sizing: border-box;
 }
 
+.folio-web-gallery-card--wide {
+  grid-column: 1 / -1;
+}
+
+.folio-web-gallery-card--wide .folio-data-table-wrap {
+  position: relative;
+}
+
 .folio-web-gallery-head {
   display: flex;
   flex-wrap: wrap;

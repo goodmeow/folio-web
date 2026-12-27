@@ -7,11 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-27
+
 ### Changed
 
-- Relicensed the project from `GPL-3.0-only` to the MIT License for future
-  releases. Previously published versions (`0.1.2` and earlier) remain under
-  `GPL-3.0-only`.
+- Relicensed the project from `GPL-3.0-only` to the MIT License. Previously
+  published versions (`0.1.2` and earlier) remain under `GPL-3.0-only`.
+
+### Added
+
+- Data display: `RatingScale` (quarter-step Harvey balls), `StatusCell` and
+  `TrendCell` (shape/arrow and favorable-tone helpers with text alternatives),
+  `VarianceTable` (computed variance and percent with totals and notes), and
+  `BulletChart` (KPI bars with ranges and target markers).
+- Charts: `WaterfallChart` (bridge totals and deltas), `LineChart`
+  (multi-series with null gaps), `GroupedBarChart` (multi-series bars), and
+  `RiskMatrix` (likelihood × impact bubbles with 2D keyboard navigation).
+- Docs app pages, props metadata, and demos for every new component; README
+  catalog updated.
 
 ## [0.1.2] - 2026-12-26
 

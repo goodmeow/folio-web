@@ -25,6 +25,14 @@ export const COMPONENT_PAGE_IDS = [
   'scroll-line-chart',
   'scrolly-stacked-columns',
   'scatter-plot',
+  'rating-scale',
+  'status-cell',
+  'variance-table',
+  'bullet-chart',
+  'waterfall-chart',
+  'line-chart',
+  'grouped-bar-chart',
+  'risk-matrix',
 ] as const
 
 export const GUIDE_PAGE_IDS = [

@@ -27,7 +27,7 @@ const SECTIONS: readonly MastheadSection[] = [
 
 const HERO_KPIS: readonly KpiItem[] = [
   { label: 'WCAG AA themes', value: '7', delta: 'One token grammar' },
-  { label: 'Chart archetypes', value: '10', delta: 'Data table included' },
+  { label: 'Chart archetypes', value: '14', delta: 'Data table included' },
   { label: 'Runtime deps', value: '0', delta: 'React 18 peer only' },
 ]
 
@@ -53,7 +53,7 @@ const FEATURES = [
     copy: 'Sortable DataTable and DataIndexTable primitives with sticky headers, filtering, and formula-safe CSV export for the visible rows.',
   },
   {
-    title: 'Ten chart archetypes',
+    title: 'Fourteen chart archetypes',
     copy: 'Custom SVG and HTML charts with keyboard navigation, polite live announcements, and a show-data-table toggle on every ChartFigure.',
   },
   {
@@ -140,7 +140,7 @@ export function Showcase() {
             </h1>
             <p className="folio-web-lede">
               An editorial React UI framework for data-rich products: seven
-              print-inspired themes, sharp hairlines, accessible tables, and ten
+              print-inspired themes, sharp hairlines, accessible tables, and fourteen
               custom chart archetypes — with zero runtime dependencies.
             </p>
             <div
@@ -269,7 +269,8 @@ export function Showcase() {
               </h2>
               <p className="folio-web-lede folio-web-section-lede">
                 Buttons, badges, segmented controls, labelled inputs, KPI
-                strips, tooltips, and native overlays — each rendered live with
+                strips, rating scales, status cells, variance tables, bullet
+                charts, tooltips, and native overlays — each rendered live with
                 the same tokens as the docs.
               </p>
             </div>
@@ -287,7 +288,7 @@ export function Showcase() {
             <div>
               <p className="folio-web-kicker">Charts with tables</p>
               <h2 className="folio-web-h2" id="showcase-charts-title">
-                Ten chart archetypes. One editorial hand.
+                Fourteen chart archetypes. One editorial hand.
               </h2>
               <p className="folio-web-lede folio-web-section-lede">
                 Custom SVG and HTML charts with keyboard navigation, live

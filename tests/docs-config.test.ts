@@ -152,6 +152,11 @@ describe('docs app configuration', () => {
       'ScrollLineChartDemo',
       'ScrollyStackedColumnsDemo',
       'ScatterPlotDemo',
+      'BulletChartDemo',
+      'WaterfallChartDemo',
+      'LineChartDemo',
+      'GroupedBarChartDemo',
+      'RiskMatrixDemo',
     ]
     for (const name of chartDemos) {
       const block =
@@ -210,7 +215,7 @@ describe('docs app configuration', () => {
     expect(pkg.scripts?.preview).toBe('vite preview')
     expect(pkg.scripts?.test).toBe('vitest run')
     expect(pkg.scripts?.typecheck).toBe('tsc --noEmit')
-    expect(pkg.dependencies?.['@goodmeow-prj/folio-ui-prj']).toBe('0.1.2')
+    expect(pkg.dependencies?.['@goodmeow-prj/folio-ui-prj']).toBe('0.1.3')
     expect(pkg.dependencies?.react).toBe('^18.3.1')
     expect(pkg.dependencies?.['react-dom']).toBe('^18.3.1')
     for (const devDependency of [
@@ -351,6 +356,16 @@ describe('showcase page', () => {
     expect(showcase()).toContain('Released under MIT')
     expect(showcase()).toContain('<MastheadBand')
     expect(showcase()).toContain('<ThemePanel')
+    const gallery = read('src/showcase/ShowcaseGallery.tsx')
+    for (const name of [
+      'RatingScale',
+      'StatusCell',
+      'TrendCell',
+      'VarianceTable',
+      'BulletChart',
+    ]) {
+      expect(gallery).toContain(name)
+    }
   })
   it('pager sections cover all five showcase sections in order', () => {
     const source = showcase()
@@ -368,10 +383,18 @@ describe('showcase page', () => {
   it('renders charts with captions, sources, and data tables', () => {
     const charts = read('src/showcase/ShowcaseCharts.tsx')
     expect(charts).toContain('<ChartFigure')
-    expect(charts.match(/fig="Fig\. \d{2}"/g)?.length).toBe(3)
-    expect(charts.match(/caption=/g)?.length).toBeGreaterThanOrEqual(3)
-    expect(charts.match(/source=/g)?.length).toBeGreaterThanOrEqual(3)
-    expect(charts.match(/table=/g)?.length).toBeGreaterThanOrEqual(3)
+    expect(charts.match(/fig="Fig\. \d{2}"/g)?.length).toBe(7)
+    expect(charts.match(/caption=/g)?.length).toBeGreaterThanOrEqual(7)
+    expect(charts.match(/source=/g)?.length).toBeGreaterThanOrEqual(7)
+    expect(charts.match(/table=/g)?.length).toBeGreaterThanOrEqual(7)
+    for (const name of [
+      '<WaterfallChart',
+      '<LineChart',
+      '<GroupedBarChart',
+      '<RiskMatrix',
+    ]) {
+      expect(charts).toContain(name)
+    }
   })
   it('styles showcase with tokens only and the folio-web prefix', () => {
     const css = read('src/styles/showcase.css')
