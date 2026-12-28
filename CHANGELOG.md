@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.5] - 2026-12-28
+
+### Fixed
+
+- Merged duplicate `:root` and `:root[data-theme="night-edition"]` token blocks
+  so each selector is declared once without changing any token values.
+- Reworked `getThemeInitScript()` to validate saved themes with `.includes()`
+  and plain branches instead of `.indexOf()` and a nested ternary.
+
 ## [0.1.4] - 2026-12-27
 
 ### Fixed
