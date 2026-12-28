@@ -10,6 +10,13 @@
   hyphens: auto;
 }
 
+/* The center logotype repeats the running title at wide viewports; keep only the folio number at left. */
+@media (min-width: 1280px) {
+  .folio-band-left .folio-band-title {
+    display: none;
+  }
+}
+
 .folio-docs-logo {
   color: inherit;
   text-decoration: none;
