@@ -1,5 +1,14 @@
 /* Showcase landing page. All hooks use the .folio-web- prefix and tokens only. */
 
+.folio-web-lede,
+.folio-web-note,
+.folio-web-feature-copy,
+.folio-web-gallery-copy,
+.folio-web-footer-meta {
+  text-align: justify;
+  hyphens: auto;
+}
+
 .folio-web-showcase {
   min-height: 100svh;
   background: var(--paper);

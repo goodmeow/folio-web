@@ -1,5 +1,15 @@
 /* Docs-only layout for the Folio docs and site 404 views. Hooks use the .folio-docs- and .folio-web- prefixes. */
 
+.folio-docs-lede,
+.folio-docs-prose,
+.folio-docs-archive-copy,
+.folio-docs-note,
+.folio-docs-grid-copy,
+.folio-web-notfound-copy {
+  text-align: justify;
+  hyphens: auto;
+}
+
 .folio-docs-logo {
   color: inherit;
   text-decoration: none;
