@@ -98,10 +98,10 @@ const TAILWIND_SNIPPET = `@layer theme, base, components, folio, utilities;
 @import '@goodmeow-prj/folio-ui-prj/styles.css' layer(folio);`
 
 function scrollToSection(id: string) {
-  document.getElementById(id)?.scrollIntoView({
-    behavior: 'instant',
-    block: 'start',
-  })
+  const target = document.getElementById(id)
+  if (!target) return
+  const top = target.getBoundingClientRect().top + window.scrollY - 40
+  window.scrollTo(0, top)
 }
 
 export function Showcase() {

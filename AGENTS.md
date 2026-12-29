@@ -78,6 +78,8 @@ Cloudflare builds work. Never commit a `file:` dependency or local absolute path
   hex colors in site CSS/JS. Site classes use `folio-web-` (showcase) and
   `folio-docs-` (docs) prefixes, except deliberate small component compat
   overrides. `src/main.tsx` imports the library stylesheet before site CSS.
+- **Browser compatibility:** Vite targets Chrome 111+ and emits modern
+  syntax/CSS directly (`color-mix`, `inset`, `svh`/`dvh` are available).
 - **Theme runtime:** theme is document-level only
   (`document.documentElement.dataset.theme`). The inline zero-FOUC script in
   `index.html` must stay identical to `getThemeInitScript()`. Theme ids are

@@ -14,5 +14,7 @@ export default defineConfig({
   },
   build: {
     outDir: 'dist',
+    target: 'chrome111',
+    cssTarget: 'chrome111',
   },
 })

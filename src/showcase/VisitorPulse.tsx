@@ -118,7 +118,7 @@ export function VisitorPulse() {
   const humanTotal = sum(days, 'human')
   const botTotal = sum(days, 'bot')
   const total = humanTotal + botTotal
-  const latest = days.at(-1)
+  const latest = hasDays ? days[days.length - 1] : undefined
   const share = (value: number) =>
     total > 0 ? `${Math.round((value / total) * 1000) / 10}%` : '0%'
 

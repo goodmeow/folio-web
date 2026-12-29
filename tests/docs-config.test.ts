@@ -455,6 +455,14 @@ describe('showcase page', () => {
       expect(pulse).toContain(text)
     }
   })
+  it('targets Chrome 111 and newer', () => {
+    const viteConfig = read('vite.config.ts')
+    expect(viteConfig).toContain("'chrome111'")
+    const docsCss = read('src/styles/docs.css')
+    expect(docsCss).not.toContain('@supports not')
+    const presentation = read('src/showcase/Showcase.tsx')
+    expect(presentation).toContain('window.scrollTo(0, top)')
+  })
   it('renders charts with captions, sources, and data tables', () => {
     const charts = read('src/showcase/ShowcaseCharts.tsx')
     expect(charts).toContain('<ChartFigure')
