@@ -14,12 +14,22 @@ npm run build
 npm run verify:dist
 ```
 
+## Visitor metrics
+
+Cloudflare Worker `worker/folio-worker.js` records daily human and bot page
+requests in the D1 `DB` binding (`folio-visitor`) and serves
+`/visitor-metrics.json`. Apply the schema once:
+
+```bash
+npx wrangler d1 execute DB --remote --file worker/migrations/0001_daily_requests.sql
+```
+
 ## Deploy
 
 ```bash
 docker compose up -d --build
 ```
 
-Cloudflare Workers static assets: build command `npm run build`, output
+Cloudflare Workers build settings: build command `npm run build`, output
 `dist`, `NODE_VERSION=24`, deploy with `npx wrangler deploy` (uses
 `wrangler.jsonc`). Security headers for Cloudflare live in `public/_headers`.

@@ -13,15 +13,17 @@ React UI framework: https://folio.goodmeow.my.id
 - Vite prerenders every route through `scripts/prerender.mjs` and the SSR entry
   `src/ssr.tsx`, producing static HTML, `404.html`, `sitemap.xml`, and
   `robots.txt` in `dist/`.
-- Production hosting is Cloudflare Workers static assets via `wrangler.jsonc`
-  (Git integration deploys on push to `main`). Docker + nginx remains as a
-  local/host fallback.
+- Production hosting is Cloudflare Workers with static assets via
+  `wrangler.jsonc` (Git integration deploys on push to `main`). The Worker
+  `worker/folio-worker.js` records daily human/bot page requests in the D1
+  `DB` binding (`folio-visitor`) and serves `/visitor-metrics.json`. Docker +
+  nginx remains as a local/host fallback.
 - License: MIT (see `LICENSE`, copyright Harun Al Rasyid (Goodmeow)). Preserve
   the Google AI Studio attribution in `THIRD_PARTY_NOTICES.md`.
 
 ```
 src/
-  showcase/       # Landing page: hero, themes, features, gallery, charts, start
+  showcase/       # Landing page: hero, themes, features, gallery, charts, visitors, start
   docs/           # Path-routed docs shell and versioned content snapshots
     versions/0.1/ # Latest docs snapshot: page ids, meta, pages, props, demos, guides
   styles/         # Site styles layered after the library stylesheet
@@ -33,6 +35,7 @@ scripts/
   verify-dist.mjs # Post-build verification of dist routes/assets/headers
   load-ssr.mjs    # Finds Vite SSR bundle across output layouts
 public/           # `_headers` (CSP/security/cache) and other static files
+worker/           # Cloudflare Worker, tests, and D1 migrations for visitor metrics
 tests/            # Vitest config, SSR, SEO, routing, repo-hygiene tests
 ```
 
@@ -85,11 +88,13 @@ Cloudflare builds work. Never commit a `file:` dependency or local absolute path
   routes must render the semantic 404 page and return HTTP 404 in both nginx
   and Cloudflare (`wrangler.jsonc` uses `not_found_handling: "404-page"` and
   `html_handling: "drop-trailing-slash"`).
-- **Showcase:** sections are numbered 01–05 in order: `themes`, `features`,
-  `components`, `charts`, `start`. Keep `SECTIONS` in `Showcase.tsx` aligned
-  with those five section ids; the pager test enforces this. New component and
-  chart examples belong in the gallery (`ShowcaseGallery.tsx`) and chart grid
-  (`ShowcaseCharts.tsx`), with docs links to their pages.
+- **Showcase:** sections are numbered 01–06 in order: `themes`, `features`,
+  `components`, `charts`, `start`, `visitors`. Keep `SECTIONS` in
+  `Showcase.tsx` aligned with those six section ids; the pager test enforces
+  this. New component and chart examples belong in the gallery
+  (`ShowcaseGallery.tsx`) and chart grid (`ShowcaseCharts.tsx`), with docs
+  links to their pages. The `Visitors` section uses `VisitorPulse.tsx` and
+  `/visitor-metrics.json`.
 - **Docs versioning:** snapshots live by minor version under
   `src/docs/versions/<minor>/`. Latest routes are canonical (`/docs/<page>`);
   frozen minor paths (`/docs/0.1/<page>`) remain supported. Adding a component
@@ -118,11 +123,16 @@ Cloudflare builds work. Never commit a `file:` dependency or local absolute path
 - `VERSION`, `package.json`, `package-lock.json`, `public/llms.txt`, and the
   latest docs snapshot `meta.packageVersion` stay in sync. `CHANGELOG.md` and
   `src/docs/versions/<minor>/CHANGELOG.md` mirror the library changelog.
-- Cloudflare Workers static assets build settings: `npm run build`, output
-  `dist`, `NODE_VERSION=24` (also `.nvmrc`), deploy command `npx wrangler deploy`.
+- Cloudflare Workers build settings: `npm run build`, output `dist`,
+  `NODE_VERSION=24` (also `.nvmrc`), deploy command `npx wrangler deploy`.
   `wrangler.jsonc` names the Worker `folio-web`; the dashboard Worker name must
   match. `public/_headers` is copied to `dist/_headers` and supplies CSP,
   security headers, and immutable caching for `/assets/*`.
+- Visitor metrics: `wrangler.jsonc` binds `ASSETS` and D1 `DB` (`folio-visitor`)
+  plus a daily cron that prunes rows older than 90 days. Apply the migration
+  with `npx wrangler d1 execute DB --remote --file worker/migrations/0001_daily_requests.sql`.
+  The Worker counts only document/scanner GET requests (not assets or the API)
+  via `run_worker_first` on `/`, `/docs`, `/docs/*`, and `/visitor-metrics.json`.
 - Docker/nginx config and tests must keep passing (true 404, no directory
   listing, gzip, asset cache). Do not break the host Caddy compatibility tests.
 - Run the full check before committing:
@@ -134,8 +144,10 @@ Cloudflare builds work. Never commit a `file:` dependency or local absolute path
 
 - Never commit secrets, API tokens, `.env` files, private keys, tarballs, or
   machine-specific absolute paths. Tests enforce repo hygiene.
-- Do not add server secrets or analytics scripts; CSP in `public/_headers` is
-  intentionally tight (Google Fonts, Cloudflare Insights, inline theme/JSON-LD).
+- Do not add third-party analytics scripts or server secrets; CSP in
+  `public/_headers` is intentionally tight (Google Fonts, Cloudflare Insights,
+  inline theme/JSON-LD). The first-party visitor counter stores only daily
+  human/bot counts in D1 — no cookies, client scripts, or raw IP addresses.
 - Keep generated output (`node_modules/`, `dist/`, `.ssr/`, `.wrangler/`,
   `.superpowers/`, `docs/`) untracked; `.superpowers/screenshots/` can hold
   local verification screenshots.

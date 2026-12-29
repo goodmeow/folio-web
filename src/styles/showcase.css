@@ -66,6 +66,19 @@
   line-height: 1.55;
 }
 
+.folio-web-visitors {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.folio-web-visitor-note {
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  line-height: 1.5;
+}
+
 .folio-web-inline-code {
   padding: 0 var(--s-1);
   border: 1px solid var(--rule);

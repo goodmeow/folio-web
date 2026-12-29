@@ -1,9 +1,23 @@
 {
   "name": "folio-web",
+  "main": "worker/folio-worker.js",
   "compatibility_date": "2026-12-26",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "html_handling": "drop-trailing-slash"
+    "html_handling": "drop-trailing-slash",
+    "run_worker_first": ["/", "/docs", "/docs/*", "/visitor-metrics.json"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "folio-visitor",
+      "database_id": "e03c7f85-cd4b-429c-a5aa-c3b1751ca6a0",
+      "migrations_dir": "worker/migrations"
+    }
+  ],
+  "triggers": {
+    "crons": ["17 0 * * *"]
   }
 }

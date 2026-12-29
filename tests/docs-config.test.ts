@@ -424,7 +424,7 @@ describe('showcase page', () => {
       expect(gallery).toContain(name)
     }
   })
-  it('pager sections cover all five showcase sections in order', () => {
+  it('pager sections cover all six showcase sections in order', () => {
     const source = showcase()
     const start = source.indexOf('const SECTIONS')
     const block = source.slice(start, source.indexOf('\n]', start))
@@ -435,7 +435,25 @@ describe('showcase page', () => {
       'components',
       'charts',
       'start',
+      'visitors',
     ])
+  })
+  it('renders the visitor pulse with KpiStrip human and bot categories', () => {
+    expect(showcase()).toContain("import { VisitorPulse } from './VisitorPulse'")
+    expect(showcase()).toContain('id="visitors"')
+    expect(showcase()).toContain('<VisitorPulse />')
+    const pulse = read('src/showcase/VisitorPulse.tsx')
+    for (const text of [
+      'KpiStrip',
+      'Human requests',
+      'Bot / scanner',
+      'GroupedBarChart',
+      'ChartFigure',
+      "/visitor-metrics.json",
+      'Cloudflare Worker requests',
+    ]) {
+      expect(pulse).toContain(text)
+    }
   })
   it('renders charts with captions, sources, and data tables', () => {
     const charts = read('src/showcase/ShowcaseCharts.tsx')

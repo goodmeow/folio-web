@@ -16,6 +16,11 @@ describe('server rendering', () => {
     expect(home).toContain('Folio UI')
     expect(home).toContain('<main')
     expect(home).toContain('<h1')
+    expect(home).toContain('id="visitors"')
+    expect(home).toContain('Visitor pulse')
+    expect(home.indexOf('id="start"')).toBeLessThan(
+      home.indexOf('id="visitors"'),
+    )
 
     const guide = renderRoute('/docs/getting-started')
     expect(guide).toContain('Requirements')
@@ -74,19 +79,46 @@ describe('prerender build contracts', () => {
     expect(existsSync(resolve(repoRoot, 'scripts/route-stubs.mjs'))).toBe(false)
   })
 
-  it('configures Cloudflare Workers static assets with clean URLs and custom 404', () => {
+  it('configures Cloudflare Worker with static assets, D1 binding, and custom 404', () => {
     const config = JSON.parse(read('wrangler.jsonc')) as {
       name?: string
+      main?: string
       assets?: {
         directory?: string
+        binding?: string
         not_found_handling?: string
         html_handling?: string
+        run_worker_first?: string[]
       }
+      d1_databases?: Array<{
+        binding?: string
+        database_name?: string
+        database_id?: string
+        migrations_dir?: string
+      }>
+      triggers?: { crons?: string[] }
     }
     expect(config.name).toBe('folio-web')
+    expect(config.main).toBe('worker/folio-worker.js')
     expect(config.assets?.directory).toBe('./dist')
+    expect(config.assets?.binding).toBe('ASSETS')
     expect(config.assets?.not_found_handling).toBe('404-page')
     expect(config.assets?.html_handling).toBe('drop-trailing-slash')
+    expect(config.assets?.run_worker_first).toEqual([
+      '/',
+      '/docs',
+      '/docs/*',
+      '/visitor-metrics.json',
+    ])
+    expect(config.d1_databases).toEqual([
+      {
+        binding: 'DB',
+        database_name: 'folio-visitor',
+        database_id: 'e03c7f85-cd4b-429c-a5aa-c3b1751ca6a0',
+        migrations_dir: 'worker/migrations',
+      },
+    ])
+    expect(config.triggers?.crons).toEqual(['17 0 * * *'])
   })
 
   it('serves unknown page routes through a real 404 page in nginx', () => {

@@ -56,6 +56,7 @@ describe('repo hygiene', () => {
     const files = [
       ...filesUnder('src', /\.(ts|tsx|css)$/),
       ...filesUnder('scripts', /\.(mjs|mts)$/),
+      ...filesUnder('worker', /\.(js|sql)$/),
       ...filesUnder('public', /.*/),
       'AGENTS.md',
       'index.html',

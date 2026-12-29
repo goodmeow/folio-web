@@ -16,6 +16,7 @@ import {
 import { Link, navigate } from '../router'
 import { ShowcaseCharts } from './ShowcaseCharts'
 import { ShowcaseGallery } from './ShowcaseGallery'
+import { VisitorPulse } from './VisitorPulse'
 
 const SECTIONS: readonly MastheadSection[] = [
   { id: 'themes', label: 'Themes' },
@@ -23,6 +24,7 @@ const SECTIONS: readonly MastheadSection[] = [
   { id: 'components', label: 'Components' },
   { id: 'charts', label: 'Charts' },
   { id: 'start', label: 'Start' },
+  { id: 'visitors', label: 'Visitors' },
 ]
 
 const HERO_KPIS: readonly KpiItem[] = [
@@ -353,6 +355,28 @@ export function Showcase() {
               </div>
             ))}
           </BodyColumns>
+        </section>
+
+        <section
+          id="visitors"
+          className="folio-web-section"
+          aria-labelledby="showcase-visitors-title"
+        >
+          <div className="folio-web-section-head">
+            <p className="folio-web-section-number">06</p>
+            <div>
+              <p className="folio-web-kicker">Visitor pulse</p>
+              <h2 className="folio-web-h2" id="showcase-visitors-title">
+                Who is reading.
+              </h2>
+              <p className="folio-web-lede folio-web-section-lede">
+                A daily read of requests served by this site: human readers
+                versus bots and scanner noise, rendered with Folio UI
+                components.
+              </p>
+            </div>
+          </div>
+          <VisitorPulse />
         </section>
       </main>
 
