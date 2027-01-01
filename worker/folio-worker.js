@@ -7,6 +7,26 @@ const STATIC_PATH =
 const METRICS_PATH = '/visitor-metrics.json'
 const METRICS_SOURCE = 'folio.goodmeow.my.id Cloudflare Worker requests'
 const RETENTION_DAYS = 90
+const DAILY_REQUESTS_TABLE_SQL = `CREATE TABLE IF NOT EXISTS daily_requests (
+  date TEXT PRIMARY KEY,
+  human INTEGER NOT NULL DEFAULT 0,
+  bot INTEGER NOT NULL DEFAULT 0
+)`
+
+function isMissingTableError(error) {
+  const message = error instanceof Error ? error.message : String(error ?? '')
+  return /no such table/i.test(message)
+}
+
+async function withDailyRequestsTable(db, operation) {
+  try {
+    return await operation()
+  } catch (error) {
+    if (!isMissingTableError(error)) throw error
+    await db.prepare(DAILY_REQUESTS_TABLE_SQL).run()
+    return operation()
+  }
+}
 
 function utcDate(offsetDays = 0) {
   return new Date(Date.now() + offsetDays * 86400000)
@@ -42,17 +62,19 @@ async function recordRequest(env, request, url) {
   const isBot = classify(request, url.pathname) === 'bot'
 
   try {
-    await env.DB.prepare(
-      `INSERT INTO daily_requests (date, human, bot)
-       VALUES (?1, ?2, ?3)
-       ON CONFLICT(date) DO UPDATE SET
-         human = human + excluded.human,
-         bot = bot + excluded.bot`,
+    await withDailyRequestsTable(env.DB, () =>
+      env.DB.prepare(
+        `INSERT INTO daily_requests (date, human, bot)
+         VALUES (?1, ?2, ?3)
+         ON CONFLICT(date) DO UPDATE SET
+           human = human + excluded.human,
+           bot = bot + excluded.bot`,
+      )
+        .bind(utcDate(), isBot ? 0 : 1, isBot ? 1 : 0)
+        .run(),
     )
-      .bind(utcDate(), isBot ? 0 : 1, isBot ? 1 : 0)
-      .run()
-  } catch {
-    // Counting must never break page delivery.
+  } catch (error) {
+    console.error('[folio-worker] D1 write failed:', error)
   }
 }
 
@@ -71,12 +93,14 @@ async function metricsResponse(env) {
   let results = []
   if (env.DB) {
     try {
-      const query = await env.DB.prepare(
-        'SELECT date, human, bot FROM daily_requests ORDER BY date DESC LIMIT 90',
-      ).all()
+      const query = await withDailyRequestsTable(env.DB, () =>
+        env.DB.prepare(
+          'SELECT date, human, bot FROM daily_requests ORDER BY date DESC LIMIT 90',
+        ).all(),
+      )
       if (Array.isArray(query.results)) results = query.results
-    } catch {
-      // Fall through to an empty response when D1 is unavailable.
+    } catch (error) {
+      console.error('[folio-worker] D1 read failed:', error)
     }
   }
 
@@ -128,10 +152,13 @@ export default {
     if (!env.DB) return
 
     ctx.waitUntil(
-      env.DB.prepare('DELETE FROM daily_requests WHERE date < ?1')
-        .bind(utcDate(-RETENTION_DAYS))
-        .run()
-        .catch(() => {}),
+      withDailyRequestsTable(env.DB, () =>
+        env.DB.prepare('DELETE FROM daily_requests WHERE date < ?1')
+          .bind(utcDate(-RETENTION_DAYS))
+          .run(),
+      ).catch((error) => {
+        console.error('[folio-worker] D1 prune failed:', error)
+      }),
     )
   },
 }

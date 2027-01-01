@@ -104,12 +104,7 @@ describe('prerender build contracts', () => {
     expect(config.assets?.binding).toBe('ASSETS')
     expect(config.assets?.not_found_handling).toBe('404-page')
     expect(config.assets?.html_handling).toBe('drop-trailing-slash')
-    expect(config.assets?.run_worker_first).toEqual([
-      '/',
-      '/docs',
-      '/docs/*',
-      '/visitor-metrics.json',
-    ])
+    expect(config.assets?.run_worker_first).toEqual(['/*', '!/assets/*'])
     expect(config.d1_databases).toEqual([
       {
         binding: 'DB',

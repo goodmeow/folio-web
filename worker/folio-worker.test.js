@@ -1,8 +1,9 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import worker from './folio-worker.js'
 
-function makeDb({ rows = [], fail = false } = {}) {
+function makeDb({ rows = [], fail = false, missingTable = false } = {}) {
   const calls = []
+  let hasTable = !missingTable
 
   return {
     calls,
@@ -16,11 +17,25 @@ function makeDb({ rows = [], fail = false } = {}) {
         async run() {
           calls.push({ sql, args: this.args })
           if (fail) throw new Error('D1 unavailable')
+          if (!hasTable) {
+            if (sql.includes('CREATE TABLE IF NOT EXISTS daily_requests')) {
+              hasTable = true
+              return { success: true }
+            }
+            throw new Error(
+              'D1_ERROR: no such table: daily_requests: SQLITE_ERROR',
+            )
+          }
           return { success: true }
         },
         async all() {
           calls.push({ sql, args: this.args })
           if (fail) throw new Error('D1 unavailable')
+          if (!hasTable) {
+            throw new Error(
+              'D1_ERROR: no such table: daily_requests: SQLITE_ERROR',
+            )
+          }
           return { results: rows }
         },
       }
@@ -30,9 +45,14 @@ function makeDb({ rows = [], fail = false } = {}) {
   }
 }
 
-function makeEnv({ rows = [], fail = false, assetStatus = 200 } = {}) {
+function makeEnv({
+  rows = [],
+  fail = false,
+  missingTable = false,
+  assetStatus = 200,
+} = {}) {
   return {
-    DB: makeDb({ rows, fail }),
+    DB: makeDb({ rows, fail, missingTable }),
     ASSETS: {
       async fetch(request) {
         const path = new URL(request.url).pathname
@@ -161,18 +181,61 @@ describe('folio Cloudflare Worker', () => {
     expect(result.env.DB.calls).toHaveLength(1)
   })
 
-  it('falls back to empty metrics and still serves pages when D1 fails', async () => {
-    const metrics = await call('/visitor-metrics.json', {
-      env: makeEnv({ fail: true }),
-    }).response
-
-    expect(metrics.status).toBe(200)
-    expect(await metrics.json()).toMatchObject({ days: [] })
-
-    const page = call('/', { env: makeEnv({ fail: true }) })
-    const response = await page.response
-    expect(response.status).toBe(200)
+  it('creates daily_requests automatically and retries when D1 has not been migrated', async () => {
+    const page = call('/', {
+      init: { headers: { 'user-agent': 'Mozilla/5.0 Firefox/130' } },
+      env: makeEnv({ missingTable: true }),
+    })
+    const pageResponse = await page.response
+    expect(pageResponse.status).toBe(200)
     await Promise.all(page.pending)
+
+    expect(page.env.DB.calls).toHaveLength(3)
+    expect(page.env.DB.calls[0].sql).toContain('INSERT INTO daily_requests')
+    expect(page.env.DB.calls[1].sql).toContain(
+      'CREATE TABLE IF NOT EXISTS daily_requests',
+    )
+    expect(page.env.DB.calls[2].sql).toContain('INSERT INTO daily_requests')
+    expect(page.env.DB.calls[2].args.slice(1)).toEqual([1, 0])
+
+    const metrics = call('/visitor-metrics.json', {
+      env: makeEnv({
+        missingTable: true,
+        rows: [{ date: '2027-01-01', human: 1, bot: 0 }],
+      }),
+    })
+    const metricsResponse = await metrics.response
+    expect(metricsResponse.status).toBe(200)
+    expect(metrics.env.DB.calls).toHaveLength(3)
+    expect(metrics.env.DB.calls[0].sql).toContain('SELECT date, human, bot')
+    expect(metrics.env.DB.calls[1].sql).toContain(
+      'CREATE TABLE IF NOT EXISTS daily_requests',
+    )
+    expect(metrics.env.DB.calls[2].sql).toContain('SELECT date, human, bot')
+    expect(await metricsResponse.json()).toMatchObject({
+      days: [{ date: '2027-01-01', human: 1, bot: 0 }],
+    })
+  })
+
+  it('falls back to empty metrics and still serves pages when D1 fails', async () => {
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
+    try {
+      const metrics = await call('/visitor-metrics.json', {
+        env: makeEnv({ fail: true }),
+      }).response
+
+      expect(metrics.status).toBe(200)
+      expect(await metrics.json()).toMatchObject({ days: [] })
+
+      const page = call('/', { env: makeEnv({ fail: true }) })
+      const response = await page.response
+      expect(response.status).toBe(200)
+      await Promise.all(page.pending)
+
+      expect(errorSpy).toHaveBeenCalled()
+    } finally {
+      errorSpy.mockRestore()
+    }
   })
 
   it('prunes rows older than 90 days on the daily cron', async () => {

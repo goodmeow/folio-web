@@ -131,10 +131,13 @@ Cloudflare builds work. Never commit a `file:` dependency or local absolute path
   match. `public/_headers` is copied to `dist/_headers` and supplies CSP,
   security headers, and immutable caching for `/assets/*`.
 - Visitor metrics: `wrangler.jsonc` binds `ASSETS` and D1 `DB` (`folio-visitor`)
-  plus a daily cron that prunes rows older than 90 days. Apply the migration
-  with `npx wrangler d1 execute DB --remote --file worker/migrations/0001_daily_requests.sql`.
-  The Worker counts only document/scanner GET requests (not assets or the API)
-  via `run_worker_first` on `/`, `/docs`, `/docs/*`, and `/visitor-metrics.json`.
+  plus a daily cron that prunes rows older than 90 days. `worker/folio-worker.js`
+  auto-creates `daily_requests` if missing (you can also apply the schema
+  explicitly with
+  `npx wrangler d1 execute DB --remote --file worker/migrations/0001_daily_requests.sql`).
+  The Worker uses `run_worker_first` with `["/*", "!/assets/*"]` so document,
+  scanner/404, and `/visitor-metrics.json` GET requests invoke the Worker while
+  `/assets/*` stays directly served by Static Assets.
 - Docker/nginx config and tests must keep passing (true 404, no directory
   listing, gzip, asset cache). Do not break the host Caddy compatibility tests.
 - Run the full check before committing:
